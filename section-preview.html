@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.14.35</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.14.36</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -428,7 +428,7 @@
 .inline-annotation.single-glyph.accent-only .mark-glyph{font-size:15px;min-height:18px;line-height:1;padding:0}
 .inline-annotation.pron-only{min-height:19px}
 
-/* v3.14.35: section navigation */
+/* v3.14.36: section navigation */
 .section-navigation{padding:12px 18px 8px;border-bottom:1px solid #eee9f7;background:#fdfcff}
 .section-navigation .section-nav-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 0 8px}
 .section-nav-caption{font-size:11px;font-weight:750;color:#8c81a3;min-width:55px}
@@ -476,7 +476,7 @@
 .lyric-row[hidden]{display:none!important}
 @media(max-width:580px){.section-navigation,.section-setup{padding-left:12px;padding-right:12px}.section-config-inputs{grid-template-columns:1fr}.section-tab{padding:7px 10px}}
 
-/* v3.14.35: consistent, font-independent long-tone bar */
+/* v3.14.36: consistent, font-independent long-tone bar */
 .long-tone-line{
  display:inline-block;width:21px;height:3.4px;max-width:100%;
  border-radius:2px;background:currentColor;vertical-align:middle;flex:0 0 auto;
@@ -487,7 +487,7 @@
 .quick-edit-options button[data-tone="━"] .long-tone-line{width:21px;height:3.4px}
 .build-version{display:block;margin-top:4px!important;margin-bottom:0!important;font-size:10px!important;letter-spacing:.02em!important;font-weight:600!important;color:#7e7796!important}
 
-/* v3.14.35: match the visual stroke weight of the custom long-tone line. */
+/* v3.14.36: match the visual stroke weight of the custom long-tone line. */
 :is(#quick-buttons button[data-symbol],#symbol-grid button[data-symbol],#voice-grid button[data-symbol],.quick-edit-options button[data-tone],.inline-annotation .mark-glyph[data-tone]):not([data-symbol="━"]):not([data-tone="━"]){
   font-weight:900;
   -webkit-text-stroke:1.15px currentColor;
@@ -522,11 +522,14 @@
 #pron-expr-dialog{width:min(520px,92vw);max-height:85vh;overflow:auto;border:1px solid #dcd1fa;border-radius:16px;padding:16px;color:#302844;background:white}#pron-expr-dialog::backdrop{background:#30284466}#pron-expr-dialog h3{margin:0 0 8px}#pron-expr-dialog p{font-size:12px;line-height:1.5}#pron-expr-dialog button{font:inherit;font-size:13px;min-height:36px;padding:7px;border:1px solid #ddd3ef;border-radius:8px;background:white;color:#40355c}#pron-expr-dialog button[aria-pressed=true]{background:#e7ddff;border-color:#7954bd}#pron-expr-dialog button:disabled{opacity:.5}#pron-expr-dialog .pe-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}#pron-expr-dialog .pe-letter{min-width:44px;min-height:44px;font-size:18px}#pron-expr-dialog .pe-gap{min-width:28px;min-height:44px;color:#98601c}#pron-expr-dialog .pe-save{background:#6949bd;color:white}#pe-list{max-height:27vh;overflow:auto}#pe-inherit label{display:block;padding:6px;font-size:13px}#pe-inherit input{width:auto;margin-right:6px}
 
 #pe-choice-dialog{width:min(460px,92vw);max-height:85vh;overflow:auto;border:1px solid #dcd1fa;border-radius:16px;padding:16px;background:#fff;color:#302844}#pe-choice-dialog::backdrop{background:#30284466}#pe-choice-dialog h3{font-size:17px;margin:0 0 8px}#pe-choice-dialog p{font-size:13px;line-height:1.5;margin:8px 0}#pe-choice-dialog .pe-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}#pe-choice-dialog button{font:inherit;font-size:13px;min-height:44px;padding:8px 12px;border:1px solid #ddd3ef;border-radius:8px;background:#fff;color:#40355c;cursor:pointer}#pe-choice-dialog button[aria-pressed=true]{background:#e7ddff;border-color:#7954bd}#pe-choice-dialog .pe-letter{min-width:44px;font-size:19px}#pe-choice-dialog .pe-gap{min-width:44px;color:#98601c}#pe-choice-dialog .pe-save{background:#6949bd;color:#fff}#pe-choice-dialog .pe-danger{color:#a13359}#pe-choice-dialog button:disabled{opacity:.45}#pe-choice-dialog label{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px}#pe-choice-dialog input{width:auto;accent-color:#6949bd}#pe-choice-old{background:#f7f4ff;border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}#pe-choice-body{overflow-wrap:anywhere}
+/* v3.14.36: keep measured annotation boxes within their visual row. */
+.inline-annotation.pron-only,.inline-annotation.notation-mark{max-width:calc(100% - 2px)}
+.inline-annotation.pron-only .pron-reading{min-width:0}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">試作版 v3.14.35</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">試作版 v3.14.36</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="library-view" class="page-view" aria-label="曲一覧">
     <div class="page-intro"><span class="eyebrow">YOUR SONGBOOK</span><h1>歌いたい曲を、<br><em>ここから。</em></h1><p>歌詞に想いを重ねて、自分らしい歌を育てよう。</p></div>
@@ -1088,6 +1091,28 @@ function selectSectionTab(e){
  if(lastView==='reader')renderReader();else render();
 }
 function render(){renderLyrics();renderSectionNavigation($('editor-section-nav'));renderSectionSetup();renderStatus();renderList();renderToolbar();renderSelectionInspector();$('undo').disabled=history.length===0}
+// Assign lanes using actual rendered width as well as lyric-range intersections.
+function assignAnnotationLanes(items,rowWidth,minimumGap=4){
+ const rank={pron:0,accent:1,mark:2,memo:0};
+ const symbolOrder=['↗','↘','息','強','裏','エ','━','〰','＜','＞'];
+ const placed=[];
+ for(const item of items){
+   const half=item.width/2;
+   item.displayCenter=Math.min(Math.max(item.center,half+1),Math.max(half+1,rowWidth-half-1));
+   item.left=item.displayCenter-half;item.right=item.displayCenter+half;
+ }
+ const ordered=[...items].sort((a,b)=>rank[a.kind]-rank[b.kind]||a.start-b.start||a.end-b.end||symbolOrder.indexOf(a.symbol)-symbolOrder.indexOf(b.symbol));
+ const conflicts=(a,b)=>(a.start<=b.end&&b.start<=a.end)||(a.left<b.right+minimumGap&&b.left<a.right+minimumGap);
+ for(const item of ordered){
+   const overlaps=placed.filter(other=>conflicts(item,other));
+   const below=overlaps.filter(other=>rank[other.kind]<rank[item.kind]);
+   let lane=below.length?Math.max(...below.map(other=>other.lane))+1:0;
+   while(overlaps.some(other=>other.lane===lane))lane++;
+   item.lane=lane;placed.push(item);
+ }
+ return items;
+}
+
 function renderLyrics(target=els.lyrics,readOnly=false){
  target.classList.toggle('memo-view',mode==='memo');
  const all=chars(),sel=selected(),markAt=new Map(),memoAt=new Set(),pronAt=new Set(),pronPriorityAt=pronPriorityPositions(data),body=visibleBody(data),breathAt=new Set(body.breaths.map(b=>b.pos)),separatorAt=new Set(body.separators.map(b=>b.pos));
@@ -1268,25 +1293,9 @@ function renderLyrics(target=els.lyrics,readOnly=false){
    if(!located.has(first))located.set(first,[]);
    located.get(first).push({annotation,center,start:fragStart,end:fragEnd,kind:group.kind,textWidth:endBox.right-startBox.left,symbol:group.marks[0]?.symbol||null})
   });
-  // Only annotations that share lyric characters compete for vertical space.
-  // Bottom-up priority: pronunciation, accent, then other singing marks.
-  // Distant annotations reuse the lowest lane instead of floating above empty rows.
+  // Keep pronunciation nearest to lyrics where possible. Adjacent annotations
+  // can still collide when their rendered text is wide.
   located.forEach((items,v)=>{
-    const rank={pron:0,accent:1,mark:2,memo:0};
-    const symbolOrder=['↗','↘','息','強','裏','エ','━','〰','＜','＞'];
-    const placed=[];
-    const intersects=(a,b)=>a.start<=b.end&&b.start<=a.end;
-    const ordered=[...items].sort((a,b)=>rank[a.kind]-rank[b.kind]
-      ||a.start-b.start||a.end-b.end
-      ||symbolOrder.indexOf(a.symbol)-symbolOrder.indexOf(b.symbol));
-    for(const item of ordered){
-      const overlaps=placed.filter(other=>intersects(item,other));
-      const below=overlaps.filter(other=>rank[other.kind]<rank[item.kind]);
-      let lane=below.length?Math.max(...below.map(other=>other.lane))+1:0;
-      while(overlaps.some(other=>other.lane===lane))lane++;
-      item.lane=lane;
-      placed.push(item);
-    }
     // For a short phrase sharing a note with a one-character mark, align
     // the two glyphs above their shared character to make the stack readable.
     for(const item of items){
@@ -1306,7 +1315,11 @@ function renderLyrics(target=els.lyrics,readOnly=false){
         item.center=(rect.left+rect.right)/2-base.left;
       }
     }
-    const laneCount=1+Math.max(0,...items.map(item=>item.lane));
+    // Measure after all anchor adjustments, before computing lane heights.
+     const shellWidth=v.shell.clientWidth;
+     for(const item of items)item.width=item.annotation.getBoundingClientRect().width;
+     assignAnnotationLanes(items,shellWidth);
+     const laneCount=1+Math.max(0,...items.map(item=>item.lane));
     const heights=Array.from({length:laneCount},(_,lane)=>
       Math.max(19,...items.filter(item=>item.lane===lane).map(item=>item.annotation.offsetHeight)));
     const gap=2,clearance=5;
@@ -1314,11 +1327,7 @@ function renderLyrics(target=els.lyrics,readOnly=false){
     v.shell.style.paddingTop=padding+'px';
     items.forEach(item=>{
       const above=heights.slice(0,item.lane).reduce((sum,height)=>sum+height,0)+gap*item.lane;
-      const width=item.annotation.getBoundingClientRect().width;
-      const half=width/2;
-      const shellWidth=v.shell.clientWidth;
-      const center=Math.min(Math.max(item.center,half+1),Math.max(half+1,shellWidth-half-1));
-      item.annotation.style.left=center+'px';
+      item.annotation.style.left=item.displayCenter+'px';
       item.annotation.style.top=(padding-clearance-above-item.annotation.offsetHeight)+'px';
       item.annotation.style.transform='translateX(-50%)';
     });
