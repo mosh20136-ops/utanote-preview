@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.14.36</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.14.37</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -428,7 +428,7 @@
 .inline-annotation.single-glyph.accent-only .mark-glyph{font-size:15px;min-height:18px;line-height:1;padding:0}
 .inline-annotation.pron-only{min-height:19px}
 
-/* v3.14.36: section navigation */
+/* v3.14.37: section navigation */
 .section-navigation{padding:12px 18px 8px;border-bottom:1px solid #eee9f7;background:#fdfcff}
 .section-navigation .section-nav-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 0 8px}
 .section-nav-caption{font-size:11px;font-weight:750;color:#8c81a3;min-width:55px}
@@ -476,7 +476,7 @@
 .lyric-row[hidden]{display:none!important}
 @media(max-width:580px){.section-navigation,.section-setup{padding-left:12px;padding-right:12px}.section-config-inputs{grid-template-columns:1fr}.section-tab{padding:7px 10px}}
 
-/* v3.14.36: consistent, font-independent long-tone bar */
+/* v3.14.37: consistent, font-independent long-tone bar */
 .long-tone-line{
  display:inline-block;width:21px;height:3.4px;max-width:100%;
  border-radius:2px;background:currentColor;vertical-align:middle;flex:0 0 auto;
@@ -487,7 +487,7 @@
 .quick-edit-options button[data-tone="━"] .long-tone-line{width:21px;height:3.4px}
 .build-version{display:block;margin-top:4px!important;margin-bottom:0!important;font-size:10px!important;letter-spacing:.02em!important;font-weight:600!important;color:#7e7796!important}
 
-/* v3.14.36: match the visual stroke weight of the custom long-tone line. */
+/* v3.14.37: match the visual stroke weight of the custom long-tone line. */
 :is(#quick-buttons button[data-symbol],#symbol-grid button[data-symbol],#voice-grid button[data-symbol],.quick-edit-options button[data-tone],.inline-annotation .mark-glyph[data-tone]):not([data-symbol="━"]):not([data-tone="━"]){
   font-weight:900;
   -webkit-text-stroke:1.15px currentColor;
@@ -522,14 +522,14 @@
 #pron-expr-dialog{width:min(520px,92vw);max-height:85vh;overflow:auto;border:1px solid #dcd1fa;border-radius:16px;padding:16px;color:#302844;background:white}#pron-expr-dialog::backdrop{background:#30284466}#pron-expr-dialog h3{margin:0 0 8px}#pron-expr-dialog p{font-size:12px;line-height:1.5}#pron-expr-dialog button{font:inherit;font-size:13px;min-height:36px;padding:7px;border:1px solid #ddd3ef;border-radius:8px;background:white;color:#40355c}#pron-expr-dialog button[aria-pressed=true]{background:#e7ddff;border-color:#7954bd}#pron-expr-dialog button:disabled{opacity:.5}#pron-expr-dialog .pe-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}#pron-expr-dialog .pe-letter{min-width:44px;min-height:44px;font-size:18px}#pron-expr-dialog .pe-gap{min-width:28px;min-height:44px;color:#98601c}#pron-expr-dialog .pe-save{background:#6949bd;color:white}#pe-list{max-height:27vh;overflow:auto}#pe-inherit label{display:block;padding:6px;font-size:13px}#pe-inherit input{width:auto;margin-right:6px}
 
 #pe-choice-dialog{width:min(460px,92vw);max-height:85vh;overflow:auto;border:1px solid #dcd1fa;border-radius:16px;padding:16px;background:#fff;color:#302844}#pe-choice-dialog::backdrop{background:#30284466}#pe-choice-dialog h3{font-size:17px;margin:0 0 8px}#pe-choice-dialog p{font-size:13px;line-height:1.5;margin:8px 0}#pe-choice-dialog .pe-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}#pe-choice-dialog button{font:inherit;font-size:13px;min-height:44px;padding:8px 12px;border:1px solid #ddd3ef;border-radius:8px;background:#fff;color:#40355c;cursor:pointer}#pe-choice-dialog button[aria-pressed=true]{background:#e7ddff;border-color:#7954bd}#pe-choice-dialog .pe-letter{min-width:44px;font-size:19px}#pe-choice-dialog .pe-gap{min-width:44px;color:#98601c}#pe-choice-dialog .pe-save{background:#6949bd;color:#fff}#pe-choice-dialog .pe-danger{color:#a13359}#pe-choice-dialog button:disabled{opacity:.45}#pe-choice-dialog label{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px}#pe-choice-dialog input{width:auto;accent-color:#6949bd}#pe-choice-old{background:#f7f4ff;border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}#pe-choice-body{overflow-wrap:anywhere}
-/* v3.14.36: keep measured annotation boxes within their visual row. */
+/* v3.14.37: keep measured annotation boxes within their visual row. */
 .inline-annotation.pron-only,.inline-annotation.notation-mark{max-width:calc(100% - 2px)}
 .inline-annotation.pron-only .pron-reading{min-width:0}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">試作版 v3.14.36</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">試作版 v3.14.37</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="library-view" class="page-view" aria-label="曲一覧">
     <div class="page-intro"><span class="eyebrow">YOUR SONGBOOK</span><h1>歌いたい曲を、<br><em>ここから。</em></h1><p>歌詞に想いを重ねて、自分らしい歌を育てよう。</p></div>
@@ -584,7 +584,7 @@
         <div class="reg-field"><label for="song-artist">アーティスト名 <small>任意</small></label><input id="song-artist" name="artist" type="text" maxlength="100" placeholder="例：アーティスト名" autocomplete="off"></div></div>
         <div class="reg-field"><label for="song-lyrics">歌詞 <small>あとから追加OK</small></label><textarea id="song-lyrics" name="lyrics" maxlength="6000" placeholder="歌詞をここに入力・貼り付け
 
-改行はそのまま歌唱ノートに反映されます" spellcheck="false"></textarea><div class="reg-meta"><span>改行は保持。歌詞を修正しても注釈の位置をできる限り調整します。</span><span id="register-count">0 文字・0 行</span></div><p id="register-error" class="form-error" role="alert" aria-live="polite"></p></div>
+改行はそのまま歌唱ノートに反映されます" spellcheck="false"></textarea><div class="reg-meta"><span>スペースを入れると、その位置で優先的に折り返します。</span><span id="register-count">0 文字・0 行</span></div><p id="register-error" class="form-error" role="alert" aria-live="polite"></p></div>
         <div class="reg-preview" aria-live="polite"><div class="reg-preview-head"><span>♫ 楽曲プレビュー</span><span>LYRICS PREVIEW</span></div><div class="reg-preview-title" id="preview-title">曲名がここに表示されます</div><p class="reg-preview-artist" id="preview-artist">アーティスト未入力</p><p class="reg-preview-text reg-preview-placeholder" id="preview-lyrics">入力した歌詞がここに表示されます。</p></div>
       </div>
       <div class="reg-form-footer"><div class="reg-note">曲名だけでも保存できます。歌詞を入力した場合は、そのまま歌唱記号の編集に進めます。</div>
@@ -1113,6 +1113,46 @@ function assignAnnotationLanes(items,rowWidth,minimumGap=4){
  return items;
 }
 
+
+// Layout-only spacing; never modify lyrics or stored annotation offsets.
+function planLyricSpacing(entries,groups,rowWidth,terminalWidth=0){
+ const extra=entries.map(()=>0),byPos=new Map(entries.map((e,i)=>[e.pos,i]));
+ const width=Math.max(1,rowWidth),cap=e=>/^[ \u3000]$/.test(e.ch)?0:Math.min(12,Math.max(0,e.width*.45));
+ for(const g of groups){
+  const lo=byPos.get(g.start),hi=byPos.get(g.end);
+  if(lo===undefined||hi===undefined||hi<lo)continue;
+  const ids=Array.from({length:hi-lo+1},(_,i)=>i+lo);
+  const natural=ids.reduce((sum,i)=>sum+entries[i].width+extra[i]+(i===lo?0:entries[i].gap),0);
+  let remaining=Math.max(0,Math.min(g.width+6,width-2)-natural);
+  let available=ids.filter(i=>cap(entries[i])-extra[i]>.01);
+  while(remaining>.01&&available.length){
+   const share=remaining/available.length;let used=0;
+   for(const i of available){const add=Math.min(share,cap(entries[i])-extra[i]);extra[i]+=add;used+=add}
+   if(used<.01)break;remaining-=used;available=available.filter(i=>cap(entries[i])-extra[i]>.01);
+  }
+ }
+ const widths=entries.map((e,i)=>e.width+e.gap+extra[i]),prefix=[0];
+ for(const w of widths)prefix.push(prefix[prefix.length-1]+w);
+ const protectedRanges=groups.filter(g=>g.kind==='pron').map(g=>[byPos.get(g.start),byPos.get(g.end)]).filter(([a,b])=>a!==undefined&&b!==undefined&&prefix[b+1]-prefix[a]<=width);
+ const allowed=i=>!protectedRanges.some(([a,b])=>a<i&&i<=b);
+ const rows=[];
+ let from=0;
+ while(from<entries.length){
+  let end=from;
+  while(end<entries.length&&prefix[end+1]-prefix[from]+(end===entries.length-1?terminalWidth:0)<=width+.01)end++;
+  if(end===entries.length){rows.push([from,end]);break}
+  if(end===from){rows.push([from,from+1]);from++;continue}
+  let cut=-1;
+  for(let i=end;i>from;i--){
+   if(/^[ \u3000]$/.test(entries[i-1].ch)&&allowed(i)&&entries.slice(from,i).some(e=>!/^[ \u3000]$/.test(e.ch))){cut=i;break}
+  }
+  if(cut<0){for(let i=end;i>from;i--){if(allowed(i)){cut=i;break}}}
+  if(cut<0)cut=end;
+  rows.push([from,cut]);from=cut;
+ }
+ return {extra,rows};
+}
+
 function renderLyrics(target=els.lyrics,readOnly=false){
  target.classList.toggle('memo-view',mode==='memo');
  const all=chars(),sel=selected(),markAt=new Map(),memoAt=new Set(),pronAt=new Set(),pronPriorityAt=pronPriorityPositions(data),body=visibleBody(data),breathAt=new Set(body.breaths.map(b=>b.pos)),separatorAt=new Set(body.separators.map(b=>b.pos));
@@ -1216,25 +1256,8 @@ function renderLyrics(target=els.lyrics,readOnly=false){
    const target=gaps.get(row.start);if(target)content.appendChild(target);
    shell.appendChild(content);row.text.replaceChildren(shell);return;
   }
-  const wrapped=[];
-  children.forEach(c=>{
-   const y=c.getBoundingClientRect().top;
-   if(!wrapped.length||Math.abs(wrapped[wrapped.length-1].y-y)>3)wrapped.push({y,spans:[]});
-   wrapped[wrapped.length-1].spans.push(c)
-  });
-  row.text.replaceChildren();
-  const visuals=[];
-  wrapped.forEach(w=>{
-   const shell=document.createElement('div');shell.className='lyric-visual-row';
-   const content=document.createElement('div');content.className='lyric-visual-content';
-   w.spans.forEach(c=>{const gap=gaps.get(Number(c.dataset.pos));if(gap)content.appendChild(gap);content.appendChild(c)});shell.appendChild(content);row.text.appendChild(shell);
-   visuals.push({shell,content,start:Number(w.spans[0].dataset.pos),end:Number(w.spans[w.spans.length-1].dataset.pos),spans:w.spans})
-  });
-  // Keep an explicit end-of-line insertion target after the final character, even after wrapping.
-  const terminal=gaps.get(row.end+1);
-  if(terminal&&visuals.length)visuals[visuals.length-1].content.appendChild(terminal);
-  if(mode!=='marks'&&mode!=='memo')return;
-  // Symbols and free-form pronunciation share a compact group above their annotated lyric.
+  
+// Symbols and free-form pronunciation share a compact group above their annotated lyric.
   // Separate annotation types before layout; do not merge pronunciation with singing marks.
   const current=[];
   if(mode==='marks'){
@@ -1250,17 +1273,9 @@ function renderLyrics(target=els.lyrics,readOnly=false){
     });
   }
   current.sort((a,b)=>a.start-b.start||a.end-b.end);
-  const located=new Map();
-  current.forEach(group=>{
-   const first=visuals.find(v=>v.end>=group.start&&v.start<=group.end);
-   if(!first)return;
-   const fragStart=Math.max(group.start,first.start),fragEnd=Math.min(group.end,first.end);
-   const a=first.spans.find(c=>Number(c.dataset.pos)===fragStart);
-   const b=first.spans.find(c=>Number(c.dataset.pos)===fragEnd);
-   if(!a||!b)return;
-   const startBox=a.getBoundingClientRect(),endBox=b.getBoundingClientRect(),base=first.shell.getBoundingClientRect();
-   const center=((startBox.left+endBox.right)/2)-base.left;
-   const annotation=document.createElement(readOnly?'span':'button');if(!readOnly)annotation.type='button';annotation.className='inline-annotation';annotation.style.zIndex='2';if(group.memos.length)annotation.classList.add('has-memo');
+  
+   function makeAnnotation(group){
+const annotation=document.createElement(readOnly?'span':'button');if(!readOnly)annotation.type='button';annotation.className='inline-annotation';annotation.style.zIndex='2';if(group.memos.length)annotation.classList.add('has-memo');
    // Single-mark annotations should not occupy a whole badge-sized slot.
    // Keep larger combined annotations (multiple marks, reading, etc.) unchanged.
    if(group.start===group.end && group.marks.length===1 && !group.prons.length && !group.memos.length){
@@ -1289,7 +1304,46 @@ function renderLyrics(target=els.lyrics,readOnly=false){
      annotation.appendChild(read)
    });
    group.memos.forEach(item=>{const memo=document.createElement('span');memo.className='interpretation-label';memo.textContent=item.text;annotation.appendChild(memo)});
-   first.shell.appendChild(annotation);
+   
+    return annotation;
+   }
+   // Measure annotations before visual line breaks.
+   const rowWidth=Math.max(1,row.text.clientWidth||target.clientWidth||320);
+   const previousWhiteSpace=row.text.style.whiteSpace;row.text.style.whiteSpace='nowrap';
+   const entries=children.map(c=>{const pos=Number(c.dataset.pos),gap=gaps.get(pos);return {pos,ch:c.textContent,width:c.getBoundingClientRect().width,gap:gap?gap.getBoundingClientRect().width:0}});
+   const terminalGap=gaps.get(row.end+1),terminalWidth=terminalGap?terminalGap.getBoundingClientRect().width:0;
+   const measuring=document.createElement('div');measuring.className='lyric-visual-row';measuring.style.cssText='position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:'+rowWidth+'px';
+   row.text.appendChild(measuring);
+   for(const group of current){group.annotation=makeAnnotation(group);measuring.appendChild(group.annotation);group.width=group.annotation.getBoundingClientRect().width}
+   const localGroups=current.map(g=>({...g,start:Math.max(row.start,g.start),end:Math.min(row.end,g.end)}));
+   const plan=planLyricSpacing(entries,localGroups,Math.max(1,rowWidth-1),terminalWidth);
+   measuring.remove();row.text.style.whiteSpace=previousWhiteSpace;
+   for(let i=0;i<children.length;i++){const amount=plan.extra[i];if(amount>.01){children[i].style.paddingLeft=amount/2+'px';children[i].style.paddingRight=amount/2+'px'}}
+   const wrapped=plan.rows.map(([a,b])=>({spans:children.slice(a,b)}));
+   row.text.replaceChildren();
+  const visuals=[];
+  wrapped.forEach(w=>{
+   const shell=document.createElement('div');shell.className='lyric-visual-row';
+   const content=document.createElement('div');content.className='lyric-visual-content';
+   w.spans.forEach(c=>{const gap=gaps.get(Number(c.dataset.pos));if(gap)content.appendChild(gap);content.appendChild(c)});shell.appendChild(content);row.text.appendChild(shell);
+   visuals.push({shell,content,start:Number(w.spans[0].dataset.pos),end:Number(w.spans[w.spans.length-1].dataset.pos),spans:w.spans})
+  });
+  // Keep an explicit end-of-line insertion target after the final character, even after wrapping.
+  const terminal=gaps.get(row.end+1);
+  if(terminal&&visuals.length)visuals[visuals.length-1].content.appendChild(terminal);
+  if(mode!=='marks'&&mode!=='memo')return;
+  const located=new Map();
+  current.forEach(group=>{
+   const first=visuals.find(v=>v.end>=group.start&&v.start<=group.end);
+   if(!first)return;
+   const fragStart=Math.max(group.start,first.start),fragEnd=Math.min(group.end,first.end);
+   const a=first.spans.find(c=>Number(c.dataset.pos)===fragStart);
+   const b=first.spans.find(c=>Number(c.dataset.pos)===fragEnd);
+   if(!a||!b)return;
+   const startBox=a.getBoundingClientRect(),endBox=b.getBoundingClientRect(),base=first.shell.getBoundingClientRect();
+   const center=((startBox.left+endBox.right)/2)-base.left;
+   const annotation=group.annotation;
+    first.shell.appendChild(annotation);
    if(!located.has(first))located.set(first,[]);
    located.get(first).push({annotation,center,start:fragStart,end:fragEnd,kind:group.kind,textWidth:endBox.right-startBox.left,symbol:group.marks[0]?.symbol||null})
   });
@@ -2273,9 +2327,11 @@ $('library-restore-file').addEventListener('change',async e=>{
 });
 render();renderLibrary();showView('library');refreshStorageStatus();setQuickClickStatus('準備完了：ボタンを押すと保存処理が始まります');
 // Recompute visual line breaks when the browser width changes (e.g., phone rotation).
-let lyricWidth=Math.round(els.lyrics.getBoundingClientRect().width);
+let lyricWidth=0;
 window.addEventListener('resize',()=>{
- const w=Math.round(els.lyrics.getBoundingClientRect().width);
+ if(lastView!=='reader'&&lastView!=='editor')return;
+ const active=lastView==='reader'?$('reader-lyrics'):els.lyrics;
+ const w=Math.round(active.getBoundingClientRect().width);
  if(w!==lyricWidth){lyricWidth=w;if(lastView==='reader')renderReader();else renderLyrics()}
 });
 let guideSeen=false;try{guideSeen=storageOK&&localStorage.getItem(GUIDE_KEY)==='1'}catch(e){}if(!guideSeen){guideVisible=true;updateGuide()}
