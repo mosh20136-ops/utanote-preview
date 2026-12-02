@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.14.29</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.14.30</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -428,7 +428,7 @@
 .inline-annotation.single-glyph.accent-only .mark-glyph{font-size:15px;min-height:18px;line-height:1;padding:0}
 .inline-annotation.pron-only{min-height:19px}
 
-/* v3.14.29: section navigation */
+/* v3.14.30: section navigation */
 .section-navigation{padding:12px 18px 8px;border-bottom:1px solid #eee9f7;background:#fdfcff}
 .section-navigation .section-nav-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 0 8px}
 .section-nav-caption{font-size:11px;font-weight:750;color:#8c81a3;min-width:55px}
@@ -476,7 +476,7 @@
 .lyric-row[hidden]{display:none!important}
 @media(max-width:580px){.section-navigation,.section-setup{padding-left:12px;padding-right:12px}.section-config-inputs{grid-template-columns:1fr}.section-tab{padding:7px 10px}}
 
-/* v3.14.29: consistent, font-independent long-tone bar */
+/* v3.14.30: consistent, font-independent long-tone bar */
 .long-tone-line{
  display:inline-block;width:21px;height:3.4px;max-width:100%;
  border-radius:2px;background:currentColor;vertical-align:middle;flex:0 0 auto;
@@ -486,11 +486,41 @@
 .inline-annotation .mark-glyph[data-tone="━"] .long-tone-line{width:19px;height:3px}
 .quick-edit-options button[data-tone="━"] .long-tone-line{width:21px;height:3.4px}
 .build-version{display:block;margin-top:4px!important;margin-bottom:0!important;font-size:10px!important;letter-spacing:.02em!important;font-weight:600!important;color:#7e7796!important}
+
+/* v3.14.30: match the visual stroke weight of the custom long-tone line. */
+:is(#quick-buttons button[data-symbol],#symbol-grid button[data-symbol],#voice-grid button[data-symbol],.quick-edit-options button[data-tone],.inline-annotation .mark-glyph[data-tone]):not([data-symbol="━"]):not([data-tone="━"]){
+  font-weight:900;
+  -webkit-text-stroke:1.15px currentColor;
+  paint-order:stroke fill;
+}
+/* Smaller lyric annotations need a slightly thinner outline to stay legible. */
+.inline-annotation .mark-glyph[data-tone]:not([data-tone="━"]){
+  -webkit-text-stroke:1px currentColor;
+}
+/* The existing bold voice-character labels and accent dot do not need the full outline. */
+:is(#quick-buttons button[data-symbol],#symbol-grid button[data-symbol],#voice-grid button[data-symbol],.quick-edit-options button[data-tone],.inline-annotation .mark-glyph[data-tone]):is([data-symbol="息"],[data-symbol="強"],[data-symbol="裏"],[data-symbol="エ"],[data-tone="息"],[data-tone="強"],[data-tone="裏"],[data-tone="エ"]){
+  -webkit-text-stroke:.4px currentColor;
+}
+:is(#quick-buttons button[data-symbol],#symbol-grid button[data-symbol],.quick-edit-options button[data-tone],.inline-annotation .mark-glyph[data-tone]):is([data-symbol="・"],[data-tone="・"]){
+  -webkit-text-stroke:.6px currentColor;
+}
+/* Breath and phrasing icons use the same weight as the other symbols. */
+#quick-breath,#quick-separator,.breath-gap.has-breath,.separator-gap.has-separator{
+  font-weight:900;
+  -webkit-text-stroke:1.15px currentColor;
+  paint-order:stroke fill;
+}
+/* Keep descriptive captions and input labels sharp rather than outlining them. */
+#symbol-grid .symbol small,#voice-grid .symbol small{
+  -webkit-text-stroke:0;
+  paint-order:normal;
+}
+
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">試作版 v3.14.29</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">試作版 v3.14.30</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="library-view" class="page-view" aria-label="曲一覧">
     <div class="page-intro"><span class="eyebrow">YOUR SONGBOOK</span><h1>歌いたい曲を、<br><em>ここから。</em></h1><p>歌詞に想いを重ねて、自分らしい歌を育てよう。</p></div>
