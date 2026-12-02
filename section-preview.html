@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.14.33</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.14.34</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -428,7 +428,7 @@
 .inline-annotation.single-glyph.accent-only .mark-glyph{font-size:15px;min-height:18px;line-height:1;padding:0}
 .inline-annotation.pron-only{min-height:19px}
 
-/* v3.14.33: section navigation */
+/* v3.14.34: section navigation */
 .section-navigation{padding:12px 18px 8px;border-bottom:1px solid #eee9f7;background:#fdfcff}
 .section-navigation .section-nav-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 0 8px}
 .section-nav-caption{font-size:11px;font-weight:750;color:#8c81a3;min-width:55px}
@@ -476,7 +476,7 @@
 .lyric-row[hidden]{display:none!important}
 @media(max-width:580px){.section-navigation,.section-setup{padding-left:12px;padding-right:12px}.section-config-inputs{grid-template-columns:1fr}.section-tab{padding:7px 10px}}
 
-/* v3.14.33: consistent, font-independent long-tone bar */
+/* v3.14.34: consistent, font-independent long-tone bar */
 .long-tone-line{
  display:inline-block;width:21px;height:3.4px;max-width:100%;
  border-radius:2px;background:currentColor;vertical-align:middle;flex:0 0 auto;
@@ -487,7 +487,7 @@
 .quick-edit-options button[data-tone="━"] .long-tone-line{width:21px;height:3.4px}
 .build-version{display:block;margin-top:4px!important;margin-bottom:0!important;font-size:10px!important;letter-spacing:.02em!important;font-weight:600!important;color:#7e7796!important}
 
-/* v3.14.33: match the visual stroke weight of the custom long-tone line. */
+/* v3.14.34: match the visual stroke weight of the custom long-tone line. */
 :is(#quick-buttons button[data-symbol],#symbol-grid button[data-symbol],#voice-grid button[data-symbol],.quick-edit-options button[data-tone],.inline-annotation .mark-glyph[data-tone]):not([data-symbol="━"]):not([data-tone="━"]){
   font-weight:900;
   -webkit-text-stroke:1.15px currentColor;
@@ -526,7 +526,7 @@
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">試作版 v3.14.33</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">試作版 v3.14.34</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="library-view" class="page-view" aria-label="曲一覧">
     <div class="page-intro"><span class="eyebrow">YOUR SONGBOOK</span><h1>歌いたい曲を、<br><em>ここから。</em></h1><p>歌詞に想いを重ねて、自分らしい歌を育てよう。</p></div>
@@ -1090,7 +1090,7 @@ function selectSectionTab(e){
 function render(){renderLyrics();renderSectionNavigation($('editor-section-nav'));renderSectionSetup();renderStatus();renderList();renderToolbar();renderSelectionInspector();$('undo').disabled=history.length===0}
 function renderLyrics(target=els.lyrics,readOnly=false){
  target.classList.toggle('memo-view',mode==='memo');
- const all=chars(),sel=selected(),markAt=new Map(),memoAt=new Set(),pronAt=new Set(),body=visibleBody(data),breathAt=new Set(body.breaths.map(b=>b.pos)),separatorAt=new Set(body.separators.map(b=>b.pos));
+ const all=chars(),sel=selected(),markAt=new Map(),memoAt=new Set(),pronAt=new Set(),pronPriorityAt=pronPriorityPositions(data),body=visibleBody(data),breathAt=new Set(body.breaths.map(b=>b.pos)),separatorAt=new Set(body.separators.map(b=>b.pos));
  body.marks.forEach(m=>{for(let i=m.start;i<=m.end;i++){if(!markAt.has(i))markAt.set(i,[]);markAt.get(i).push(m.symbol)}});
  data.memos.forEach(m=>{for(let i=m.start;i<=m.end;i++)memoAt.add(i)});
  data.prons.forEach(m=>{for(let i=m.start;i<=m.end;i++)pronAt.add(i)});
@@ -1144,12 +1144,12 @@ function renderLyrics(target=els.lyrics,readOnly=false){
   // The first letter in each explicit line also has a preceding insertion target.
   lineText.appendChild(makeGap(i,i===lineStart?'start':'middle'));
   const span=document.createElement('span');span.className='char';span.dataset.pos=String(i);span.textContent=ch;
-  // v3.10.1: singing marks and pronunciation readings keep independent underline lanes.
-  // Earlier versions painted both on the same bottom line, hiding the reading's teal color.
+  // Pronunciation-local expressions take priority, including the underline layer.
+  // Plain pronunciation notes retain their original body indicator until expressions are added.
   if(mode==='marks'){
    const symbols=markAt.get(i)||[];
-   const underlineSymbols=[...new Set(symbols.filter(symbol=>!VOICE_TONES.includes(symbol)))];
-   const hasMark=underlineSymbols.length>0,hasPron=pronAt.has(i);
+   const {underlineSymbols,hasPron}=bodyUnderlineState(symbols,pronAt.has(i),pronPriorityAt.has(i));
+   const hasMark=underlineSymbols.length>0;
    // Voice tone displays as text color. A priority resolves overlapping ranges without deleting marks.
    const textTone=VOICE_TONE_PRIORITY.find(symbol=>symbols.includes(symbol));
    if(textTone){
@@ -1655,6 +1655,14 @@ function normalizePE(raw,text){
 }
 function hasPE(p){return !!p.expressions?.length}
 function bodyForPE(p,content=data){return [...content.marks.filter(x=>x.start<=p.end&&x.end>=p.start).map(x=>({...x,kind:'mark'})),...content.breaths.filter(x=>x.pos>=p.start&&x.pos<=p.end+1).map(x=>({...x,kind:'breath'})),...content.separators.filter(x=>x.pos>=p.start&&x.pos<=p.end+1).map(x=>({...x,kind:'separator'}))]}
+function pronPriorityPositions(content){
+ const positions=new Set();
+ for(const p of content.prons.filter(hasPE))for(let i=p.start;i<=p.end;i++)positions.add(i);
+ return positions;
+}
+function bodyUnderlineState(symbols,hasPron,priority){
+ return {underlineSymbols:priority?[]:[...new Set(symbols.filter(symbol=>!VOICE_TONES.includes(symbol)))],hasPron:hasPron&&!priority};
+}
 function visibleBody(content){
  const active=content.prons.filter(hasPE),hidden=i=>active.some(p=>i>=p.start&&i<=p.end),point=i=>active.some(p=>i>=p.start&&i<=p.end+1),marks=[];
  for(const m of content.marks){let run=null;for(let i=m.start;i<=m.end+1;i++){if(i<=m.end&&!hidden(i)){if(run===null)run=i}else if(run!==null){marks.push({...m,start:run,end:i-1});run=null}}}
@@ -1718,7 +1726,6 @@ function choosePEInheritance(originals){
   const p=document.createElement('p');p.textContent='発音注釈に引き継ぐ表現を選択してください。';body.append(p);
   const selected=new Set();
   for(const x of originals){const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.addEventListener('change',()=>{if(c.checked)selected.add(x.id);else selected.delete(x.id)});label.append(c,document.createTextNode(peName(x)+' ／ '+(x.kind==='mark'?excerpt(x.start,x.end):breathLocation(x.pos))));body.append(label)}
-  const note=document.createElement('p');note.textContent='選択しなかった表現は、本文側に非表示で残ります。';note.style.color='#74698f';body.append(note);
   actions.append(peButton('キャンセル',()=>finish(null)),peButton('保存する',()=>finish([...selected]),'pe-save'));
  })
 }
