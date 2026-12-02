@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.14.26</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.14.27</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -428,7 +428,7 @@
 .inline-annotation.single-glyph.accent-only .mark-glyph{font-size:15px;min-height:18px;line-height:1;padding:0}
 .inline-annotation.pron-only{min-height:19px}
 
-/* v3.14.26: section navigation */
+/* v3.14.27: section navigation */
 .section-navigation{padding:12px 18px 8px;border-bottom:1px solid #eee9f7;background:#fdfcff}
 .section-navigation .section-nav-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 0 8px}
 .section-nav-caption{font-size:11px;font-weight:750;color:#8c81a3;min-width:55px}
@@ -461,6 +461,9 @@
 .section-custom-wrapper{grid-column:1/-1}
 .section-custom-wrapper[hidden]{display:none!important}
 .section-range-status{margin:12px 0 10px;color:#66548d;font-size:12px;font-weight:800}
+.section-range-help{font-size:12px;font-weight:650;color:#66548d;line-height:1.55}
+.selection-guide{flex-basis:100%;font-size:11px;font-weight:600;line-height:1.5;color:#456c9a}
+.section-config-actions button:disabled{opacity:.45;cursor:not-allowed}
 .section-config-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .section-existing{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .section-existing-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;background:#faf8ff;border-radius:9px;font-size:12px;flex-wrap:wrap}
@@ -473,7 +476,7 @@
 .lyric-row[hidden]{display:none!important}
 @media(max-width:580px){.section-navigation,.section-setup{padding-left:12px;padding-right:12px}.section-config-inputs{grid-template-columns:1fr}.section-tab{padding:7px 10px}}
 
-/* v3.14.26: consistent, font-independent long-tone bar */
+/* v3.14.27: consistent, font-independent long-tone bar */
 .long-tone-line{
  display:inline-block;width:21px;height:3.4px;max-width:100%;
  border-radius:2px;background:currentColor;vertical-align:middle;flex:0 0 auto;
@@ -575,9 +578,9 @@
     </div>
     <p class="helptext">キー情報は曲全体に保存されます。音源のキーは変更しません。</p>
   </section>
-  <section class="tutorial" id="tutorial" aria-live="polite" hidden><div class="tutorial-top"><strong id="tutorial-title">1 / 3　歌詞を選択</strong><button type="button" class="link-btn" id="skip-tutorial">スキップ ×</button></div><p id="tutorial-detail">最初の文字と最後の文字を順番にタップ。1文字なら、そのまま記号を選べるよ。</p><div class="tour-bottom"><span class="dots"><i class="dot active"></i><i class="dot"></i><i class="dot"></i></span><span style="font-size:10px;color:#85749a">実際に操作して進めよう</span></div></section>
+  <section class="tutorial" id="tutorial" aria-live="polite" hidden><div class="tutorial-top"><strong id="tutorial-title">1 / 3　歌詞を選択</strong><button type="button" class="link-btn" id="skip-tutorial">スキップ ×</button></div><p id="tutorial-detail">最初と最後の文字を順にタップ。途中の文字は自動で選択されます。1文字だけなら1回タップでOK。</p><div class="tour-bottom"><span class="dots"><i class="dot active"></i><i class="dot"></i><i class="dot"></i></span><span style="font-size:10px;color:#85749a">実際に操作して進めよう</span></div></section>
   <div class="quick-palette" id="quick-palette" aria-label="歌詞を見ながら記号を付ける簡易パレット">
-    <span class="quick-context" id="quick-context">文字を2回タップして選択</span>
+    <span class="quick-context" id="quick-context">① 最初の文字をタップ</span>
     <div class="quick-buttons" id="quick-buttons" aria-label="グループ別の歌唱記号">
       <div class="quick-symbol-group" role="group" aria-label="抑揚">
         <span class="quick-symbol-group-name" aria-hidden="true">抑揚</span>
@@ -638,21 +641,21 @@
      <div class="section-setup">
        <button type="button" id="section-config-toggle" class="section-setup-toggle" aria-expanded="false">＋ セクションを設定</button>
        <div class="section-config-body" id="section-config-body" hidden>
-         <p>上の「番・構成」タブで表示を切り替えながら、歌詞の行番号をタップして範囲を選択します。登録済みのセクション名から直接編集でき、既存範囲への上書きも可能です。</p>
+         <p><strong>最初の行 → 最後の行</strong>を順にタップ。<strong>途中の行は自動で選択</strong>されます。1行だけなら同じ行を2回タップしてください。</p>
          <div class="section-config-inputs">
            <label for="section-verse-input">何番<select id="section-verse-input"><option value="1番">1番</option><option value="2番">2番</option><option value="3番">3番</option><option value="4番">4番</option><option value="5番">5番</option><option value="6番">6番</option><option value="7番">7番</option><option value="8番">8番</option><option value="9番">9番</option><option value="10番">10番</option><option value="番なし">番なし</option></select></label>
          <label for="section-label-input">セクション<select id="section-label-input"><option value="Aメロ">Aメロ</option><option value="Bメロ">Bメロ</option><option value="Cメロ">Cメロ</option><option value="サビ">サビ</option><option value="落ちサビ">落ちサビ</option><option value="ラスサビ">ラスサビ</option><option value="__custom_section_label__">その他（自由入力）</option></select></label>
             <label for="section-custom-label" class="section-custom-wrapper" id="section-custom-wrapper" hidden>セクション名（30文字以内）<input type="text" id="section-custom-label" maxlength="30" placeholder="例：ブリッジ、語り、Dメロ" autocomplete="off"></label>
          </div>
-         <div id="section-range-status" class="section-range-status" role="status">まだ行が選択されていません。</div>
-         <div class="section-config-actions"><button type="button" id="section-save" class="reg-save">セクションを保存</button><button type="button" id="section-cancel" class="secondary-action">選択を解除</button></div>
+         <div id="section-range-status" class="section-range-status" role="status" aria-live="polite">① 最初の行をタップしてください。</div>
+         <div class="section-config-actions"><button type="button" id="section-save" class="reg-save" disabled>セクションを保存</button><button type="button" id="section-cancel" class="secondary-action">選択を解除</button></div>
          <div id="section-existing" class="section-existing" aria-label="登録済みセクション"></div>
        </div>
      </div>
      <div id="lyrics" class="lyrics" aria-label="タップで範囲選択できる歌詞"></div>
   </section>
-  <div class="selection-progress" aria-live="polite" id="selection-progress"><span>選択操作</span><span class="stage active" id="select-start-stage">① 開始位置</span><span class="stage" id="select-end-stage">② 終了位置</span><span class="stage" id="select-done-stage">✓ 確定</span></div>
-  <div class="selection-bar" role="status" aria-live="polite"><div><p id="selection-status">まず歌詞の開始文字をタップしてね。</p><div class="selection-tip" id="edit-message"></div></div><button class="mini-btn" type="button" id="clear">選択を解除</button></div>
+  <div class="selection-progress" aria-live="polite" id="selection-progress"><span>歌詞の部分選択</span><span class="stage active" id="select-start-stage">① 最初の文字</span><span class="stage" id="select-end-stage">② 最後の文字</span><span class="stage" id="select-done-stage">✓ 選択完了</span><div class="selection-guide">最初と最後の文字を順にタップ。途中の文字は自動で選択されます。1文字だけなら1回タップでOK。</div></div>
+  <div class="selection-bar" role="status" aria-live="polite"><div><p id="selection-status">① 選びたい部分の最初の文字をタップしてください。</p><div class="selection-tip" id="edit-message"></div></div><button class="mini-btn" type="button" id="clear">選択を解除</button></div>
 
   <section class="panel" id="editor-panel">
     <div id="marks-panel"><div class="panel-head"><h3 id="palette-title">✦ 記号を付ける</h3></div>
@@ -994,7 +997,12 @@ function saveSection(){
 function renderSectionSetup(){
  if(!sectionEditActive)return;
  const r=sectionPickRange();
- $('section-range-status').textContent=r?'選択中：'+(r.startLine+1)+'〜'+(r.endLine+1)+'行目':'未選択：歌詞の行番号をタップしてください';
+ $('section-range-status').textContent=sectionPickPhase===0
+  ?'① 最初の行をタップしてください。'
+  :sectionPickPhase===1
+  ?'② 最後の行をタップしてください（'+(sectionPickStart+1)+'行目から選択中）。1行だけなら同じ行をもう一度タップ。'
+  :'✓ '+(r.startLine+1)+(r.startLine===r.endLine?'行目':('〜'+(r.endLine+1)+'行目'))+'を選択しました。番とセクションを確認して保存してください。';
+ $('section-save').disabled=sectionPickPhase!==2;
  const list=$('section-existing');list.replaceChildren();
  for(const sec of data.sections||[]){
    const item=document.createElement('div');item.className='section-existing-item';
@@ -1081,6 +1089,7 @@ function renderLyrics(target=els.lyrics,readOnly=false){
     }
     const picker=document.createElement('button');picker.type='button';picker.className='section-line-pick';
     picker.dataset.sectionLine=String(lineIndex);picker.textContent=(lineIndex+1)+'行目を選択';
+    picker.setAttribute('aria-label',(lineIndex+1)+'行目を'+(sectionPickPhase===1?'終了行':'開始行')+'として選択');
     const r=sectionPickRange(),chosen=!!r&&lineIndex>=r.startLine&&lineIndex<=r.endLine;
     picker.setAttribute('aria-pressed',String(chosen));line.appendChild(picker);
    }
@@ -1298,7 +1307,7 @@ function renderLyrics(target=els.lyrics,readOnly=false){
  }
  if(flashRange)flashRange=null
 }
-function renderStatus(){updateSelectionProgress();if(mode==='marks'&&separatorMode){document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent='';els.status.textContent='区切り挿入中：＋をタップして「/」を配置。通常の記号は挿入モードを終了すると選べます。';return}if(mode==='marks'&&breathMode){document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent='';els.status.textContent='ブレス挿入中：＋をタップして「∨」を配置。通常の記号は挿入モードを終了すると選べます。';return}const sel=selected();if(editingMark){const mark=data.marks.find(m=>m.id===editingMark);$('edit-message').textContent=mark?'変更中：現在の「'+mark.symbol+'」を、下のボタンで置き換えます。':'';document.querySelector('.selection-bar').classList.toggle('edit-active',!!mark)}else{document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent=''}if(!sel){els.status.textContent='まず歌詞の開始文字をタップしてね。';return}const text=excerpt(sel.start,sel.end);if(!selectionDone){els.status.textContent='「'+text+'」から選択中。終了文字をタップ（1文字ならそのまま記号を選択）';return}els.status.textContent='選択：「'+text+'」  →  下で'+(mode==='marks'?'記号や発音注釈を追加':'メモを入力')}
+function renderStatus(){updateSelectionProgress();if(mode==='marks'&&separatorMode){document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent='';els.status.textContent='区切り挿入中：＋をタップして「/」を配置。通常の記号は挿入モードを終了すると選べます。';return}if(mode==='marks'&&breathMode){document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent='';els.status.textContent='ブレス挿入中：＋をタップして「∨」を配置。通常の記号は挿入モードを終了すると選べます。';return}const sel=selected();if(editingMark){const mark=data.marks.find(m=>m.id===editingMark);$('edit-message').textContent=mark?'変更中：現在の「'+mark.symbol+'」を、下のボタンで置き換えます。':'';document.querySelector('.selection-bar').classList.toggle('edit-active',!!mark)}else{document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent=''}if(!sel){els.status.textContent='① 選びたい部分の最初の文字をタップしてください。';return}const text=excerpt(sel.start,sel.end);if(!selectionDone){els.status.textContent='② 最後の文字をタップしてください（「'+text+'」から選択中）。1文字ならこのまま記号やメモを付けられます。';return}els.status.textContent='✓ 「'+text+'」を選択しました。'+(mode==='marks'?'歌唱記号や読み・発音を付けられます。':'解釈メモを入力できます。')}
 function updateSelectionProgress(){const stage=(breathMode||separatorMode)?'breath':start===null?'start':selectionDone?'done':'end';$('select-start-stage').classList.toggle('active',stage==='start');$('select-end-stage').classList.toggle('active',stage==='end');$('select-done-stage').classList.toggle('active',stage==='done');$('selection-progress').hidden=stage==='breath'||sectionEditActive}
 function renderToolbar(){
  $('breath-toggle').setAttribute('aria-pressed',String(breathMode));
@@ -1327,7 +1336,7 @@ function renderToolbar(){
  $('quick-pron-form').hidden=!quickPronOpen||mode!=='marks'||insertionActive;
  $('quick-memo-form').hidden=mode!=='memo';
  $('quick-pron-toggle').setAttribute('aria-pressed',String(quickPronOpen));
- const sel=selected();$('quick-context').textContent=separatorMode?'/ の挿入位置をタップ':breathMode?'∨ の挿入位置をタップ':!sel?'開始文字をタップ':!selectionDone?'終了文字をタップ':('選択：'+excerpt(sel.start,sel.end).slice(0,14));
+ const sel=selected();$('quick-context').textContent=separatorMode?'/ の挿入位置をタップ':breathMode?'∨ の挿入位置をタップ':!sel?'① 最初の文字をタップ':!selectionDone?'② 最後の文字をタップ':('選択：'+excerpt(sel.start,sel.end).slice(0,14));
  // In memo mode the sticky editor replaces the duplicate bottom editor.
  $('editor-panel').hidden=mode==='memo'||sectionEditActive;
  document.querySelector('.selection-bar').hidden=sectionEditActive;
@@ -1645,7 +1654,7 @@ function addMark(symbol){
 }
 function saveMemo(textOverride){const sel=selected();if(!sel){toast('先に歌詞をタップしてね');return}const value=(typeof textOverride==='string'?textOverride:els.memoInput.value).trim();if(!value){toast('メモを入力してね');return}const existing=data.memos.find(m=>m.start===sel.start&&m.end===sel.end);flashRange=sel;discardNoteDraft('memo');const saved=change(()=>{if(existing)existing.text=value;else data.memos.push({...sel,text:value,id:newId()})});pendingMemo=false;els.memoInput.value=value;$('quick-memo-input').value=value;toast(saved?'解釈メモを保存しました':'画面内には反映済みですが、ブラウザ保存に失敗しました')}
 function setMode(newMode){flushNoteDrafts(false);closeQuickEdit();if(!['marks','memo'].includes(newMode))return;mode=newMode;if(mode==='memo'){breathMode=false;separatorMode=false;}editingMark=null;loadMemoForRange();loadPronForRange();render();if(guideVisible&&guideStep===2&&mode==='memo'){guideVisible=false;updateGuide();try{if(storageOK)localStorage.setItem(GUIDE_KEY,'1')}catch(e){}toast('ガイド完了！自由に使ってみよう ✦')}}
-function updateGuide(){const t=$('tutorial');t.hidden=!guideVisible;if(!guideVisible)return;const titles=['1 / 3　範囲を選ぶ','2 / 3　歌唱記号を付ける','3 / 3　解釈メモに切り替える'];const details=['歌詞の開始文字と終了文字を順にタップしてみよう。','下にある好きな記号をタップして、選択範囲に付けてみよう。','上の「解釈メモ」をタップして、画面を切り替えてみよう。'];$('tutorial-title').textContent=titles[guideStep];$('tutorial-detail').textContent=details[guideStep];t.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i<=guideStep))}
+function updateGuide(){const t=$('tutorial');t.hidden=!guideVisible;if(!guideVisible)return;const titles=['1 / 3　範囲を選ぶ','2 / 3　歌唱記号を付ける','3 / 3　解釈メモに切り替える'];const details=['歌詞の最初と最後の文字を順にタップ。途中は自動で選択されます。1文字なら1回タップでOK。','下にある好きな記号をタップして、選択範囲に付けてみよう。','上の「解釈メモ」をタップして、画面を切り替えてみよう。'];$('tutorial-title').textContent=titles[guideStep];$('tutorial-detail').textContent=details[guideStep];t.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i<=guideStep))}
 function beginGuide(){guideStep=0;guideVisible=true;setMode('marks');updateGuide();$('tutorial').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function selectRange(s,e){breathMode=false;separatorMode=false;start=s;end=e;selectionDone=true;editingMark=null;loadMemoForRange();render();document.querySelector('.selection-bar').scrollIntoView({behavior:'smooth',block:'nearest'})}
 // Delegation keeps mobile taps and mouse clicks on the same interaction path.
