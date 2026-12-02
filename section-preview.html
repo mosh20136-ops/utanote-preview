@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.14.32</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.14.33</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -428,7 +428,7 @@
 .inline-annotation.single-glyph.accent-only .mark-glyph{font-size:15px;min-height:18px;line-height:1;padding:0}
 .inline-annotation.pron-only{min-height:19px}
 
-/* v3.14.32: section navigation */
+/* v3.14.33: section navigation */
 .section-navigation{padding:12px 18px 8px;border-bottom:1px solid #eee9f7;background:#fdfcff}
 .section-navigation .section-nav-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 0 8px}
 .section-nav-caption{font-size:11px;font-weight:750;color:#8c81a3;min-width:55px}
@@ -476,7 +476,7 @@
 .lyric-row[hidden]{display:none!important}
 @media(max-width:580px){.section-navigation,.section-setup{padding-left:12px;padding-right:12px}.section-config-inputs{grid-template-columns:1fr}.section-tab{padding:7px 10px}}
 
-/* v3.14.32: consistent, font-independent long-tone bar */
+/* v3.14.33: consistent, font-independent long-tone bar */
 .long-tone-line{
  display:inline-block;width:21px;height:3.4px;max-width:100%;
  border-radius:2px;background:currentColor;vertical-align:middle;flex:0 0 auto;
@@ -487,7 +487,7 @@
 .quick-edit-options button[data-tone="━"] .long-tone-line{width:21px;height:3.4px}
 .build-version{display:block;margin-top:4px!important;margin-bottom:0!important;font-size:10px!important;letter-spacing:.02em!important;font-weight:600!important;color:#7e7796!important}
 
-/* v3.14.32: match the visual stroke weight of the custom long-tone line. */
+/* v3.14.33: match the visual stroke weight of the custom long-tone line. */
 :is(#quick-buttons button[data-symbol],#symbol-grid button[data-symbol],#voice-grid button[data-symbol],.quick-edit-options button[data-tone],.inline-annotation .mark-glyph[data-tone]):not([data-symbol="━"]):not([data-tone="━"]){
   font-weight:900;
   -webkit-text-stroke:1.15px currentColor;
@@ -520,11 +520,13 @@
  
 .pron-detail{display:inline-flex;align-items:flex-end;gap:1px;max-width:min(85vw,320px);overflow:hidden}.pron-unit{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:9px;line-height:1.2;flex-shrink:0}.pron-glyph{font-size:13px;color:var(--tone,#6949bd);font-weight:800}.pron-point{color:#98601c;font-size:13px;font-weight:900}.pron-detail .pron-char{font-size:12px;white-space:pre}
 #pron-expr-dialog{width:min(520px,92vw);max-height:85vh;overflow:auto;border:1px solid #dcd1fa;border-radius:16px;padding:16px;color:#302844;background:white}#pron-expr-dialog::backdrop{background:#30284466}#pron-expr-dialog h3{margin:0 0 8px}#pron-expr-dialog p{font-size:12px;line-height:1.5}#pron-expr-dialog button{font:inherit;font-size:13px;min-height:36px;padding:7px;border:1px solid #ddd3ef;border-radius:8px;background:white;color:#40355c}#pron-expr-dialog button[aria-pressed=true]{background:#e7ddff;border-color:#7954bd}#pron-expr-dialog button:disabled{opacity:.5}#pron-expr-dialog .pe-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}#pron-expr-dialog .pe-letter{min-width:44px;min-height:44px;font-size:18px}#pron-expr-dialog .pe-gap{min-width:28px;min-height:44px;color:#98601c}#pron-expr-dialog .pe-save{background:#6949bd;color:white}#pe-list{max-height:27vh;overflow:auto}#pe-inherit label{display:block;padding:6px;font-size:13px}#pe-inherit input{width:auto;margin-right:6px}
+
+#pe-choice-dialog{width:min(460px,92vw);max-height:85vh;overflow:auto;border:1px solid #dcd1fa;border-radius:16px;padding:16px;background:#fff;color:#302844}#pe-choice-dialog::backdrop{background:#30284466}#pe-choice-dialog h3{font-size:17px;margin:0 0 8px}#pe-choice-dialog p{font-size:13px;line-height:1.5;margin:8px 0}#pe-choice-dialog .pe-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}#pe-choice-dialog button{font:inherit;font-size:13px;min-height:44px;padding:8px 12px;border:1px solid #ddd3ef;border-radius:8px;background:#fff;color:#40355c;cursor:pointer}#pe-choice-dialog button[aria-pressed=true]{background:#e7ddff;border-color:#7954bd}#pe-choice-dialog .pe-letter{min-width:44px;font-size:19px}#pe-choice-dialog .pe-gap{min-width:44px;color:#98601c}#pe-choice-dialog .pe-save{background:#6949bd;color:#fff}#pe-choice-dialog .pe-danger{color:#a13359}#pe-choice-dialog button:disabled{opacity:.45}#pe-choice-dialog label{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px}#pe-choice-dialog input{width:auto;accent-color:#6949bd}#pe-choice-old{background:#f7f4ff;border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}#pe-choice-body{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">試作版 v3.14.32</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">試作版 v3.14.33</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="library-view" class="page-view" aria-label="曲一覧">
     <div class="page-intro"><span class="eyebrow">YOUR SONGBOOK</span><h1>歌いたい曲を、<br><em>ここから。</em></h1><p>歌詞に想いを重ねて、自分らしい歌を育てよう。</p></div>
@@ -737,6 +739,7 @@
   <div class="quick-edit-footer">記号のボタンで変更。発音・解釈は入力後に「保存」を押します。</div>
 </section>
 <dialog id="pron-expr-dialog" aria-label="発音注釈の歌唱表現"><h3>発音注釈の歌唱表現</h3><p id="pe-context"></p><div class="pe-row"><label for="pe-text">発音注釈</label><input id="pe-text" type="text" maxlength="80" autocomplete="off" style="min-width:100px;flex:1"><button type="button" id="pe-text-change">変更を反映</button></div><div class="pe-row" id="pe-mode"></div><div class="pe-row" id="pe-letters"></div><p id="pe-selection"></p><div class="pe-row" id="pe-palette"></div><div id="pe-list"></div><div id="pe-inherit"></div><div class="pe-row"><button type="button" id="pe-cancel">キャンセル</button><button type="button" class="pe-save" id="pe-save">保存する</button></div></dialog>
+<dialog id="pe-choice-dialog" aria-labelledby="pe-choice-title"><h3 id="pe-choice-title"></h3><div id="pe-choice-body"></div><div id="pe-choice-actions" class="pe-row"></div></dialog>
 <div id="toast" class="toast" aria-live="polite" role="status"></div>
 <script>
 (function(){
@@ -1545,9 +1548,9 @@ function showQuickEdit(){
    field.className='quick-edit-text';field.value=item.text;field.maxLength=mode==='memo'?500:80;
    field.setAttribute('aria-label',mode==='memo'?'解釈メモを編集':'発音注釈を編集');
    field.addEventListener('keydown',e=>{if(e.key==='Enter'&&field.tagName==='INPUT'){e.preventDefault();saveInline()}});
-   const saveInline=()=>{
+   const saveInline=async()=>{
     const text=field.value.trim();if(!text){toast('空欄の場合は「削除」を使ってください');return}
-    const found=(mode==='memo'?data.memos:data.prons).find(x=>x.id===item.id);const next=mode==='marks'&&found?remapPE(found,text):null;if(mode==='marks'&&next===null)return;change(()=>{if(found){found.text=text;if(mode==='marks')found.expressions=next}});
+    const found=(mode==='memo'?data.memos:data.prons).find(x=>x.id===item.id);const next=mode==='marks'&&found?await remapPE(found,text):null;if(mode==='marks'&&next===null)return;change(()=>{if(found){found.text=text;if(mode==='marks')found.expressions=next}});
     loadPronForRange();loadMemoForRange();showQuickEdit();toast('注釈を保存しました')
    };
    section.append(field,quickButton('変更を保存','quick-edit-save',saveInline));if(mode==='marks')section.append(quickButton('発音注釈の歌唱表現','',()=>{closeQuickEdit();openPE(item.id)}))
@@ -1677,18 +1680,57 @@ function peMap(oldText,newText){
  if(oldText!==newText)for(const [k,z] of [...map])if(a.filter(c=>c===a[k]).length!==b.filter(c=>c===a[k]).length)map.delete(k);
  return {a,b,map};
 }
-function remapPE(p,newText,ask=prompt){
+
+function peDialog(title,build){
+ return new Promise(resolve=>{
+  const dlg=$('pe-choice-dialog'),body=$('pe-choice-body'),actions=$('pe-choice-actions');
+  if(dlg.open){resolve(null);return}
+  $('pe-choice-title').textContent=title;body.replaceChildren();actions.replaceChildren();
+  let finished=false;
+  const finish=value=>{if(finished)return;finished=true;dlg.removeEventListener('cancel',cancel);dlg.removeEventListener('close',closed);if(dlg.open)dlg.close();resolve(value)};
+  const cancel=e=>{e.preventDefault();finish(null)},closed=()=>finish(null);
+  dlg.addEventListener('cancel',cancel);dlg.addEventListener('close',closed);
+  build(body,actions,finish);dlg.showModal();
+ })
+}
+function choosePETarget(x,oldText,newText,inherit=false){
+ return peDialog(inherit?'引き継ぐ位置':'歌唱表現の設定先を変更',(body,actions,finish)=>{
+  const old=document.createElement('p');old.id='pe-choice-old';old.textContent=peName(x)+(inherit?'':' ／ '+peLoc(x,oldText)+'\n'+oldText+' → '+newText);body.append(old);
+  const hint=document.createElement('p');hint.textContent=x.kind==='mark'?'引き継ぐ文字を選択してください。':'引き継ぐ位置を選択してください。';body.append(hint);
+  const row=document.createElement('div');row.className='pe-row';body.append(row);const status=document.createElement('p');status.setAttribute('aria-live','polite');body.append(status);
+  const a=Array.from(newText);let start=null,end=null,done=false,pos=null;
+  const save=peButton('引き継ぐ',()=>finish(x.kind==='mark'?{start:Math.min(start,end),end:Math.max(start,end)}:{pos}),'pe-save');save.disabled=true;
+  const draw=()=>{row.replaceChildren();
+   for(let i=0;i<=a.length;i++){
+    if(x.kind!=='mark'){const b=peButton(pos===i?(x.kind==='breath'?'∨':'|'):'＋',()=>{pos=i;draw()},'pe-gap');b.setAttribute('aria-label',peLoc({...x,pos:i},newText));b.setAttribute('aria-pressed',String(pos===i));row.append(b)}
+    if(i===a.length)break;
+    if(x.kind==='mark'){const b=peButton(a[i],()=>{if(start===null||done){start=i;end=i;done=false}else{end=i;done=true}draw()},'pe-letter');b.setAttribute('aria-pressed',String(start!==null&&i>=Math.min(start,end)&&i<=Math.max(start,end)));row.append(b)}
+    else{const c=document.createElement('span');c.textContent=a[i];c.style.fontSize='18px';row.append(c)}
+   }
+   save.disabled=x.kind==='mark'?start===null:pos===null;
+   status.textContent=save.disabled?'未選択':x.kind==='mark'?'選択：'+a.slice(Math.min(start,end),Math.max(start,end)+1).join(''):'選択：'+peLoc({...x,pos},newText);
+  };
+  actions.append(peButton('キャンセル',()=>finish(null)),peButton(inherit?'引き継がない':'削除する',()=>finish(false),'pe-danger'),save);draw();
+ })
+}
+function choosePEInheritance(originals){
+ return peDialog('歌唱表現の引き継ぎ',(body,actions,finish)=>{
+  const p=document.createElement('p');p.textContent='発音注釈に引き継ぐ表現を選択してください。';body.append(p);
+  const selected=new Set();
+  for(const x of originals){const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.addEventListener('change',()=>{if(c.checked)selected.add(x.id);else selected.delete(x.id)});label.append(c,document.createTextNode(peName(x)+' ／ '+(x.kind==='mark'?excerpt(x.start,x.end):breathLocation(x.pos))));body.append(label)}
+  const note=document.createElement('p');note.textContent='選択しなかった表現は、本文側に非表示で残ります。';note.style.color='#74698f';body.append(note);
+  actions.append(peButton('キャンセル',()=>finish(null)),peButton('保存する',()=>finish([...selected]),'pe-save'));
+ })
+}
+
+async function remapPE(p,newText,ask=choosePETarget){
  if(p.text===newText)return (p.expressions||[]).map(x=>({...x}));const {a,b,map}=peMap(p.text,newText),out=[];
  for(const x of p.expressions||[]){
   if(x.kind==='mark'){
    const hits=Array.from({length:x.end-x.start+1},(_,i)=>map.get(x.start+i));
    if(hits.every(Number.isInteger)&&new Set(hits).size===hits.length){hits.sort((a,b)=>a-b);let f=hits[0],last=f,k=0;for(const pos of [...hits.slice(1),Infinity]){if(pos===last+1){last=pos;continue}out.push({...x,id:k++?newId():x.id,start:f,end:last});f=last=pos}continue}
   }else{const l=x.pos===0?-1:map.get(x.pos-1),r=x.pos===a.length?b.length:map.get(x.pos);if(Number.isInteger(l)&&Number.isInteger(r)&&r===l+1){out.push({...x,pos:r});continue}}
-  const label=peName(x)+' '+peLoc(x,p.text)+'\n'+p.text+' → '+newText+'\n'+b.map((c,i)=>(i+1)+':'+c).join('  ')+'\n';
-  while(true){const raw=ask(label+(x.kind==='mark'?'変更後の範囲を 1 または 1-2 で指定（0=削除、キャンセル=変更中止）':'位置を 0〜'+b.length+' で指定（0=先頭、'+b.length+'=末尾、D=削除、キャンセル=変更中止）'),'');if(raw===null)return null;const v=raw.trim();
-   if(x.kind==='mark'){if(v==='0')break;const m=/^(\d+)(?:-(\d+))?$/.exec(v);if(m){const st=+m[1]-1,en=+(m[2]||m[1])-1;if(st>=0&&en>=st&&en<b.length){out.push({...x,start:st,end:en});break}}}
-   else{if(v.toUpperCase()==='D')break;if(/^\d+$/.test(v)&&+v<=b.length){out.push({...x,pos:+v});break}}
-  }
+  const dest=await ask(x,p.text,newText);if(dest===null)return null;if(dest!==false)out.push({...x,...dest});
  }return normalizePE(out,newText);
 }
 function confirmPEDelete(id){const p=data.prons.find(x=>x.id===id);return !p||!hasPE(p)||confirm('発音注釈「'+p.text+'」と歌唱表現 '+p.expressions.length+' 件を削除します。本文側の設定は保持されます。削除しますか？')}
@@ -1718,33 +1760,31 @@ function inheritNewBody(before,after){
  for(const p of after.prons.filter(hasPE)){
   const overlaps=changed.filter(x=>x.kind==='mark'?x.start<=p.end&&x.end>=p.start:x.pos>=p.start&&x.pos<=p.end+1);
   for(const x of overlaps){
-   if(!confirm('発音注釈「'+p.text+'」の歌唱表現が優先表示されます。\n本文側に追加・変更した '+peName(x)+' を発音注釈にも引き継ぎますか？\nOK：引き継ぐ／キャンセル：本文に非表示で保持'))continue;
+   if(!confirm(peName(x)+' を発音注釈「'+p.text+'」に引き継ぎますか？\n引き継がない場合は本文側に非表示で残ります。'))continue;
    const copy=copyPE(x,p);if(!copy)continue;for(const y of copy)if(!p.expressions.some(z=>samePE(z,y)))p.expressions.push(y)
   }
  }
 }
 function copyPE(x,p){const n=Array.from(p.text).length;if(x.kind==='mark')return x.symbol==='・'?Array.from({length:n},(_,i)=>({id:newId(),kind:'mark',symbol:x.symbol,start:i,end:i})):[{id:newId(),kind:'mark',symbol:x.symbol,start:0,end:n-1}];let pos=x.pos===p.start?0:x.pos===p.end+1?n:null;if(pos===null){const raw=prompt(peName(x)+' の位置を指定（0〜'+n+'、0=先頭、'+n+'=末尾）','');if(raw===null||!/^\d+$/.test(raw.trim())||+raw>n)return null;pos=+raw}return [{id:newId(),kind:x.kind,pos}]}
-function applyPEText(){if(!pe)return false;const text=$('pe-text').value.trim();if(!text){toast('空欄にはできません。発音注釈の削除を利用してください');return false}if(text===pe.text)return true;const next=remapPE({text:pe.text,expressions:pe.items},text);if(next===null)return false;pe.text=text;pe.items=next;pe.start=null;pe.end=null;pe.done=false;pe.editId=null;dirtyPE();drawPE();return true}
+async function applyPEText(){if(!pe)return false;const text=$('pe-text').value.trim();if(!text){toast('空欄にはできません。発音注釈の削除を利用してください');return false}if(text===pe.text)return true;const draft=pe;const next=await remapPE({text:draft.text,expressions:draft.items},text);if(pe!==draft)return false;if(next===null){$('pe-text').value=pe.text;return false}pe.text=text;pe.items=next;pe.start=null;pe.end=null;pe.done=false;pe.editId=null;dirtyPE();drawPE();return true}
 $('pe-text-change').addEventListener('click',applyPEText);
-function savePE(){
- const d=pe,p=data.prons.find(x=>x.id===d?.id);if(!p||!applyPEText())return;const originals=bodyForPE(p),box=$('pe-inherit');
- if(d.items.length&&originals.length&&d.inherit===null){d.inherit=[];box.replaceChildren();const title=document.createElement('strong');title.textContent='発音注釈の設定を優先表示します';box.append(title);const desc=document.createElement('p');desc.textContent='本文側の設定は非表示で保持されます。発音注釈にもコピーする項目を選択し、もう一度保存を押してください。選ばない項目は本文側だけに残ります。';box.append(desc);
-  originals.forEach(x=>{const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=x.id;c.addEventListener('change',()=>{d.inherit=[...box.querySelectorAll('input:checked')].map(i=>i.value)});label.append(c,document.createTextNode(peName(x)+' ／ '+(x.kind==='mark'?excerpt(x.start,x.end):breathLocation(x.pos))));box.append(label)});return
- }
- const items=d.items.slice();for(const x of originals.filter(x=>(d.inherit||[]).includes(x.id))){const copied=copyPE(x,{...p,text:d.text});if(copied===null)return;for(const y of copied)if(!items.some(z=>samePE(z,y)))items.push(y)}
+async function savePE(){
+ const d=pe,p=data.prons.find(x=>x.id===d?.id);if(!p||!await applyPEText()||pe!==d)return;const originals=bodyForPE(p),box=$('pe-inherit');
+ if(d.items.length&&originals.length){const selected=await choosePEInheritance(originals);if(selected===null)return;d.inherit=selected}else d.inherit=[];
+ const items=d.items.slice();for(const x of originals.filter(x=>(d.inherit||[]).includes(x.id))){const target={...p,text:d.text};let copied;if(x.kind!=='mark'&&x.pos!==p.start&&x.pos!==p.end+1){const dest=await choosePETarget(x,'',d.text,true);if(dest===null)return;copied=dest===false?[]:[{id:newId(),kind:x.kind,...dest}]}else copied=copyPE(x,target);if(copied===null)return;for(const y of copied)if(!items.some(z=>samePE(z,y)))items.push(y)}
  const normalized=normalizePE(items,d.text);$('pron-expr-dialog').close();pe=null;const ok=change(()=>{p.text=d.text;p.expressions=normalized});loadPronForRange();toast(ok?'発音注釈の歌唱表現を保存しました':'画面に反映しましたがブラウザ保存に失敗しました');
 }
 $('pe-cancel').addEventListener('click',()=>{$('pron-expr-dialog').close();pe=null});$('pron-expr-dialog').addEventListener('cancel',()=>{pe=null});$('pe-save').addEventListener('click',savePE);
 
 function loadMemoForRange(){pendingMemo=false;if(mode!=='memo')return;const sel=selected();if(!sel){els.memoInput.value='';$('quick-memo-input').value='';return}const item=data.memos.find(m=>m.start===sel.start&&m.end===sel.end);els.memoInput.value=item?item.text:'';$('quick-memo-input').value=els.memoInput.value}
 function loadPronForRange(){pendingPron=false;const sel=selected();if(!sel){els.pronInput.value='';$('quick-pron-input').value='';return}const item=data.prons.find(p=>p.start===sel.start&&p.end===sel.end);els.pronInput.value=item?item.text:'';$('quick-pron-input').value=item?item.text:''}
-function savePron(textOverride=null){
+async function savePron(textOverride=null){
  if(breathMode||separatorMode)return;
  const sel=selected();if(!sel){toast('先に歌詞をタップしてね');return}
  const text=(typeof textOverride==='string'?textOverride:els.pronInput.value).trim();if(!text){toast('発音の注釈を入力してね');return}
  const existing=data.prons.find(p=>p.start===sel.start&&p.end===sel.end);flashRange=sel;
  discardNoteDraft('pron');
- const next=existing?remapPE(existing,text):[];if(next===null)return;const saved=change(()=>{if(existing){existing.text=text;existing.expressions=next}else data.prons.push({...sel,text,id:newId(),expressions:[]})});pendingPron=false;els.pronInput.value=text;$('quick-pron-input').value=text;
+ const next=existing?await remapPE(existing,text):[];if(next===null){loadPronForRange();return}const saved=change(()=>{if(existing){existing.text=text;existing.expressions=next}else data.prons.push({...sel,text,id:newId(),expressions:[]})});pendingPron=false;els.pronInput.value=text;$('quick-pron-input').value=text;
  toast(saved?'「'+excerpt(sel.start,sel.end)+'」に発音注釈を保存しました':'画面内には反映済みですが、ブラウザ保存に失敗しました')
 }
 function addMark(symbol){
