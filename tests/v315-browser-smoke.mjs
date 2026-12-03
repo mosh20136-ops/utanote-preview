@@ -102,5 +102,23 @@ await run('emphasis-whisper composite hidden by default and existing records pre
  bk=await read(q);assert.equal(bk.toneLibrary.find(t=>t.id===cid).hidden,true);assert.equal(bk.songs[0].content.tones[0].toneId,cid);assert.deepEqual(errors,[]);await q.close();
 });
 
+
+await run('font independent glyphs, compact annotation spacing and sticky mode switch',async()=>{
+ const q=await browser.newPage({viewport:{width:390,height:844}});const errors=[];q.on('pageerror',e=>errors.push(e.message));await q.goto(url);
+ await q.locator('#nav-new').click();await q.locator('#song-title').fill('表示検証');await q.locator('#song-lyrics').fill('花が咲く声を届ける');await q.locator('#form-save').click();
+ assert.equal(await q.locator('.star svg').count(),1);assert.equal(await q.locator('.star').textContent(),'');
+ const wave=q.locator('#quick-buttons [data-symbol="〰"] .wave-glyph path');
+ assert.equal(await wave.count(),1);assert.equal(await wave.evaluate(e=>getComputedStyle(e).stroke),'rgb(46, 104, 178)');
+ await q.locator('#lyrics .char[data-pos="0"]').click();await q.locator('#quick-buttons [data-symbol="〰"]').click();assert.equal(await q.locator('#lyrics .mark-glyph[data-tone="〰"] svg').count(),1);
+ const sticky=q.locator('#quick-palette .mode-switch');await sticky.locator('[data-mode="memo"]').click();assert.equal(await q.locator('#quick-memo-form').isVisible(),true);assert.equal(await q.locator('#quick-buttons').isVisible(),false);
+ assert.equal(await q.locator('.workspace-head [data-mode="memo"]').getAttribute('aria-pressed'),'true');
+ await q.locator('#quick-memo-input').fill('柔らかく歌う');await q.locator('#quick-memo-save').click();
+ assert.equal((await read(q)).songs[0].content.memos[0].text,'柔らかく歌う');
+ await sticky.locator('[data-mode="marks"]').click();assert.equal(await q.locator('#quick-buttons').isVisible(),true);assert.equal(await q.locator('#quick-memo-form').isVisible(),false);assert.equal(await q.locator('.workspace-head [data-mode="marks"]').getAttribute('aria-pressed'),'true');
+ // An unrelated tall pronunciation must not raise a mark above its own short pronunciation.
+ const compact=await q.evaluate(()=>{const items=[{lane:0,start:0,end:0,left:0,right:25,height:18},{lane:0,start:5,end:5,left:150,right:180,height:60},{lane:1,start:0,end:0,left:0,right:25,height:19}];const height=compactAnnotationOffsets(items);return {height,offset:items[2].bottomOffset}});
+ assert.deepEqual(compact,{height:60,offset:20});assert.deepEqual(errors,[]);await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
