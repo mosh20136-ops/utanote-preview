@@ -116,8 +116,14 @@ await run('font independent glyphs, compact annotation spacing and sticky mode s
  assert.equal((await read(q)).songs[0].content.memos[0].text,'柔らかく歌う');
  await sticky.locator('[data-mode="marks"]').click();assert.equal(await q.locator('#quick-buttons').isVisible(),true);assert.equal(await q.locator('#quick-memo-form').isVisible(),false);assert.equal(await q.locator('.workspace-head [data-mode="marks"]').getAttribute('aria-pressed'),'true');
  // An unrelated tall pronunciation must not raise a mark above its own short pronunciation.
- const compact=await q.evaluate(()=>{const items=[{lane:0,start:0,end:0,left:0,right:25,height:18},{lane:0,start:5,end:5,left:150,right:180,height:60},{lane:1,start:0,end:0,left:0,right:25,height:19}];const height=compactAnnotationOffsets(items);return {height,offset:items[2].bottomOffset}});
- assert.deepEqual(compact,{height:60,offset:20});assert.deepEqual(errors,[]);await q.close();
+ const compact=await q.evaluate(()=>{const source=[...document.scripts].map(s=>s.textContent).join('\n');const begin=source.indexOf('function compactAnnotationOffsets('),end=source.indexOf('// Layout-only spacing;',begin);if(begin<0||end<0)throw Error('Missing layout function');const calculate=new Function(source.slice(begin,end)+';return compactAnnotationOffsets;')();const items=[{lane:0,start:0,end:0,left:0,right:25,height:18},{lane:0,start:5,end:5,left:150,right:180,height:60},{lane:1,start:0,end:0,left:0,right:25,height:19}];const height=calculate(items);return {height,offset:items[2].bottomOffset}});
+ assert.deepEqual(compact,{height:60,offset:20});
+ // Check actual rendered bounds for overlapping and unrelated annotations.
+ await q.locator('#nav-library').click();
+ const bk=await read(q);const c=bk.songs[0].content;c.marks=[{id:'fall',symbol:'↘',start:0,end:0}];c.prons=[{id:'short',start:0,end:0,text:'は',expressions:[],tones:[]},{id:'tall',start:5,end:5,text:'こ',expressions:[{id:'p1',kind:'mark',symbol:'↗',start:0,end:0},{id:'p2',kind:'mark',symbol:'↘',start:0,end:0},{id:'p3',kind:'mark',symbol:'〰',start:0,end:0}],tones:[]}];
+ await q.evaluate(({key,bk})=>localStorage.setItem(key,JSON.stringify(bk)),{key,bk});await q.reload();await q.locator('#song-list [data-edit]').first().click();
+ const bounds=await q.evaluate(()=>{const fall=document.querySelector('#lyrics .mark-glyph[data-tone="↘"]').closest('.inline-annotation');const short=document.querySelector('#lyrics .pron-only[data-range-start="0"]');const tall=document.querySelector('#lyrics .pron-only[data-range-start="5"]');const f=fall.getBoundingClientRect(),p=short.getBoundingClientRect(),t=tall.getBoundingClientRect();return {gap:p.top-f.bottom,short:p.height,tall:t.height}});
+ assert.ok(bounds.tall>bounds.short,'fixture requires tall pron '+JSON.stringify(bounds));assert.ok(bounds.gap>=-1&&bounds.gap<=5,'compact actual bounds '+JSON.stringify(bounds));assert.deepEqual(errors,[]);await q.close();
 });
 
 await browser.close();
