@@ -7,7 +7,7 @@ console.log('Testing '+url);
 let pass=0,fail=0;
 async function run(name,fn){try{await fn();pass++;console.log('PASS '+name)}catch(e){fail++;console.error('FAIL '+name+' '+e.message)}}
 async function read(page){return page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)}
-async function pageFor(viewport,legacy){const page=await browser.newPage({viewport});page.setDefaultTimeout(5000);const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());if(legacy)await page.addInitScript(({key,value})=>{if(!localStorage.getItem(key))localStorage.setItem(key,value)},{key:oldKey,value:JSON.stringify(legacy)});await page.goto(url);return {page,errors}}
+async function pageFor(viewport,legacy){const page=await browser.newPage({viewport});page.setDefaultTimeout(5000);const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept().catch(e=>{if(!/Not attached to an active page|Target page, context or browser has been closed/.test(e.message))throw e}));if(legacy)await page.addInitScript(({key,value})=>{if(!localStorage.getItem(key))localStorage.setItem(key,value)},{key:oldKey,value:JSON.stringify(legacy)});await page.goto(url);return {page,errors}}
 const {page:p,errors}=await pageFor({width:1280,height:900});
 const click=selector=>p.locator(selector).click();
 await run('initial page and settings',async()=>{await click('#nav-settings');assert.equal(await p.locator('#tone-settings-list .tone-setting-row').count(),4);assert.equal(await p.locator('#mark-color-mode').inputValue(),'uniform');assert.deepEqual(errors,[])});
@@ -253,6 +253,21 @@ await run('trace selection with desktop mouse and real Chromium touch gestures',
  await expose(44);await ch(44).tap();await q.locator('#quick-pron-toggle').tap();await q.locator('#quick-pron-input').fill('こえ');await q.locator('#quick-pron-save').tap();await q.locator('#lyrics [data-pron-expression]').first().tap();
  const letters=q.locator('#pe-letters .pe-letter'),f=await xy(letters.first()),z=await xy(letters.last());await q.mouse.move(f.x,f.y);await q.mouse.down();await q.mouse.move(z.x,z.y,{steps:5});await q.mouse.up();assert.equal(await letters.count(),2);assert.equal(await q.locator('#pe-letters .pe-letter[aria-pressed=true]').count(),2);
  await q.locator('#pe-cancel').tap();assert.deepEqual(errors,[]);await q.close();
+});
+
+
+await run('compact mobile ribbon and stable lyric position after editing',async()=>{
+ const q=await browser.newPage({viewport:{width:390,height:720},hasTouch:true,isMobile:true});const errors=[];q.on('pageerror',e=>errors.push(e.message));await q.goto(url);
+ await q.locator('#nav-new').tap();await q.locator('#song-title').fill('追従位置検証');await q.locator('#song-lyrics').fill(Array.from({length:30},()=> '花が咲く声を届ける').join('\n'));await q.locator('#form-save').tap();
+ const ch=i=>q.locator('#lyrics .char[data-pos="'+i+'"]'),p=q.locator('#quick-palette'),r=q.locator('#quick-buttons');
+ const expose=async i=>q.evaluate(i=>{const c=document.querySelector('#lyrics .char[data-pos="'+i+'"]').getBoundingClientRect(),p=document.querySelector('#quick-palette').getBoundingClientRect();window.scrollTo({top:scrollY+c.top-(p.height+innerHeight)/2,behavior:'instant'})},i);
+ await expose(45);await ch(45).tap();
+ const bounds=()=>q.evaluate(()=>{const p=document.querySelector('#quick-palette').getBoundingClientRect(),c=document.querySelector('#lyrics .char.selected').getBoundingClientRect(),r=document.querySelector('#quick-buttons');return {height:p.height,paletteBottom:p.bottom,top:c.top,bottom:c.bottom,scrollWidth:r.scrollWidth,clientWidth:r.clientWidth,overflow:document.documentElement.scrollWidth>innerWidth+1}});
+ const before=await bounds();console.log('Compact ribbon '+JSON.stringify(before));assert.ok(before.height<=170);assert.ok(before.scrollWidth>before.clientWidth);assert.equal(before.overflow,false);
+ await q.locator('#quick-buttons [data-symbol="↘"]').tap();const marked=await bounds();assert.ok(Math.abs(marked.top-before.top)<=2,'mark anchor '+JSON.stringify({before,marked}));assert.ok(marked.top>=marked.paletteBottom-1);
+ await q.locator('#quick-buttons [data-symbol="tone-edge"]').tap();assert.ok(Math.abs((await bounds()).top-before.top)<=2);
+ await q.locator('#quick-pron-toggle').tap();await q.locator('#quick-pron-input').fill('こえ');await q.locator('#quick-pron-save').tap();const after=await bounds();assert.ok(Math.abs(after.top-before.top)<=2,'pron anchor '+JSON.stringify(after));assert.ok(after.top>=after.paletteBottom-1&&after.bottom<=720);
+ await q.locator('#quick-palette [data-mode="memo"]').tap();const memo=await bounds();assert.ok(memo.height<=170);assert.ok(memo.top>=memo.paletteBottom-1);await q.locator('#quick-memo-input').fill('やさしく');await q.locator('#quick-memo-save').tap();assert.ok((await bounds()).top>=(await bounds()).paletteBottom-1);assert.deepEqual(errors,[]);await q.close();
 });
 
 await browser.close();
