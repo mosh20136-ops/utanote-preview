@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.1</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.2</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -752,11 +752,19 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 .help-view .help-end{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
 @media(max-width:620px){.help-view .help-chapter{padding:16px}.help-view .help-demo{padding:12px}.help-view .help-demo-lyric{font-size:21px}}
 
+.library-help-entry{display:flex;width:100%;align-items:center;gap:13px;text-align:left;background:#fff;border:1px solid #d8ceef;border-radius:14px;padding:13px 16px;margin:0 0 22px;cursor:pointer;color:#40355c;box-sizing:border-box;min-height:65px}
+.library-help-entry:hover,.library-help-entry:focus-visible{background:#f7f4ff;border-color:#a78ce7}
+.library-help-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:#eee7ff;color:#6c50bd;font-size:22px;font-weight:800}
+.library-help-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.library-help-copy strong{font-size:15px;color:#40355c}
+.library-help-copy small{font-size:12px;line-height:1.5;color:#6e6487}
+.library-help-chevron{font-size:25px;color:#8069c1;line-height:1}
+@media(max-width:620px){.library-help-entry{padding:11px 13px;margin-bottom:18px;gap:10px}}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">レビュー版 v3.15.1</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">レビュー版 v3.15.2</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="nav-btn" id="nav-help" type="button">? 使い方</button><button class="top-btn" id="guide-again" type="button" hidden>操作ガイド</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
@@ -782,7 +790,7 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
  </section>
  <section id="library-view" class="page-view" aria-label="曲一覧">
     <div class="page-intro"><span class="eyebrow">YOUR SONGBOOK</span><h1>歌いたい曲を、<br><em>ここから。</em></h1><p>歌詞に想いを重ねて、自分らしい歌を育てよう。</p></div>
-    <div style="margin:0 0 16px"><button type="button" class="nav-btn" id="help-library-open">? はじめての方へ・使い方</button></div><div class="library-head"><h2>♫ マイソング</h2><div class="library-head-stats"><span class="library-count" id="library-count">0 曲</span><span class="library-plan-usage" id="library-plan-usage">無料プラン 0 / 10曲</span></div></div>
+    <button type="button" class="library-help-entry" id="help-library-open" aria-label="UtaBloomの使い方ページを開く"><span class="library-help-icon" aria-hidden="true">?</span><span class="library-help-copy"><strong>使い方</strong><small>はじめての方へ・基本操作の図解</small></span><span class="library-help-chevron" aria-hidden="true">›</span></button><div class="library-head"><h2>♫ マイソング</h2><div class="library-head-stats"><span class="library-count" id="library-count">0 曲</span><span class="library-plan-usage" id="library-plan-usage">無料プラン 0 / 10曲</span></div></div>
     <div class="library-search" role="search" aria-label="登録曲を検索">
       <label for="song-search">曲名・アーティスト名で検索</label>
       <div class="library-search-input">
