@@ -138,5 +138,30 @@ await run('adjacent long pronunciation and fall use local horizontal spacing',as
  assert.deepEqual(errors,[]);await q.close();
 });
 
+
+await run('sticky selection reset, pronunciation selection reset and mobile zoom safeguards',async()=>{
+ const q=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const errors=[];q.on('pageerror',e=>errors.push(e.message));q.on('dialog',d=>d.accept());await q.goto(url);
+ await q.locator('#nav-new').tap();await q.locator('#song-title').fill('選択検証');await q.locator('#song-lyrics').fill('花が咲く声を届ける');await q.locator('#form-save').tap();
+ const clear=q.locator('#quick-clear-selection'),ch=i=>q.locator('#lyrics .char[data-pos="'+i+'"]');
+ assert.equal(await clear.isDisabled(),true);
+ await ch(0).tap();assert.equal(await clear.isDisabled(),false);assert.match(await q.locator('#quick-context').innerText(),/始端/);
+ await clear.tap();assert.equal(await q.locator('#lyrics .char.selected').count(),0);assert.equal(await clear.isDisabled(),true);
+ await ch(2).tap();await ch(3).tap();assert.equal(await q.locator('#lyrics .char.selected').count(),2);
+ await clear.tap();assert.equal(await q.locator('#lyrics .char.selected').count(),0);
+ await ch(4).tap();await q.locator('#quick-buttons [data-symbol="↘"]').tap();
+ const before=await read(q);assert.equal(before.songs[0].content.marks[0].start,4);assert.equal(before.songs[0].content.marks[0].end,4);
+ await clear.tap();assert.deepEqual(await read(q),before);
+ await q.locator('#quick-small-breath').tap();assert.equal(await clear.innerText(),'挿入終了');await clear.tap();assert.equal(await q.locator('#quick-small-breath').getAttribute('aria-pressed'),'false');
+ await ch(1).tap();await q.locator('#quick-pron-toggle').tap();assert.ok(parseFloat(await q.locator('#quick-pron-input').evaluate(e=>getComputedStyle(e).fontSize))>=16);
+ await q.locator('#quick-pron-input').fill('があ');await q.locator('#quick-pron-save').tap();await q.locator('#lyrics [data-pron-expression]').first().tap();
+ const pc=q.locator('#pe-clear-selection');await q.locator('#pe-letters .pe-letter').first().tap();assert.equal(await pc.isDisabled(),false);await pc.tap();assert.equal(await q.locator('#pe-letters .pe-letter[aria-pressed=true]').count(),0);assert.equal(await pc.isDisabled(),true);await q.locator('#pe-cancel').tap();
+ await q.locator('#quick-palette [data-mode="memo"]').tap();assert.ok(parseFloat(await q.locator('#quick-memo-input').evaluate(e=>getComputedStyle(e).fontSize))>=16);
+ assert.equal(await q.locator('#quick-clear-selection').evaluate(e=>getComputedStyle(e).touchAction),'manipulation');
+ assert.equal(await ch(0).evaluate(e=>getComputedStyle(e).touchAction),'manipulation');
+ assert.ok(!/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:\D|$)/.test(await q.locator('meta[name=viewport]').getAttribute('content')));
+ assert.ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ assert.deepEqual(errors,[]);await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
