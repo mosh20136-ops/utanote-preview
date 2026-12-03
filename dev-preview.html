@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.20</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.21</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -529,7 +529,7 @@
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
 #tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#individual-mark-colors label{display:flex;justify-content:space-between;max-width:320px;border-bottom:1px solid #eee}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
 
-/* v3.15.0-dev.20: palette category colors are independent of saved annotation colors. */
+/* v3.15.0-dev.21: palette category colors are independent of saved annotation colors. */
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="↗"],[data-tone="↘"],[data-tone="↻"]){--category-ink:#6949bd;--category-bg:#f2edff;--category-line:#dcd1fa}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="━"],[data-tone="〰"],[data-tone="♪↑"],[data-tone="♪↓"]){--category-ink:#2e68b2;--category-bg:#edf4ff;--category-line:#d0e1fb}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="・"],[data-tone="＜"],[data-tone="＞"]){--category-ink:#ad4f92;--category-bg:#fff0f5;--category-line:#f2d2df}
@@ -703,17 +703,35 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
  #quick-palette .quick-pron-toggle{height:34px;min-width:0!important;padding:4px 7px}
  #quick-palette .quick-context{font-size:11px}
 }
+
+.pron-reading{color:#000}
+.inline-annotation.singing-memo-chip{min-height:18px;max-width:min(210px,65vw);padding:2px 5px;border:1px solid #e3dced;background:#f8f5fc;color:#65538d;font-size:11px;font-weight:650;line-height:1.25;box-shadow:none}
+.singing-memo-chip span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader-lyrics .singing-memo-chip{pointer-events:auto}
+#singing-memo-open{font-size:11px!important;min-width:0!important;padding:4px 6px}
+#singing-memo-dialog{box-sizing:border-box;position:fixed;inset:auto;margin:0;left:var(--pron-vx,50vw);top:var(--pron-vy,50dvh);transform:translate(-50%,-50%);width:min(480px,var(--pron-vw,calc(100vw - 28px)));max-height:var(--pron-vh,70dvh);overflow:auto;overscroll-behavior:contain;border:1px solid #ded4ef;border-radius:18px;padding:14px;color:#302844;background:white}
+#singing-memo-dialog::backdrop{background:#30284466}
+#singing-memo-dialog button{min-height:36px;border:1px solid #ded7ef;border-radius:9px;padding:5px 10px;background:#faf8ff;color:#6755ac}
+#singing-memo-dialog textarea{width:100%;box-sizing:border-box;min-height:44px;max-height:100px;font-size:16px;padding:6px;border:1px solid #dcd3ef;border-radius:9px}
+#singing-memo-dialog label{font-size:12px;display:block;margin:4px 0}
+#singing-memo-dialog [hidden]{display:none!important}
+#singing-memo-dialog #singing-memo-read{white-space:pre-wrap;overflow-wrap:anywhere}
+.singing-memo-actions{display:flex;justify-content:flex-end;gap:6px}
+#singing-memo-save{background:#7058d7!important;color:white!important}
+#singing-memo-dialog[data-compact]{padding:8px}
+#singing-memo-dialog[data-compact] .quick-pron-target{margin:5px 0;padding:4px 6px;font-size:16px;max-height:36px;overflow:auto}
+@media(max-width:600px){#quick-palette .quick-selection-controls{gap:3px}#quick-palette #singing-memo-open{padding:4px 5px;height:34px}}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.20</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.21</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
  <details open><summary>マイ声色</summary><p class="helptext">名称・色はすべての曲に反映されます。非表示にしても記録は残ります。</p><div id="tone-settings-list"></div><button type="button" id="tone-add-setting">＋ 声色を追加</button></details>
  <details><summary>歌唱記号</summary><label class="setting-field">配色方式 <select id="mark-color-mode"><option value="uniform">共通色</option><option value="linked">声色と連動</option><option value="individual">記号別カラー</option></select></label><label class="setting-field">基本色 <input type="color" id="mark-base-color"></label><p id="mark-color-warning" role="status"></p><div id="individual-mark-colors"></div><div id="mark-preview" aria-label="配色プレビュー"></div><div class="settings-actions"><button type="button" id="mark-color-reset">配色を初期化</button></div></details>
- <details><summary>表示設定</summary><label><input type="checkbox" id="show-tone-names"> 声色名を表示する</label><div class="settings-actions"><button type="button" id="display-reset">表示設定を初期化</button></div></details>
+ <details><summary>表示設定</summary><label><input type="checkbox" id="show-tone-names"> 声色名を表示する</label><label><input type="checkbox" id="show-singing-memos"> 歌唱メモを表示する</label><label>発音の文字色<select id="pron-color-mode"><option value="independent">非同期（黒）</option><option value="linked">同期（声色・歌唱記号）</option></select></label><div class="settings-actions"><button type="button" id="display-reset">表示設定を初期化</button></div></details>
  <details><summary>ヘルプ・データ管理</summary><div class="settings-actions"><button type="button" id="settings-backup">JSONバックアップ</button><button type="button" id="settings-restore">JSONから復元</button></div></details>
  </div></section>
  <dialog id="tone-delete-dialog" aria-label="声色を削除"><form id="tone-delete-form"><h3>声色を削除</h3><p id="tone-delete-info"></p><p class="helptext">記録を残したい場合は非表示を選べます。</p><label>処理 <select id="tone-delete-choice"><option value="hide">パレットで非表示にする</option><option value="replace">別の声色に置き換えて削除する</option><option value="clear">設定を解除して削除する</option></select></label><label id="tone-replacement-row" hidden>置き換え先 <select id="tone-replacement"></select></label><p id="tone-delete-error" role="alert"></p><div class="pe-row"><button type="button" id="tone-delete-cancel">キャンセル</button><button type="submit" class="primary">確定</button></div></form></dialog>
@@ -807,7 +825,7 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
   </section>
   <section class="tutorial" id="tutorial" aria-live="polite" hidden><div class="tutorial-top"><strong id="tutorial-title">1 / 3　歌詞を選択</strong><button type="button" class="link-btn" id="skip-tutorial">スキップ ×</button></div><p id="tutorial-detail">歌詞を横になぞるか、最初と最後の文字を順にタップ。1文字だけなら1回タップでOK。選択中の文字をもう一度タップすると解除できます。</p><div class="tour-bottom"><span class="dots"><i class="dot active"></i><i class="dot"></i><i class="dot"></i></span><span style="font-size:10px;color:#85749a">実際に操作して進めよう</span></div></section>
   <div class="quick-palette" id="quick-palette" aria-label="歌詞を見ながら記号を付ける簡易パレット">
-    <div class="quick-palette-head"><div class="quick-selection-controls"><span class="quick-context" id="quick-context" aria-live="polite">① 最初の文字をタップ</span><button type="button" id="selection-inspector-open" aria-haspopup="dialog" aria-controls="selection-inspector-dialog" disabled>注釈 0件</button><button type="button" class="quick-pron-toggle" id="quick-pron-toggle" aria-pressed="false" title="発音の注釈を入力">あ 発音</button></div><div class="mode-switch quick-mode-switch" role="group" aria-label="追従パレットの編集モード"><button type="button" data-mode="marks" aria-pressed="true">♫ 歌唱記号</button><button type="button" data-mode="memo" aria-pressed="false">✎ 解釈メモ</button></div><span id="quick-scroll-hint" class="quick-scroll-hint" aria-hidden="true">左右にスライド ↔</span></div>
+    <div class="quick-palette-head"><div class="quick-selection-controls"><span class="quick-context" id="quick-context" aria-live="polite">① 最初の文字をタップ</span><button type="button" id="selection-inspector-open" aria-haspopup="dialog" aria-controls="selection-inspector-dialog" disabled>注釈 0件</button><button type="button" class="quick-pron-toggle" id="quick-pron-toggle" aria-pressed="false" title="発音の注釈を入力">あ 発音</button><button type="button" id="singing-memo-open" class="quick-pron-toggle" aria-haspopup="dialog">歌唱メモ</button></div><div class="mode-switch quick-mode-switch" role="group" aria-label="追従パレットの編集モード"><button type="button" data-mode="marks" aria-pressed="true">♫ 歌唱記号</button><button type="button" data-mode="memo" aria-pressed="false">✎ 解釈メモ</button></div><span id="quick-scroll-hint" class="quick-scroll-hint" aria-hidden="true">左右にスライド ↔</span></div>
     <div class="quick-buttons" id="quick-buttons" aria-label="グループ別の歌唱記号"><div class="quick-ribbon" id="quick-notation-row" role="group" aria-label="歌唱記号">
       <div class="quick-symbol-group" role="group" aria-label="抑揚">
         <span class="quick-symbol-group-name" aria-hidden="true">抑揚</span>
@@ -919,7 +937,14 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
   <input id="import-input" type="file" accept="application/json,.json" hidden>
   </section>
 </main>
-<dialog id="quick-pron-dialog" aria-labelledby="quick-pron-title">
+<dialog id="singing-memo-dialog" aria-labelledby="singing-memo-title">
+ <div class="inspector-dialog-head"><h3 id="singing-memo-title">歌唱メモ</h3><button type="button" id="singing-memo-close">閉じる</button></div>
+ <div class="quick-pron-target" id="singing-memo-target"></div>
+ <div id="singing-memo-controls"><label for="singing-memo-input">発声・歌い方の注意点</label><textarea id="singing-memo-input" rows="2" maxlength="500" placeholder="例：顎の力を抜く、息を流す"></textarea><div class="singing-memo-actions"><button type="button" id="singing-memo-delete">削除</button><button type="button" id="singing-memo-save">保存</button></div></div>
+ <div id="singing-memo-read" hidden></div>
+ <label id="singing-memo-display-control"><input type="checkbox" id="singing-memo-visible"> 歌詞の下に歌唱メモを表示</label>
+ </dialog>
+ <dialog id="quick-pron-dialog" aria-labelledby="quick-pron-title">
  <div class="inspector-dialog-head"><h3 id="quick-pron-title">発音注釈</h3><button type="button" id="quick-pron-close">閉じる</button></div>
  <div id="quick-pron-target" class="quick-pron-target" aria-label="選択中の歌詞"></div>
  <div class="quick-pron-form" id="quick-pron-form">
@@ -958,7 +983,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 const isColor=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
 const isRange=(x,n)=>x&&Number.isInteger(x.start)&&Number.isInteger(x.end)&&x.start>=0&&x.start<=x.end&&x.end<n;
 const initialTones=()=>LEGACY_TONES.map(({symbol,...t})=>({...t,description:'',hidden:false}));
-function defaults(existing=false){return {toneLibrary:initialTones(),markSettings:{mode:existing?'individual':'uniform',baseColor:BASIC_COLOR,colors:{...MARK_COLORS}},displaySettings:{showToneNames:false},tutorial:{completed:[],skipped:[]}}}
+function defaults(existing=false){return {toneLibrary:initialTones(),markSettings:{mode:existing?'individual':'uniform',baseColor:BASIC_COLOR,colors:{...MARK_COLORS}},displaySettings:{showToneNames:false,showSingingMemos:true,pronColorMode:'independent'},tutorial:{completed:[],skipped:[]}}}
 function compressTones(cells){
  const out=[];
  for(let i=0;i<cells.length;i++){
@@ -1008,7 +1033,7 @@ function migrateV314Library(raw){
   const c=song.content;
   if('tones' in c)throw Error('Already migrated or mixed schema');
   const result=migrateLegacyRanges(c.marks??[],c.text,library);
-  c.marks=result.marks;c.tones=result.tones;
+  c.marks=result.marks;c.singingMemos??=[];c.tones=result.tones;
   for(const p of c.prons??[]){
    if('tones' in p)throw Error('Already migrated pronunciation');
    const expr=p.expressions??[];
@@ -1051,7 +1076,7 @@ const PLAN_SONG_LIMITS=Object.freeze({free:10});
 const ACTIVE_PLAN='free';
 const DEFAULT='窓の向こうで光が揺れる\n昨日の迷いも歌になって\n今夜の空へ声を放とう';
 const $=id=>document.getElementById(id);
-let data={text:DEFAULT,marks:[],memos:[],prons:[],breaths:[],separators:[],sections:[]};
+let data={text:DEFAULT,marks:[],memos:[],singingMemos:[],prons:[],breaths:[],separators:[],sections:[]};
 let songs=[],currentSongId=null,editingSongId=null,formOrigin='library',lastView='library';
 function currentSongLimit(){return PLAN_SONG_LIMITS[ACTIVE_PLAN]}
 function canAddSong(){return songs.length<currentSongLimit()}
@@ -1132,10 +1157,10 @@ function normalizedSections(items,text){
    });
  return out;
 }
-function validData(raw){const text=Array.from(String(typeof raw.text==='string'?raw.text:DEFAULT)).slice(0,6000).join('');const max=Array.from(text).length;const goodRange=o=>o&&Number.isInteger(o.start)&&Number.isInteger(o.end)&&o.start>=0&&o.end<max&&o.start<=o.end;const goodPoints=(xs,isBreath=false)=>(Array.isArray(xs)?xs:[]).filter(x=>x&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<=max).filter((x,i,arr)=>arr.findIndex(y=>y.pos===x.pos)===i).map(x=>({id:String(x.id||newId()),pos:x.pos,...(isBreath&&x.small===true?{small:true}:{})}));return {text,marks:(Array.isArray(raw.marks)?raw.marks:[]).filter(x=>goodRange(x)&&([...FIXED_MARKS,...VOICE_TONES,'-','〜','～']).includes(x.symbol)&& (x.symbol!=='・'||x.start===x.end)).map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,symbol:(x.symbol==='〜'||x.symbol==='～'||x.symbol==='-')?'━':x.symbol})),memos:(Array.isArray(raw.memos)?raw.memos:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:Array.from(x.text).slice(0,500).join('')})),prons:(Array.isArray(raw.prons)?raw.prons:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:Array.from(x.text).slice(0,80).join(''),expressions:normalizePE(x.expressions,Array.from(x.text).slice(0,80).join(''))})),breaths:goodPoints(raw.breaths,true),separators:goodPoints(raw.separators),sections:normalizedSections(raw.sections,text)}}
+function validData(raw){const text=Array.from(String(typeof raw.text==='string'?raw.text:DEFAULT)).slice(0,6000).join('');const max=Array.from(text).length;const goodRange=o=>o&&Number.isInteger(o.start)&&Number.isInteger(o.end)&&o.start>=0&&o.end<max&&o.start<=o.end;const goodPoints=(xs,isBreath=false)=>(Array.isArray(xs)?xs:[]).filter(x=>x&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<=max).filter((x,i,arr)=>arr.findIndex(y=>y.pos===x.pos)===i).map(x=>({id:String(x.id||newId()),pos:x.pos,...(isBreath&&x.small===true?{small:true}:{})}));return {text,marks:(Array.isArray(raw.marks)?raw.marks:[]).filter(x=>goodRange(x)&&([...FIXED_MARKS,...VOICE_TONES,'-','〜','～']).includes(x.symbol)&& (x.symbol!=='・'||x.start===x.end)).map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,symbol:(x.symbol==='〜'||x.symbol==='～'||x.symbol==='-')?'━':x.symbol})),memos:(Array.isArray(raw.memos)?raw.memos:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:Array.from(x.text).slice(0,500).join('')})),singingMemos:(Array.isArray(raw.singingMemos)?raw.singingMemos:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:Array.from(x.text).slice(0,500).join('')})),prons:(Array.isArray(raw.prons)?raw.prons:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:Array.from(x.text).slice(0,80).join(''),expressions:normalizePE(x.expressions,Array.from(x.text).slice(0,80).join(''))})),breaths:goodPoints(raw.breaths,true),separators:goodPoints(raw.separators),sections:normalizedSections(raw.sections,text)}}
 
 /* Stable tone references are persisted separately; editor adapters preserve the existing range, undo and pronunciation workflows. */
-function bookSettings(book){return {toneLibrary:book.toneLibrary,markSettings:book.markSettings,displaySettings:book.displaySettings,tutorial:book.tutorial}}
+function bookSettings(book){return {toneLibrary:book.toneLibrary,markSettings:book.markSettings,displaySettings:{...V315.defaults().displaySettings,...book.displaySettings},tutorial:book.tutorial}}
 function validateBook(book){
  if(!book||book.format!=='utabloom-songbook-v2'||book.schemaVersion!==2||!Array.isArray(book.songs)||!Array.isArray(book.toneLibrary))throw Error('Unknown book schema');
  const ids=new Set(),songIds=new Set();
@@ -1144,7 +1169,7 @@ function validateBook(book){
   ids.add(t.id);
  }
  const ms=book.markSettings;
- if(!ms||!['uniform','linked','individual'].includes(ms.mode)||!V315.isColor(ms.baseColor)||!ms.colors||typeof ms.colors!=='object'||Array.isArray(ms.colors)||Object.values(ms.colors).some(c=>!V315.isColor(c))||typeof book.displaySettings?.showToneNames!=='boolean'||!Array.isArray(book.tutorial?.completed)||!Array.isArray(book.tutorial?.skipped))throw Error('Invalid settings');
+ if(!ms||!['uniform','linked','individual'].includes(ms.mode)||!V315.isColor(ms.baseColor)||!ms.colors||typeof ms.colors!=='object'||Array.isArray(ms.colors)||Object.values(ms.colors).some(c=>!V315.isColor(c))||typeof book.displaySettings?.showToneNames!=='boolean'||(book.displaySettings.showSingingMemos!==undefined&&typeof book.displaySettings.showSingingMemos!=='boolean')||(book.displaySettings.pronColorMode!==undefined&&!['independent','linked'].includes(book.displaySettings.pronColorMode))||!Array.isArray(book.tutorial?.completed)||!Array.isArray(book.tutorial?.skipped))throw Error('Invalid settings');
  function checkRanges(target,marks){
   if(!target||typeof target.text!=='string'||!Array.isArray(marks))throw Error('Invalid content');
   const n=Array.from(target.text).length;
@@ -1159,8 +1184,8 @@ function validateBook(book){
   if(!song||typeof song.id!=='string'||songIds.has(song.id)||typeof song.title!=='string'||!song.title.trim()||!song.content)throw Error('Invalid song');
   songIds.add(song.id);const c=song.content;checkRanges(c,c.marks??[]);
   const n=Array.from(c.text).length;if(n>6000)throw Error('Lyrics exceed supported length');
-  for(const key of ['memos','prons','breaths','separators','sections'])if(c[key]!==undefined&&!Array.isArray(c[key]))throw Error('Invalid annotations');
-  for(const p of [...(c.memos??[]),...(c.prons??[])])if(!p||typeof p.text!=='string'||!Number.isInteger(p.start)||!Number.isInteger(p.end)||p.start<0||p.start>p.end||p.end>=n)throw Error('Invalid annotation range');
+  for(const key of ['memos','singingMemos','prons','breaths','separators','sections'])if(c[key]!==undefined&&!Array.isArray(c[key]))throw Error('Invalid annotations');
+  for(const p of [...(c.memos??[]),...(c.singingMemos??[]),...(c.prons??[])])if(!p||typeof p.text!=='string'||!Number.isInteger(p.start)||!Number.isInteger(p.end)||p.start<0||p.start>p.end||p.end>=n)throw Error('Invalid annotation range');
   for(const key of ['breaths','separators']){
    const points=new Set();for(const p of c[key]??[]){if(!p||!Number.isInteger(p.pos)||p.pos<0||p.pos>n||points.has(p.pos))throw Error('Invalid or duplicate point');points.add(p.pos)}
   }
@@ -1169,7 +1194,7 @@ function validateBook(book){
    if(!sec||!Number.isInteger(sec.startLine)||!Number.isInteger(sec.endLine)||sec.startLine<0||sec.endLine<sec.startLine||sec.endLine>=lines||typeof sec.verse!=='string'||!sec.verse.trim()||sec.verse.trim().length>30||typeof sec.label!=='string'||!sec.label.trim()||sec.label.trim().length>30)throw Error('Invalid section');
    for(let i=sec.startLine;i<=sec.endLine;i++){if(usedLines.has(i))throw Error('Overlapping section');usedLines.add(i)}
   }
-  for(const m of c.memos??[])if(Array.from(m.text).length>500)throw Error('Memo exceeds supported length');
+  for(const m of [...(c.memos??[]),...(c.singingMemos??[])])if(Array.from(m.text).length>500)throw Error('Memo exceeds supported length');
   for(const p of c.prons??[]){
    if(!Array.isArray(p.expressions??[])||Array.from(p.text).length>80)throw Error('Invalid pronunciation expressions');
    const e=p.expressions??[];checkRanges(p,e.filter(x=>x?.kind==='mark'));
@@ -1185,7 +1210,7 @@ function decodeBook(book){
  const unpack=(target,key,pron=false)=>{
   target[key]=[...(target[key]??[]),...(target.tones??[]).map(t=>({id:newId(),symbol:t.toneId,start:t.start,end:t.end,...(pron?{kind:'mark'}:{})}))];delete target.tones;
  };
- for(const song of copy.songs){const c=song.content;for(const key of ['marks','memos','prons','breaths','separators','sections'])c[key]??=[];unpack(c,'marks');for(const p of c.prons)unpack(p,'expressions',true)}
+ for(const song of copy.songs){const c=song.content;for(const key of ['marks','memos','singingMemos','prons','breaths','separators','sections'])c[key]??=[];unpack(c,'marks');for(const p of c.prons)unpack(p,'expressions',true)}
  let paletteAdjusted=false;
  for(const t of copy.toneLibrary){
   if(t.id!=='composite:tone-emphasis+tone-whisper'||!Array.isArray(t.legacySymbols)||!t.legacySymbols.includes('強')||!t.legacySymbols.includes('息')||t.initialPaletteReviewed===true)continue;
@@ -1649,6 +1674,25 @@ function planLyricSpacing(entries,groups,rowWidth,terminalWidth=0){
  return {extra,rows};
 }
 
+function placeSingingMemos(row,visuals,readOnly){
+ const located=new Map();
+ for(const memo of data.singingMemos||[]){
+  // Render once, on the visual line containing the first selected character.
+  if(memo.start<row.start||memo.start>row.end)continue;
+  const v=visuals.find(v=>v.start<=memo.start&&v.end>=memo.start);if(!v)continue;
+  const a=v.spans.find(c=>Number(c.dataset.pos)===memo.start),b=v.spans.find(c=>Number(c.dataset.pos)===Math.min(v.end,memo.end));if(!a||!b)continue;
+  const base=v.shell.getBoundingClientRect(),x=a.getBoundingClientRect(),y=b.getBoundingClientRect();
+  const chip=document.createElement('button');chip.type='button';chip.className='inline-annotation singing-memo-chip';chip.dataset.singingMemo=memo.id;chip.title=memo.text;chip.setAttribute('aria-label','歌唱メモ：'+memo.text);
+  const content=document.createElement('span');content.textContent=memo.text;chip.append(content);v.shell.append(chip);
+  if(!located.has(v))located.set(v,[]);located.get(v).push({annotation:chip,kind:'memo',start:memo.start,end:Math.min(v.end,memo.end),center:(x.left+y.right)/2-base.left,width:chip.getBoundingClientRect().width});
+ }
+ located.forEach((items,v)=>{
+  assignAnnotationLanes(items,v.shell.clientWidth);for(const item of items)item.height=item.annotation.offsetHeight;
+  const pad=compactAnnotationOffsets(items)+4;const y=v.content.offsetTop+v.content.offsetHeight+4;
+  v.shell.style.paddingBottom=pad+'px';
+  for(const item of items){item.annotation.style.left=item.displayCenter+'px';item.annotation.style.top=(y+item.bottomOffset)+'px';item.annotation.style.transform='translateX(-50%)'}
+ });
+}
 function renderLyrics(target=els.lyrics,readOnly=false){
  target.classList.toggle('memo-view',mode==='memo');
  const all=chars(),sel=selected(),markAt=new Map(),memoAt=new Set(),pronAt=new Set(),pronPriorityAt=pronPriorityPositions(data),body=visibleBody(data),breathAt=new Map(body.breaths.map(b=>[b.pos,b])),separatorAt=new Set(body.separators.map(b=>b.pos));
@@ -1797,7 +1841,7 @@ const annotation=document.createElement(readOnly?'span':'button');if(!readOnly)a
      annotation.appendChild(symbols)
    }
    group.prons.forEach(item=>{
-     const read=document.createElement('span');read.className='pron-reading';if(hasPE(item)){read.style.maxWidth='min(85vw,320px)';read.append(buildPE(item))}else read.textContent=item.text;if(!readOnly)annotation.dataset.pronExpression=item.id;
+     const read=document.createElement('span');read.className='pron-reading';if(hasPE(item)){read.style.maxWidth='min(85vw,320px)';read.append(buildPE(item))}else{read.textContent=item.text;read.style.color=pronunciationColor(data.marks.filter(m=>m.start<=item.end&&m.end>=item.start))}if(!readOnly)annotation.dataset.pronExpression=item.id;
      annotation.appendChild(read)
    });
    group.memos.forEach(item=>{const memo=document.createElement('span');memo.className='interpretation-label';memo.textContent=item.text;annotation.appendChild(memo)});
@@ -1879,6 +1923,7 @@ const annotation=document.createElement(readOnly?'span':'button');if(!readOnly)a
       item.annotation.style.transform='translateX(-50%)';
     });
   });
+  if(mode==='marks'&&settings.displaySettings.showSingingMemos!==false)placeSingingMemos(row,visuals,readOnly);
  });
  // Hide only visual lines; annotation offsets still refer to the full lyric text.
  let previous=null;
@@ -1906,6 +1951,7 @@ const annotation=document.createElement(readOnly?'span':'button');if(!readOnly)a
 function renderStatus(){updateSelectionProgress();if(mode==='marks'&&separatorMode){document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent='';els.status.textContent='区切り挿入中：＋をタップして「|」を配置。通常の記号は挿入モードを終了すると選べます。';return}if(mode==='marks'&&breathMode){document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent='';els.status.textContent=(breathMode==='small-breath'?'小ブレス':'ブレス')+'挿入中：位置をタップして「'+pointGlyph(breathMode)+'」を配置。通常の記号は挿入モードを終了すると選べます。';return}const sel=selected();if(editingMark){const mark=data.marks.find(m=>m.id===editingMark);$('edit-message').textContent=mark?'変更中：現在の「'+markGlyph(mark.symbol)+'」を、下のボタンで置き換えます。':'';document.querySelector('.selection-bar').classList.toggle('edit-active',!!mark)}else{document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent=''}if(!sel){els.status.textContent='① 選びたい部分の最初の文字をタップしてください。';return}const text=excerpt(sel.start,sel.end);if(!selectionDone){els.status.textContent='② 最後の文字をタップしてください（「'+text+'」から選択中）。1文字ならこのまま記号やメモを付けられます。再タップで解除できます。';return}els.status.textContent='✓ 「'+text+'」を選択しました。'+(mode==='marks'?'歌唱記号や読み・発音を付けられます。':'解釈メモを入力できます。')}
 function updateSelectionProgress(){const stage=(breathMode||separatorMode)?'breath':start===null?'start':selectionDone?'done':'end';$('select-start-stage').classList.toggle('active',stage==='start');$('select-end-stage').classList.toggle('active',stage==='end');$('select-done-stage').classList.toggle('active',stage==='done');$('selection-progress').hidden=stage==='breath'||sectionEditActive}
 function renderToolbar(){
+ $('singing-memo-open').hidden=mode!=='marks';$('singing-memo-open').disabled=!!(breathMode||separatorMode);
  $('breath-toggle').setAttribute('aria-pressed',String(breathMode==='breath'));
  $('breath-toggle').textContent=breathMode==='breath'?'✓ ブレス挿入を終了':'＋ ブレスを挿入'; $('small-breath-toggle').setAttribute('aria-pressed',String(breathMode==='small-breath')); $('small-breath-toggle').textContent=breathMode==='small-breath'?'✓ 小ブレス挿入を終了':'＋ 小ブレスを挿入'; $('quick-small-breath').setAttribute('aria-pressed',String(breathMode==='small-breath'));
  $('separator-toggle').setAttribute('aria-pressed',String(separatorMode));
@@ -1950,7 +1996,7 @@ function renderSelectionInspector(){
  const root=$('selection-inspector-dialog'),box=$('selection-annotations'),trigger=$('selection-inspector-open');box.replaceChildren();
  const sel=selected();
  if(sectionEditActive||!sel||breathMode||separatorMode){trigger.disabled=true;trigger.textContent='注釈 0件';closeSelectionInspector();return}
- const nearby=(mode==='memo'?data.memos:[...data.marks,...data.prons])
+ const nearby=(mode==='memo'?data.memos:[...data.marks,...data.prons,...(data.singingMemos||[])])
    .filter(item=>item.start<=sel.end&&item.end>=sel.start)
    .sort((a,b)=>a.start-b.start||a.end-b.end);
  // Keep the sticky palette height independent of the number of annotations.
@@ -1987,7 +2033,7 @@ function renderSelectionInspector(){
     label.appendChild(context);applyTone(label,item.symbol);
   }else if(item.text){
     const note=document.createElement('small');note.className='scope-context';
-    note.textContent=(mode==='memo'?'解釈：':'発音：')+item.text.slice(0,22);
+    note.textContent=(mode==='memo'?'解釈：':(data.singingMemos||[]).includes(item)?'歌唱メモ：':'発音：')+item.text.slice(0,22);
     label.appendChild(note);
   }
   scope.appendChild(label);
@@ -2006,7 +2052,7 @@ function renderSelectionInspector(){
    scope.appendChild(changeSymbol);
   }else{
    const edit=document.createElement('button');edit.type='button';edit.textContent='編集';
-   edit.dataset[mode==='memo'?'scopeEditMemo':'scopeEditPron']=item.id;
+   edit.dataset[mode==='memo'?'scopeEditMemo':(data.singingMemos||[]).includes(item)?'scopeEditSinging':'scopeEditPron']=item.id;
    scope.appendChild(edit);
   }
   const del=document.createElement('button');del.type='button';del.textContent='削除';del.title='この注釈の適用範囲全体から削除';
@@ -2045,8 +2091,9 @@ $('selection-annotations').addEventListener('change',event=>{
 });
 $('selection-annotations').addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b)return;
- if(b.dataset.scopeDelete){const id=b.dataset.scopeDelete;if(!confirmPEDelete(id))return;change(()=>{data.marks=data.marks.filter(m=>m.id!==id);data.prons=data.prons.filter(m=>m.id!==id);data.memos=data.memos.filter(m=>m.id!==id)});loadPronForRange();loadMemoForRange();toast('注釈を削除しました');return}
+ if(b.dataset.scopeDelete){const id=b.dataset.scopeDelete;if(!confirmPEDelete(id))return;change(()=>{data.marks=data.marks.filter(m=>m.id!==id);data.prons=data.prons.filter(m=>m.id!==id);data.memos=data.memos.filter(m=>m.id!==id);data.singingMemos=(data.singingMemos||[]).filter(m=>m.id!==id)});loadPronForRange();loadMemoForRange();toast('注釈を削除しました');return}
  if(b.dataset.scopeEditMark){const m=data.marks.find(x=>x.id===b.dataset.scopeEditMark);if(!m)return;closeSelectionInspector();start=m.start;end=m.end;selectionDone=true;editingMark=m.id;render();toast('記号を選択して変更できます');return}
+ if(b.dataset.scopeEditSinging){closeSelectionInspector();openSingingMemo(b.dataset.scopeEditSinging);return}
  if(b.dataset.scopeEditPron){const p=data.prons.find(x=>x.id===b.dataset.scopeEditPron);if(!p)return;closeSelectionInspector();mode='marks';start=p.start;end=p.end;selectionDone=true;editingMark=null;loadPronForRange();render();openQuickPron();return}
  if(b.dataset.scopeEditMemo){const m=data.memos.find(x=>x.id===b.dataset.scopeEditMemo);if(!m)return;closeSelectionInspector();mode='memo';start=m.start;end=m.end;selectionDone=true;editingMark=null;loadMemoForRange();render();$('quick-memo-input').focus({preventScroll:true});toast('解釈メモを変更できます')}
 });
@@ -2145,7 +2192,7 @@ document.addEventListener('pointerdown',e=>{
 window.addEventListener('scroll',()=>{if(quickEditRange&&!matchMedia('(max-width:620px)').matches)closeQuickEdit()},{passive:true});
 
 function renderList(){
- const active=mode==='marks'?[...data.marks,...data.prons]:data.memos;
+ const active=mode==='marks'?[...data.marks,...data.prons,...(data.singingMemos||[])]:data.memos;
  const list=els.list;list.replaceChildren();$('count').textContent=String(active.length+(mode==='marks'?data.breaths.length+(data.separators||[]).length:0));
  $('list-title').firstChild.textContent=mode==='marks'?'歌唱記号と発音注釈 ':'保存したメモ ';
  if(!active.length&&!(mode==='marks'&&(data.breaths.length||(data.separators||[]).length))){const p=document.createElement('p');p.className='empty';p.textContent=mode==='marks'?'まだ記号や発音注釈がありません。':'まだメモがありません。';list.appendChild(p);return}
@@ -2193,6 +2240,7 @@ function renderList(){
    });
    if(tags.childNodes.length)row.appendChild(tags);
    g.items.filter(item=>!item.symbol).forEach(item=>{
+     if((data.singingMemos||[]).includes(item)){const note=document.createElement('div');note.className='entry-note';note.textContent='歌唱メモ：'+item.text;const edit=quickButton('編集','',()=>openSingingMemo(item.id));const del=quickButton('削除','',()=>change(()=>{data.singingMemos=data.singingMemos.filter(m=>m.id!==item.id)}));note.append(edit,del);row.append(note);return}
      const note=document.createElement('div');note.className='pron-entry';
      const prefix=document.createElement('span');prefix.textContent='発音：';
      const value=document.createElement('span');value.className='pron-value';value.textContent=item.text;
@@ -2233,13 +2281,22 @@ function visibleBody(content){
 }
 function peName(x){return x.kind==='small-breath'?'˅ 小ブレス':x.kind==='breath'?'∨ ブレス':x.kind==='separator'?'| 区切り':VOICE_TONE_NAMES[x.symbol]||markGlyph(x.symbol)}
 function peLoc(x,text){const a=Array.from(text);if(x.kind==='mark')return '「'+a.slice(x.start,x.end+1).join('')+'」';if(x.pos===0)return '先頭';if(x.pos===a.length)return '末尾';return '「'+a[x.pos-1]+'」と「'+a[x.pos]+'」の間'}
+// Independent pronunciation text is black; linked text prioritizes a single
+// voice tone, then a single resolved mark color. Mixed colors use black.
+function pronunciationColor(items){
+ if(settings.displaySettings.pronColorMode!=='linked')return '#000000';
+ const tones=[...new Set(items.filter(x=>isTone(x.symbol)).map(x=>x.symbol))];
+ if(tones.length)return tones.length===1?MARK_STYLE[tones[0]].color:'#000000';
+ const colors=[...new Set(items.filter(x=>FIXED_MARKS.includes(x.symbol)).map(x=>markDisplayColor(x.symbol)))];
+ return colors.length===1?colors[0]:'#000000';
+}
 function buildPE(p){
  const wrap=document.createElement('span');wrap.className='pron-detail';const a=Array.from(p.text),items=p.expressions||[];
  for(let i=0;i<=a.length;i++){
   const points=items.filter(x=>x.kind!=='mark'&&x.pos===i);if(points.length){const gap=document.createElement('span');gap.className='pron-point';for(const x of points){const g=document.createElement('span');g.textContent=pointGlyph(x.kind);g.style.color=markDisplayColor(x.kind);gap.append(g)}wrap.append(gap)}
   if(i===a.length)break;const col=document.createElement('span');col.className='pron-unit';const marks=items.filter(x=>x.kind==='mark'&&x.start<=i&&x.end>=i);
   for(const x of marks.filter(x=>!VOICE_TONES.includes(x.symbol)&&x.start===i)){const mark=document.createElement('span');mark.className='pron-glyph';mark.textContent=markGlyph(x.symbol);applyTone(mark,x.symbol,rangeToneIds(items,x.start,x.end));col.append(mark)}
-  const letter=document.createElement('span');letter.className='pron-char';letter.textContent=a[i];const tone=VOICE_TONE_PRIORITY.find(t=>marks.some(x=>x.symbol===t));if(tone)letter.style.color=MARK_STYLE[tone].color;
+  const letter=document.createElement('span');letter.className='pron-char';letter.textContent=a[i];const tone=VOICE_TONE_PRIORITY.find(t=>marks.some(x=>x.symbol===t));letter.style.color=pronunciationColor(marks);
   const markColors=[...new Set(marks.filter(x=>!isTone(x.symbol)).map(x=>underlineColor(x.symbol,tone)))];if(markColors.length){letter.style.backgroundImage='linear-gradient(90deg,'+markColors.map((c,i)=>c+' '+100*i/markColors.length+'% '+100*(i+1)/markColors.length+'%').join(',')+')';letter.style.backgroundSize='100% 2px';letter.style.backgroundPosition='bottom';letter.style.backgroundRepeat='no-repeat';letter.style.paddingBottom='2px'}if(settings.displaySettings.showToneNames&&tone&&items.some(x=>x.symbol===tone&&x.start===i)){const label=document.createElement('small');label.className='pron-tone-name';label.textContent=VOICE_TONE_NAMES[tone];col.append(label)}col.append(letter);wrap.append(col)
  }return wrap;
 }
@@ -2526,6 +2583,7 @@ els.lyrics.addEventListener('click',e=>{
  if(slash){toggleInsertPoint('separator',Number(slash.dataset.separator));return}
  const gap=e.target.closest('[data-gap]');
  if(gap){toggleInsertPoint('breath',Number(gap.dataset.gap));return}
+ const singing=e.target.closest('[data-singing-memo]');if(singing){openSingingMemo(singing.dataset.singingMemo);return}
  const c=e.target.closest('[data-pos]');if(c&&els.lyrics.contains(c)){choose(Number(c.dataset.pos));return}
  const pe=e.target.closest('[data-pron-expression]');if(pe){if(!breathMode&&!separatorMode)openPE(pe.dataset.pronExpression);return}
  const chip=e.target.closest('[data-range-start]');if(chip){openQuickEdit(Number(chip.dataset.rangeStart),Number(chip.dataset.rangeEnd),chip)}
@@ -2539,7 +2597,7 @@ $('quick-breath').addEventListener('click',()=>toggleInsertMode('breath'));
 $('quick-separator').addEventListener('click',()=>toggleInsertMode('separator'));
 // iOS keyboards shrink the visual viewport, not necessarily the layout viewport.
 function fitQuickPronViewport(){
- const d=$('quick-pron-dialog');if(!d.open)return;
+ const d=$('singing-memo-dialog').open?$('singing-memo-dialog'):$('quick-pron-dialog');if(!d.open)return;
  const v=window.visualViewport;
  const w=v?.width||innerWidth,h=v?.height||innerHeight;
  const x=v?.offsetLeft||0,y=v?.offsetTop||0;
@@ -2552,7 +2610,7 @@ function fitQuickPronViewport(){
 }
 let pronViewportFrame=0;
 function queueQuickPronFit(){
- if(!$('quick-pron-dialog').open)return;
+ if(!$('quick-pron-dialog').open&&!$('singing-memo-dialog').open)return;
  if(pronViewportFrame)cancelAnimationFrame(pronViewportFrame);
  pronViewportFrame=requestAnimationFrame(()=>{pronViewportFrame=0;fitQuickPronViewport()});
 }
@@ -2561,6 +2619,34 @@ window.visualViewport?.addEventListener('scroll',queueQuickPronFit);
 window.addEventListener('resize',queueQuickPronFit);
 $('quick-pron-input').addEventListener('focus',queueQuickPronFit);
 $('quick-pron-input').addEventListener('blur',queueQuickPronFit);
+let singingMemoId=null,singingMemoRange=null;
+function closeSingingMemo(){const d=$('singing-memo-dialog');if(d.open)d.close();singingMemoId=null;singingMemoRange=null}
+function openSingingMemo(id=null,readOnly=false){
+ if(!readOnly&&(breathMode||separatorMode))return;
+ const found=id?(data.singingMemos||[]).find(m=>m.id===id):null;
+ const sel=found?{start:found.start,end:found.end}:selected();
+ if(!sel){toast('先に歌詞の範囲を選択してください');return}
+ const item=found||(data.singingMemos||[]).find(m=>m.start===sel.start&&m.end===sel.end);
+ singingMemoId=item?.id??null;singingMemoRange={...sel};
+ closeQuickEdit();$('singing-memo-target').textContent=excerpt(sel.start,sel.end);
+ $('singing-memo-input').value=item?.text||'';$('singing-memo-delete').hidden=!item;
+ $('singing-memo-controls').hidden=readOnly;$('singing-memo-read').hidden=!readOnly;$('singing-memo-read').textContent=item?.text||'';
+ $('singing-memo-display-control').hidden=readOnly;$('singing-memo-visible').checked=settings.displaySettings.showSingingMemos!==false;
+ const d=$('singing-memo-dialog');if(!d.open)d.showModal();fitQuickPronViewport();
+ if(!readOnly){$('singing-memo-input').focus({preventScroll:true});queueQuickPronFit()}
+}
+$('singing-memo-open').addEventListener('click',()=>openSingingMemo());
+$('singing-memo-close').addEventListener('click',closeSingingMemo);
+$('singing-memo-dialog').addEventListener('cancel',e=>{e.preventDefault();closeSingingMemo()});
+$('singing-memo-input').addEventListener('focus',queueQuickPronFit);
+$('singing-memo-visible').addEventListener('change',e=>updateToneSettings(()=>{settings.displaySettings.showSingingMemos=e.target.checked}));
+$('singing-memo-save').addEventListener('click',()=>{
+ const text=$('singing-memo-input').value.trim(),range=singingMemoRange,id=singingMemoId;if(!range||!text){toast('歌唱メモを入力してください');return}
+ const ok=change(()=>{data.singingMemos??=[];const old=data.singingMemos.find(m=>m.id===id);if(old)old.text=text;else data.singingMemos.push({...range,id:newId(),text})});
+ if(ok){closeSingingMemo();toast('歌唱メモを保存しました')}
+});
+$('singing-memo-delete').addEventListener('click',()=>{const id=singingMemoId;if(!id)return;if(change(()=>{data.singingMemos=(data.singingMemos||[]).filter(m=>m.id!==id)}))closeSingingMemo()});
+$('reader-lyrics').addEventListener('click',e=>{const b=e.target.closest('[data-singing-memo]');if(b)openSingingMemo(b.dataset.singingMemo,true)});
 function openQuickPron(){
  const sel=selected();if(!sel){toast('先に歌詞をタップしてね');return}
  loadPronForRange();$('quick-pron-target').textContent=excerpt(sel.start,sel.end);
@@ -2589,7 +2675,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
 $('memo-save').addEventListener('click',saveMemo);$('memo-clear').addEventListener('click',()=>els.memoInput.value='');
 els.list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pronExpr){openPE(b.dataset.pronExpr);return}if(b.dataset.start!==undefined){selectRange(Number(b.dataset.start),Number(b.dataset.end));return}if(b.dataset.editId){const item=data.marks.find(m=>m.id===b.dataset.editId);if(item){start=item.start;end=item.end;selectionDone=true;editingMark=item.id;render();document.getElementById('editor-panel').scrollIntoView({behavior:'smooth',block:'center'});toast('下の記号を選ぶと変更できます')}return}if(b.dataset.delBreath){change(()=>{data.breaths=data.breaths.filter(x=>x.id!==b.dataset.delBreath)});toast('ブレスを削除しました');return}if(b.dataset.delSeparator){change(()=>{data.separators=data.separators.filter(x=>x.id!==b.dataset.delSeparator)});toast('区切りを削除しました');return}if(b.dataset.delMark){change(()=>{data.marks=data.marks.filter(m=>m.id!==b.dataset.delMark)});editingMark=null;toast('記号を削除しました');return}if(b.dataset.editPron){const item=data.prons.find(p=>p.id===b.dataset.editPron);if(item){start=item.start;end=item.end;selectionDone=true;editingMark=null;render();els.pronInput.value=item.text;$('pron-input').scrollIntoView({behavior:'smooth',block:'center'});toast('発音注釈を編集できます')}return}if(b.dataset.delPron){if(!confirmPEDelete(b.dataset.delPron))return;change(()=>{data.prons=data.prons.filter(p=>p.id!==b.dataset.delPron)});loadPronForRange();toast('発音注釈を削除しました');return}if(b.dataset.editNote){const item=data.memos.find(m=>m.id===b.dataset.editNote);if(item){start=item.start;end=item.end;selectionDone=true;els.memoInput.value=item.text;render();$('memo-input').scrollIntoView({behavior:'smooth',block:'center'})}return}if(b.dataset.delNote){change(()=>{data.memos=data.memos.filter(m=>m.id!==b.dataset.delNote)});toast('メモを削除しました')}});
 $('undo').addEventListener('click',()=>{if(!history.length)return;data=JSON.parse(history.pop());save();clearSelection();toast('ひとつ前の状態に戻しました')});
-$('reset').addEventListener('click',()=>{if(!confirm('この曲の歌唱記号・ブレス・区切り・発音注釈・解釈メモをすべて削除しますか？ 歌詞は残ります。'))return;change(()=>{data={...data,marks:[],memos:[],prons:[],breaths:[],separators:[]}});clearSelection();toast('注釈を削除しました')});
+$('reset').addEventListener('click',()=>{if(!confirm('この曲の歌唱記号・ブレス・区切り・発音注釈・歌唱メモ・解釈メモをすべて削除しますか？ 歌詞は残ります。'))return;change(()=>{data={...data,marks:[],memos:[],singingMemos:[],prons:[],breaths:[],separators:[]}});clearSelection();toast('注釈を削除しました')});
 $('guide-again').addEventListener('click',beginGuide);$('skip-tutorial').addEventListener('click',()=>{guideVisible=false;updateGuide();try{if(storageOK)localStorage.setItem(GUIDE_KEY,'1')}catch(e){}});
 $('edit-open').addEventListener('click',()=>openForm(currentSongId,'editor'));
 $('reader-back').addEventListener('click',()=>{renderLibrary();showView('library')});
@@ -2682,7 +2768,7 @@ function renderLibrary(){
    filtered.forEach(song=>{
      const row=document.createElement('div');row.className='library-row';row.dataset.songId=song.id;
      const lineCount=countLines(song.content.text);
-     row.innerHTML='<div class="library-mini-icon" aria-hidden="true">♫</div><div class="library-row-body"><div class="library-title-line"><span class="library-song-title">'+esc(song.title)+'</span><span class="library-key-badge" aria-label="キー設定 '+esc(libraryKeyLabel(song))+'">'+esc(libraryKeyLabel(song))+'</span></div><div class="library-song-sub">'+esc(song.artist||'アーティスト未設定')+' · '+(song.content.text.trim()?lineCount+'行':'歌詞未登録')+' · '+(song.content.marks.length+song.content.memos.length+song.content.prons.length+song.content.breaths.length+(song.content.separators||[]).length)+'件の注釈</div></div><div class="library-row-tools"><button type="button" data-open="'+esc(song.id)+'">開く</button><button type="button" data-edit="'+esc(song.id)+'">編集</button>'+(!song.content.text.trim()?'<button type="button" class="add-lyrics-action" data-add-lyrics="'+esc(song.id)+'">＋歌詞</button>':'')+'<button type="button" class="danger" data-delete="'+esc(song.id)+'">削除</button></div>';
+     row.innerHTML='<div class="library-mini-icon" aria-hidden="true">♫</div><div class="library-row-body"><div class="library-title-line"><span class="library-song-title">'+esc(song.title)+'</span><span class="library-key-badge" aria-label="キー設定 '+esc(libraryKeyLabel(song))+'">'+esc(libraryKeyLabel(song))+'</span></div><div class="library-song-sub">'+esc(song.artist||'アーティスト未設定')+' · '+(song.content.text.trim()?lineCount+'行':'歌詞未登録')+' · '+(song.content.marks.length+song.content.memos.length+(song.content.singingMemos||[]).length+song.content.prons.length+song.content.breaths.length+(song.content.separators||[]).length)+'件の注釈</div></div><div class="library-row-tools"><button type="button" data-open="'+esc(song.id)+'">開く</button><button type="button" data-edit="'+esc(song.id)+'">編集</button>'+(!song.content.text.trim()?'<button type="button" class="add-lyrics-action" data-add-lyrics="'+esc(song.id)+'">＋歌詞</button>':'')+'<button type="button" class="danger" data-delete="'+esc(song.id)+'">削除</button></div>';
      list.appendChild(row);
    });
  }
@@ -2738,7 +2824,7 @@ function submitQuickSong(e){
   if(!existing&&!canAddSong()){setQuickFeedback(newSongLimitMessage(),true);setQuickClickStatus('登録件数の上限です');return}
   const keyInfo=normalizeKeyInfo({original:$('quick-key-original').value,shift,comment:$('quick-key-comment').value});
   if(existing){existing.keyInfo=keyInfo;existing.updatedAt=new Date().toISOString()}
-  else songs.push({id:newId(),title,artist,updatedAt:new Date().toISOString(),keyInfo,content:{text:'',marks:[],memos:[],prons:[],breaths:[],separators:[]}});
+  else songs.push({id:newId(),title,artist,updatedAt:new Date().toISOString(),keyInfo,content:{text:'',marks:[],memos:[],singingMemos:[],prons:[],breaths:[],separators:[]}});
   const persisted=persistSongs();
   let backupDownloaded=false;
   if(!persisted){
@@ -2762,7 +2848,7 @@ function submitQuickSong(e){
   setQuickClickStatus('保存処理のエラーです。表示されたエラーをお知らせください');
  }finally{btn.disabled=false}
 }
-function showView(view){delete els.lyrics.dataset.renderKey;flushNoteDrafts(false);closeQuickEdit();closeSelectionInspector();closeQuickPron(false);lastView=view;for(const name of ['library','quick','register','editor','reader','settings'])$(name+'-view').hidden=name!==view;$('guide-again').hidden=view!=='editor';$('edit-open').hidden=view!=='editor';$('nav-library').disabled=view==='library';window.scrollTo(0,0)}
+function showView(view){closeSingingMemo();delete els.lyrics.dataset.renderKey;flushNoteDrafts(false);closeQuickEdit();closeSelectionInspector();closeQuickPron(false);lastView=view;for(const name of ['library','quick','register','editor','reader','settings'])$(name+'-view').hidden=name!==view;$('guide-again').hidden=view!=='editor';$('edit-open').hidden=view!=='editor';$('nav-library').disabled=view==='library';window.scrollTo(0,0)}
 function openForm(id=null,origin='library'){editingSongId=id;formOrigin=origin;const song=id?songs.find(s=>s.id===id):null;if(id&&!song)return;$('form-heading').textContent=song?'曲・歌詞を編集':'楽曲追加';$('form-save').textContent=song?'変更を保存 →':'楽曲を追加して編集へ →';$('song-title').value=song?.title||'';$('song-artist').value=song?.artist||'';$('song-lyrics').value=song?.content.text||'';$('register-error').textContent='';$('register-feedback').textContent='曲名だけでも追加できます。';$('register-feedback').classList.remove('is-error');['song-title','song-lyrics'].forEach(i=>$(i).removeAttribute('aria-invalid'));updatePreview();showView('register')}
 function loadSong(id){flushNoteDrafts(false);const song=songs.find(s=>s.id===id);if(!song)return null;currentSongId=id;data=validData(song.content);data.marks=normalizeEditorTones(data.marks);history=[];start=null;end=null;selectionDone=false;editingMark=null;breathMode=false;mode='marks';flashRange=null;quickPronOpen=false;sectionEditActive=false;sectionPickStart=null;sectionPickEnd=null;sectionPickPhase=0;sectionEditId=null;sectionViewVerse='all';sectionViewLabel='all';$('editor-view').querySelector('.workspace').classList.remove('section-editing');$('section-config-body').hidden=true;$('section-config-toggle').textContent='＋ セクションを設定';$('section-config-toggle').setAttribute('aria-expanded','false');return song}
 function fillKeyEditor(song){const k=normalizeKeyInfo(song.keyInfo);$('key-original').value=k.original;$('key-shift').value=String(k.shift);$('key-comment').value=k.comment;setSaveState(storageOK?'自動保存済み':'この環境では自動保存できません',!storageOK)}
@@ -2861,9 +2947,9 @@ function remapLyrics(oldContent,newText){
   const start=Math.min(...hits),end=Math.max(...hits);
   return start>=0&&end<after.length&&start<=end?{start,end}:null;
  }
- const next={...oldContent,text:newText,marks:[],memos:[],prons:[],breaths:[],separators:[]};
+ const next={...oldContent,text:newText,marks:[],memos:[],singingMemos:[],prons:[],breaths:[],separators:[]};
  let kept=0,removed=0;
- for(const key of ['marks','memos','prons']){
+ for(const key of ['marks','memos','singingMemos','prons']){
   const src=Array.isArray(oldContent[key])?oldContent[key]:[];
   const seenAccent=new Set();
   for(const item of src){
@@ -2913,7 +2999,7 @@ function submitSong(e){
    persistSongs();renderLibrary();openSong(song.id);toast(changed?'歌詞を更新し、注釈 '+remapped.kept+' 件を引き継ぎました':'曲を更新しました');return;
   }
   if(!canAddSong()){formFeedback(newSongLimitMessage(),true);return}
-  const song={id:newId(),title,artist,updatedAt:new Date().toISOString(),keyInfo:normalizeKeyInfo(null),content:{text,marks:[],memos:[],prons:[],breaths:[],separators:[],sections:[]}};
+  const song={id:newId(),title,artist,updatedAt:new Date().toISOString(),keyInfo:normalizeKeyInfo(null),content:{text,marks:[],memos:[],singingMemos:[],prons:[],breaths:[],separators:[],sections:[]}};
   songs.push(song);persistSongs();renderLibrary();
   if(text.trim()){openSong(song.id);toast('楽曲を追加しました。歌唱記号を付けてみよう ✦')}
   else{showView('library');toast('楽曲を追加しました。歌詞はあとから追加できます')}
@@ -3037,6 +3123,7 @@ $('settings-back').addEventListener('click',()=>{showView(settingsReturn);if(set
 
 const markNames={'↗':'しゃくり','↘':'フォール','↻':'ヒーカップ','━':'ロングトーン','〰':'ビブラート','♪↑':'音程注意（上）','♪↓':'音程注意（下）','・':'アクセント','＜':'だんだん強く','＞':'だんだん弱く','breath':'ブレス','small-breath':'小ブレス','separator':'区切り'};
 function renderDisplaySettings(){
+ $('show-singing-memos').checked=settings.displaySettings.showSingingMemos!==false;$('pron-color-mode').value=settings.displaySettings.pronColorMode||'independent';$('singing-memo-visible').checked=settings.displaySettings.showSingingMemos!==false;
  const ms=settings.markSettings;$('mark-color-mode').value=ms.mode;$('mark-base-color').value=ms.baseColor;$('show-tone-names').checked=settings.displaySettings.showToneNames;
  const root=$('individual-mark-colors');root.replaceChildren();root.hidden=ms.mode!=='individual';
  if(!root.hidden)for(const [id,name] of Object.entries(markNames)){
@@ -3048,6 +3135,8 @@ function renderDisplaySettings(){
 }
 $('mark-color-mode').addEventListener('change',e=>updateToneSettings(()=>{settings.markSettings.mode=e.target.value}));
 $('mark-base-color').addEventListener('change',e=>updateToneSettings(()=>{settings.markSettings.baseColor=e.target.value}));
+$('show-singing-memos').addEventListener('change',e=>updateToneSettings(()=>{settings.displaySettings.showSingingMemos=e.target.checked}));
+$('pron-color-mode').addEventListener('change',e=>updateToneSettings(()=>{settings.displaySettings.pronColorMode=e.target.value}));
 $('show-tone-names').addEventListener('change',e=>updateToneSettings(()=>{settings.displaySettings.showToneNames=e.target.checked}));
 $('mark-color-reset').addEventListener('click',()=>{if(confirm('歌唱記号の配色を初期化しますか？'))updateToneSettings(()=>{settings.markSettings=V315.defaults().markSettings})});
 $('display-reset').addEventListener('click',()=>{if(confirm('表示設定を初期化しますか？'))updateToneSettings(()=>{settings.displaySettings=V315.defaults().displaySettings})});
