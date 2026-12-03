@@ -291,7 +291,7 @@ await run('independent singing memo below lyrics and pronunciation color control
  await q.locator('#quick-buttons [data-symbol="tone-edge"]').tap();assert.equal(await pron.evaluate(e=>getComputedStyle(e).color),'rgb(0, 0, 0)');
  await q.locator('#nav-settings').tap();await q.locator('#pron-color-mode').evaluate(e=>e.closest('details').open=true);await q.locator('#pron-color-mode').selectOption('linked');await q.locator('#settings-back').tap();assert.notEqual(await pron.evaluate(e=>getComputedStyle(e).color),'rgb(0, 0, 0)');
  await q.reload();bk=await read(q);assert.equal(bk.displaySettings.pronColorMode,'linked');assert.equal(bk.songs[0].content.singingMemos[0].text,'息を流す');
- await q.locator('#song-list [data-open]').first().tap();await q.locator('#lyrics .singing-memo-chip').tap();await q.locator('#singing-memo-delete').tap();assert.equal((await read(q)).songs[0].content.singingMemos.length,0);assert.equal((await read(q)).songs[0].content.prons.length,1);assert.deepEqual(errors,[]);await q.close();
+ await q.locator('#song-list [data-open]').first().tap();await q.locator('#reader-lyrics .singing-memo-chip').tap();assert.equal(await q.locator('#singing-memo-read').innerText(),'息を流す');assert.equal(await q.locator('#singing-memo-controls').isVisible(),false);await q.locator('#singing-memo-close').tap();await q.locator('#nav-library').tap();await q.locator('#song-list [data-edit]').first().tap();await q.locator('#lyrics .singing-memo-chip').tap();await q.locator('#singing-memo-delete').tap();assert.equal((await read(q)).songs[0].content.singingMemos.length,0);assert.equal((await read(q)).songs[0].content.prons.length,1);assert.deepEqual(errors,[]);await q.close();
 });
 
 await browser.close();
