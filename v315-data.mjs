@@ -62,7 +62,7 @@ function migrateV314Library(raw){
   const c=song.content;
   if('tones' in c)throw Error('Already migrated or mixed schema');
   const result=migrateLegacyRanges(c.marks??[],c.text,library);
-  c.marks=result.marks;c.tones=result.tones;
+  c.marks=result.marks;c.singingMemos??=[];c.tones=result.tones;
   for(const p of c.prons??[]){
    if('tones' in p)throw Error('Already migrated pronunciation');
    const expr=p.expressions??[];

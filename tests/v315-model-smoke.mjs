@@ -9,6 +9,10 @@ const legacy=[{id:'song1',title:'練習',content:{text:'あいうえ',marks:[{id
 const original=JSON.stringify(legacy),book=api.V315.migrateV314Library(legacy),d=api.decodeBook(book);api.setSettings(d.settings);
 a(JSON.stringify(legacy)===original,'original unchanged');a(d.settings.toneLibrary.length===5,'composite');a(d.settings.markSettings.mode==='individual','legacy color');a(api.V315.defaults().markSettings.mode==='uniform','new default');
 a(JSON.stringify(api.encodeBook(d.songs,d.settings))===JSON.stringify(book),'roundtrip');
+const oldBook=JSON.parse(JSON.stringify(book));delete oldBook.songs[0].content.singingMemos;delete oldBook.displaySettings.pronColorMode;delete oldBook.displaySettings.showSingingMemos;
+const upgraded=api.decodeBook(oldBook);a(upgraded.songs[0].content.singingMemos.length===0&&upgraded.settings.displaySettings.pronColorMode==='independent'&&upgraded.settings.displaySettings.showSingingMemos===true,'older v2 defaults');
+const withMemo=JSON.parse(JSON.stringify(book));withMemo.songs[0].content.singingMemos=[{id:'sm',start:0,end:1,text:'息を流す'}];const memoDecoded=api.decodeBook(withMemo);a(api.encodeBook(memoDecoded.songs,memoDecoded.settings).songs[0].content.singingMemos[0].text==='息を流す','singing memo backup roundtrip');
+rejects(()=>api.decodeBook({...withMemo,songs:[{...withMemo.songs[0],content:{...withMemo.songs[0].content,singingMemos:[{id:'bad',start:0,end:99,text:'bad'}]}}]}),'invalid singing memo range');
 let c=d.songs[0].content;let m=api.replaceEditorTone(c.marks,{start:1,end:2},'tone-edge');
 a(m.some(x=>x.symbol==='tone-edge'&&x.start===1&&x.end===2)&&m.some(x=>x.symbol==='tone-falsetto'&&x.end===0)&&m.some(x=>x.symbol==='tone-whisper'&&x.start===3),'overwrite');
 a(m.some(x=>x.symbol==='↗'),'retain mark');
