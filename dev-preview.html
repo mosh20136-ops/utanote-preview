@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.23</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.24</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -215,6 +215,7 @@
 .separator-gap.has-separator{background:#ffebc7;color:#98601c}
 .separator-gap.is-target{border:1px dashed #d9b97c;background:#fff5e5}
 .separator-gap.is-target.has-separator{border-style:solid}
+.breath-gap.is-target.body-point-hidden,.separator-gap.is-target.body-point-hidden{border:1px dashed currentColor;opacity:.65;background:transparent}
 .separator-gap.is-target::before{content:'';position:absolute;inset:-10px -5px}
 .inline-annotation{z-index:2}
 .inline-annotation .annotation-glyphs{flex-shrink:0;min-height:21px;flex-wrap:nowrap}
@@ -529,7 +530,7 @@
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
 #tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#individual-mark-colors label{display:flex;justify-content:space-between;max-width:320px;border-bottom:1px solid #eee}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
 
-/* v3.15.0-dev.23: palette category colors are independent of saved annotation colors. */
+/* v3.15.0-dev.24: palette category colors are independent of saved annotation colors. */
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="↗"],[data-tone="↘"],[data-tone="↻"]){--category-ink:#6949bd;--category-bg:#f2edff;--category-line:#dcd1fa}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="━"],[data-tone="〰"],[data-tone="♪↑"],[data-tone="♪↓"]){--category-ink:#2e68b2;--category-bg:#edf4ff;--category-line:#d0e1fb}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="・"],[data-tone="＜"],[data-tone="＞"]){--category-ink:#ad4f92;--category-bg:#fff0f5;--category-line:#f2d2df}
@@ -727,7 +728,7 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.23</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.24</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
@@ -1742,7 +1743,11 @@ function placeSingingMemos(row,visuals,readOnly){
 }
 function renderLyrics(target=els.lyrics,readOnly=false){
  target.classList.toggle('memo-view',mode==='memo');
- const all=chars(),sel=selected(),markAt=new Map(),memoAt=new Set(),pronPriorityAt=pronPriorityPositions(data),body=visibleBody(data),breathAt=new Map(body.breaths.map(b=>[b.pos,b])),separatorAt=new Set(body.separators.map(b=>b.pos));
+ const all=chars(),sel=selected(),markAt=new Map(),memoAt=new Set(),pronPriorityAt=pronPriorityPositions(data),body=visibleBody(data);
+ const visibleBreathAt=new Set(body.breaths.map(b=>b.pos)),visibleSeparatorAt=new Set(body.separators.map(b=>b.pos));
+ // In insertion mode edit the actual body points, not the filtered reader projection.
+ const breathAt=new Map((!readOnly&&breathMode?data.breaths:body.breaths).map(b=>[b.pos,b]));
+ const separatorAt=new Set((!readOnly&&separatorMode?data.separators:body.separators).map(b=>b.pos));
  body.marks.forEach(m=>{for(let i=m.start;i<=m.end;i++){if(!markAt.has(i))markAt.set(i,[]);markAt.get(i).push(m.symbol)}});
  data.memos.forEach(m=>{for(let i=m.start;i<=m.end;i++)memoAt.add(i)});
 
@@ -1754,15 +1759,17 @@ function renderLyrics(target=els.lyrics,readOnly=false){
  function makeGap(pos,kind){
   const cluster=document.createElement('span');cluster.className='gap-cluster';cluster.dataset.gapPos=String(pos);
   const breath=document.createElement('button');breath.type='button';breath.className='breath-gap gap-'+kind;breath.dataset.gap=String(pos);
-  const hasBreath=breathAt.has(pos);breath.classList.toggle('has-breath',hasBreath);breath.classList.toggle('is-target',breathMode);
+  const hasBreath=breathAt.has(pos),hiddenBreath=!!(!readOnly&&breathMode&&hasBreath&&!visibleBreathAt.has(pos));breath.classList.toggle('has-breath',hasBreath);breath.classList.toggle('is-target',breathMode);breath.classList.toggle('body-point-hidden',hiddenBreath);
   breath.textContent=hasBreath?pointGlyph(breathKind(breathAt.get(pos))):breathMode?'+':'';if(hasBreath)breath.style.color=markDisplayColor(breathKind(breathAt.get(pos)));
   breath.title=breathLocation(pos)+(breathMode?(hasBreath&&breathKind(breathAt.get(pos))===breathMode?'：タップで解除':'：'+(breathMode==='small-breath'?'小ブレス':'ブレス')+'を挿入・変更'):'：表示のみ（編集するには挿入モードをON）');
-  breath.setAttribute('aria-label',breath.title);breath.tabIndex=breathMode?0:-1;
+  if(hiddenBreath)breath.title+='（本文側・通常表示では非表示。発音注釈側とは別に編集）';
+   breath.setAttribute('aria-label',breath.title);breath.tabIndex=breathMode?0:-1;
   const slash=document.createElement('button');slash.type='button';slash.className='separator-gap gap-'+kind;slash.dataset.separator=String(pos);
-  const hasSlash=separatorAt.has(pos);slash.classList.toggle('has-separator',hasSlash);slash.classList.toggle('is-target',separatorMode);
+  const hasSlash=separatorAt.has(pos),hiddenSlash=!!(!readOnly&&separatorMode&&hasSlash&&!visibleSeparatorAt.has(pos));slash.classList.toggle('has-separator',hasSlash);slash.classList.toggle('is-target',separatorMode);slash.classList.toggle('body-point-hidden',hiddenSlash);
   slash.textContent=hasSlash?'|':separatorMode?'+':'';if(hasSlash)slash.style.color=markDisplayColor('separator');
   slash.title=breathLocation(pos).replace('ブレス','区切り')+(separatorMode?(hasSlash?'：タップで区切りを解除':'：区切りを挿入'):'：表示のみ（編集するには挿入モードをON）');
-  slash.setAttribute('aria-label',slash.title);slash.tabIndex=separatorMode?0:-1;
+  if(hiddenSlash)slash.title+='（本文側・通常表示では非表示。発音注釈側とは別に編集）';
+   slash.setAttribute('aria-label',slash.title);slash.tabIndex=separatorMode?0:-1;
   cluster.append(breath,slash);return cluster;
  }
  function finish(lineEnd){
@@ -2020,7 +2027,7 @@ function renderToolbar(){
  if(quickPronOpen&&(!selected()||mode!=='marks'||insertionActive||sectionEditActive)){closeQuickPron(false)}
  $('quick-memo-form').hidden=mode!=='memo';
  $('quick-pron-toggle').setAttribute('aria-pressed',String(quickPronOpen));
- const sel=selected();$('quick-context').textContent=separatorMode?'| の挿入位置をタップ':breathMode?pointGlyph(breathMode)+' の挿入位置をタップ':!sel?'① 最初の文字をタップ':!selectionDone?('始端：'+excerpt(sel.start,sel.end).slice(0,8)+' ／ 終端を選択'):('選択：'+excerpt(sel.start,sel.end).slice(0,14));
+ const sel=selected();$('quick-context').textContent=separatorMode?'| の挿入位置をタップ（薄い記号は非表示の本文記号）':breathMode?pointGlyph(breathMode)+' の挿入位置をタップ（薄い記号は非表示の本文記号）':!sel?'① 最初の文字をタップ':!selectionDone?('始端：'+excerpt(sel.start,sel.end).slice(0,8)+' ／ 終端を選択'):('選択：'+excerpt(sel.start,sel.end).slice(0,14));
  // In memo mode the sticky editor replaces the duplicate bottom editor.
  $('editor-panel').hidden=mode==='memo'||sectionEditActive;
  document.querySelector('.selection-bar').hidden=sectionEditActive;
@@ -2497,9 +2504,11 @@ function beginGuide(){guideStep=0;guideVisible=true;setMode('marks');updateGuide
 function selectRange(s,e){breathMode=false;separatorMode=false;start=s;end=e;selectionDone=true;editingMark=null;loadMemoForRange();render();document.querySelector('.selection-bar').scrollIntoView({behavior:'smooth',block:'nearest'})}
 // Delegation keeps mobile taps and mouse clicks on the same interaction path.
 function toggleInsertMode(type){
+ flushNoteDrafts(false);
  closeQuickEdit();
- quickPronOpen=false;
- editingMark=null;
+ closeQuickPron(false);
+ start=null;end=null;selectionDone=false;editingMark=null;flashRange=null;
+ loadMemoForRange();loadPronForRange();
  if(isBreathKind(type)){breathMode=breathMode===type?false:type;separatorMode=false}
  else{separatorMode=!separatorMode;breathMode=false}
  render();toast(breathMode?'「＋」でブレスを挿入できます':separatorMode?'「＋」で区切りを挿入できます':'挿入モードを終了しました')
