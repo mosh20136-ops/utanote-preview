@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.10</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.12</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -529,7 +529,7 @@
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
 #tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#individual-mark-colors label{display:flex;justify-content:space-between;max-width:320px;border-bottom:1px solid #eee}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
 
-/* v3.15.0-dev.10: palette category colors are independent of saved annotation colors. */
+/* v3.15.0-dev.12: palette category colors are independent of saved annotation colors. */
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="↗"],[data-tone="↘"],[data-tone="↻"]){--category-ink:#6949bd;--category-bg:#f2edff;--category-line:#dcd1fa}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="━"],[data-tone="〰"],[data-tone="♪↑"],[data-tone="♪↓"]){--category-ink:#2e68b2;--category-bg:#edf4ff;--category-line:#d0e1fb}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="・"],[data-tone="＜"],[data-tone="＞"]){--category-ink:#ad4f92;--category-bg:#fff0f5;--category-line:#f2d2df}
@@ -630,7 +630,7 @@
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.10</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.12</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
@@ -1477,25 +1477,72 @@ function planLyricSpacing(entries,groups,rowWidth,terminalWidth=0){
    if(used<.01)break;remaining-=used;available=available.filter(i=>cap(entries[i])-extra[i]>.01);
   }
  }
- const widths=entries.map((e,i)=>e.width+e.gap+extra[i]),prefix=[0];
- for(const w of widths)prefix.push(prefix[prefix.length-1]+w);
- const protectedRanges=groups.filter(g=>g.kind==='pron').map(g=>[byPos.get(g.start),byPos.get(g.end)]).filter(([a,b])=>a!==undefined&&b!==undefined&&prefix[b+1]-prefix[a]<=width);
- const allowed=i=>!protectedRanges.some(([a,b])=>a<i&&i<=b);
- const rows=[];
- let from=0;
- while(from<entries.length){
-  let end=from;
-  while(end<entries.length&&prefix[end+1]-prefix[from]+(end===entries.length-1?terminalWidth:0)<=width+.01)end++;
-  if(end===entries.length){rows.push([from,end]);break}
-  if(end===from){rows.push([from,from+1]);from++;continue}
-  let cut=-1;
-  for(let i=end;i>from;i--){
-   if(/^[ \u3000]$/.test(entries[i-1].ch)&&allowed(i)&&entries.slice(from,i).some(e=>!/^[ \u3000]$/.test(e.ch))){cut=i;break}
+ // Adjacent, non-overlapping lyric ranges can share the lowest annotation level
+ // if their measured glyphs fit after a limited local increase in character spacing.
+ const spans=groups.map(g=>({...g,lo:byPos.get(g.start),hi:byPos.get(g.end)}))
+  .filter(g=>g.lo!==undefined&&g.hi!==undefined&&g.hi>=g.lo&&g.width<=width-2)
+  .sort((a,b)=>a.lo-b.lo||a.hi-b.hi);
+ const collisionCap=e=>/^[ \u3000]$/.test(e.ch)?0:Math.min(32,Math.max(0,e.width*1.2));
+ const makePrefix=()=>{const p=[0];for(let i=0;i<entries.length;i++)p.push(p[p.length-1]+entries[i].width+entries[i].gap+extra[i]);return p};
+ function wrapRows(p){
+  const protectedRanges=groups.filter(g=>g.kind==='pron').map(g=>[byPos.get(g.start),byPos.get(g.end)]).filter(([a,b])=>a!==undefined&&b!==undefined&&p[b+1]-p[a]<=width);
+  const allowed=i=>!protectedRanges.some(([a,b])=>a<i&&i<=b);
+  const rows=[];let from=0;
+  while(from<entries.length){
+   let end=from;
+   while(end<entries.length&&p[end+1]-p[from]+(end===entries.length-1?terminalWidth:0)<=width+.01)end++;
+   if(end===entries.length){rows.push([from,end]);break}
+   if(end===from){rows.push([from,from+1]);from++;continue}
+   let cut=-1;
+   for(let i=end;i>from;i--){
+    if(/^[ \u3000]$/.test(entries[i-1].ch)&&allowed(i)&&entries.slice(from,i).some(e=>!/^[ \u3000]$/.test(e.ch))){cut=i;break}
+   }
+   if(cut<0){for(let i=end;i>from;i--){if(allowed(i)){cut=i;break}}}
+   if(cut<0)cut=end;rows.push([from,cut]);from=cut;
   }
-  if(cut<0){for(let i=end;i>from;i--){if(allowed(i)){cut=i;break}}}
-  if(cut<0)cut=end;
-  rows.push([from,cut]);from=cut;
+  return rows;
  }
+ function center(g,p,from,to){
+  const lo=Math.max(g.lo,from),hi=Math.min(g.hi,to-1),half=g.width/2;
+  const raw=(p[lo]+entries[lo].gap+p[hi+1])/2-p[from];
+  return Math.min(Math.max(raw,half+1),Math.max(half+1,width-half-1));
+ }
+ // Re-evaluate actual row boundaries and clamped annotation centers after each pass.
+ // Increase only spacing that improves the collision; never change text or offsets.
+ for(let pass=0;pass<4;pass++){
+  let p=makePrefix(),changed=false;
+  const provisional=wrapRows(p);
+  for(const [from,to] of provisional){
+   const local=spans.filter(g=>g.lo>=from&&g.lo<to);
+   for(let i=0;i<local.length;i++){
+    const a=local[i];
+    for(let j=i+1;j<local.length;j++){
+     const b=local[j];if(b.lo<=a.hi)continue;
+     const desired=(a.width+b.width)/2+6;
+     let distance=center(b,p,from,to)-center(a,p,from,to),need=desired-distance;
+     if(need<=.2)continue;
+     // Boundary characters first, then the interior of the left range if the
+     // first reading is clamped against the start of the visual row.
+     const candidates=[];
+     for(let k=a.hi;k<=b.lo;k++)candidates.push(k);
+     for(let k=a.hi-1;k>=a.lo;k--)candidates.push(k);
+     for(const k of candidates){
+      const room=collisionCap(entries[k])-extra[k];if(room<=.1)continue;
+      const step=Math.min(room,1);extra[k]+=step;const trial=makePrefix();extra[k]-=step;
+      const gain=(center(b,trial,from,to)-center(a,trial,from,to)-distance)/step;
+      if(gain<=.01)continue;
+      const add=Math.min(room,need/gain);extra[k]+=add;
+      const next=makePrefix(),nextDistance=center(b,next,from,to)-center(a,next,from,to);
+      if(nextDistance<=distance+.01){extra[k]-=add;continue}
+      p=next;distance=nextDistance;need=desired-distance;changed=true;
+      if(need<=.2)break;
+     }
+    }
+   }
+  }
+  if(!changed)break;
+ }
+ const rows=wrapRows(makePrefix());
  return {extra,rows};
 }
 
