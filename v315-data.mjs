@@ -12,7 +12,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 const isColor=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
 const isRange=(x,n)=>x&&Number.isInteger(x.start)&&Number.isInteger(x.end)&&x.start>=0&&x.start<=x.end&&x.end<n;
 const initialTones=()=>LEGACY_TONES.map(({symbol,...t})=>({...t,description:'',hidden:false}));
-function defaults(existing=false){return {toneLibrary:initialTones(),markSettings:{mode:existing?'individual':'uniform',baseColor:BASIC_COLOR,colors:{...MARK_COLORS}},displaySettings:{showToneNames:false},tutorial:{completed:[],skipped:[]}}}
+function defaults(existing=false){return {toneLibrary:initialTones(),markSettings:{mode:existing?'individual':'uniform',baseColor:BASIC_COLOR,colors:{...MARK_COLORS}},displaySettings:{showToneNames:false,showSingingMemos:true,pronColorMode:'independent'},tutorial:{completed:[],skipped:[]}}}
 function compressTones(cells){
  const out=[];
  for(let i=0;i<cells.length;i++){

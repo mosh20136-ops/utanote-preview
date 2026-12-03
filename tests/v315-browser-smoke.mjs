@@ -276,5 +276,23 @@ await run('compact mobile ribbon and stable lyric position after editing',async(
  await q.locator('#quick-palette [data-mode="memo"]').tap();const memo=await bounds();assert.ok(memo.height<=170);assert.equal(await upper.isVisible(),false);assert.equal(await lower.isVisible(),false);assert.ok(memo.top>=memo.paletteBottom-1);await q.locator('#quick-memo-input').fill('やさしく');await q.locator('#quick-memo-save').tap();assert.ok((await bounds()).top>=(await bounds()).paletteBottom-1);assert.deepEqual(errors,[]);await q.close();
 });
 
+
+await run('independent singing memo below lyrics and pronunciation color controls',async()=>{
+ const q=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const errors=[];q.on('pageerror',e=>errors.push(e.message));await q.goto(url);
+ await q.locator('#nav-new').tap();await q.locator('#song-title').fill('歌唱メモ検証');await q.locator('#song-lyrics').fill('花が咲く\n声を届ける');await q.locator('#form-save').tap();
+ const c=q.locator('#lyrics .char[data-pos="0"]');await c.tap();await q.locator('#quick-pron-toggle').tap();await q.locator('#quick-pron-input').fill('はな');await q.locator('#quick-pron-save').tap();
+ await q.locator('#singing-memo-open').tap();await q.locator('#singing-memo-input').fill('顎の力を抜いて息を流す');await q.locator('#singing-memo-save').tap();
+ let bk=await read(q);assert.equal(bk.songs[0].content.singingMemos[0].text,'顎の力を抜いて息を流す');assert.equal(bk.songs[0].content.prons[0].text,'はな');assert.equal(bk.songs[0].content.memos.length,0);
+ const chip=q.locator('#lyrics .singing-memo-chip'),pron=q.locator('#lyrics .pron-reading');
+ assert.equal(await pron.evaluate(e=>getComputedStyle(e).color),'rgb(0, 0, 0)');
+ const geo=await q.evaluate(()=>{const r=e=>e.getBoundingClientRect(),c=r(document.querySelector('#lyrics .char[data-pos="0"]')),m=r(document.querySelector('#lyrics .singing-memo-chip')),p=r(document.querySelector('#lyrics .pron-reading'));return {charBottom:c.bottom,memoTop:m.top,pronBottom:p.bottom,charTop:c.top}});assert.ok(geo.memoTop>=geo.charBottom-1&&geo.pronBottom<=geo.charTop+1,JSON.stringify(geo));
+ await chip.tap();assert.equal(await q.locator('#singing-memo-input').inputValue(),'顎の力を抜いて息を流す');await q.locator('#singing-memo-input').fill('息を流す');await q.locator('#singing-memo-visible').uncheck();await q.locator('#singing-memo-save').tap();assert.equal(await chip.count(),0);
+ await q.locator('#singing-memo-open').tap();await q.locator('#singing-memo-visible').check();await q.locator('#singing-memo-close').tap();assert.equal(await chip.count(),1);
+ await q.locator('#quick-buttons [data-symbol="tone-edge"]').tap();assert.equal(await pron.evaluate(e=>getComputedStyle(e).color),'rgb(0, 0, 0)');
+ await q.locator('#nav-settings').tap();await q.locator('#pron-color-mode').evaluate(e=>e.closest('details').open=true);await q.locator('#pron-color-mode').selectOption('linked');await q.locator('#settings-back').tap();assert.notEqual(await pron.evaluate(e=>getComputedStyle(e).color),'rgb(0, 0, 0)');
+ await q.reload();bk=await read(q);assert.equal(bk.displaySettings.pronColorMode,'linked');assert.equal(bk.songs[0].content.singingMemos[0].text,'息を流す');
+ await q.locator('#song-list [data-open]').first().tap();await q.locator('#lyrics .singing-memo-chip').tap();await q.locator('#singing-memo-delete').tap();assert.equal((await read(q)).songs[0].content.singingMemos.length,0);assert.equal((await read(q)).songs[0].content.prons.length,1);assert.deepEqual(errors,[]);await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
