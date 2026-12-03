@@ -22,5 +22,47 @@ const legacy=[{id:'legacy',title:'旧データ',artist:'',content:{text:'あい�
 const {page:m,errors:me}=await pageFor({width:390,height:844},legacy);
 await run('legacy migration on mobile viewport',async()=>{const b=await read(m);assert.equal(b.songs.length,1);assert.equal(b.markSettings.mode,'individual');assert.equal(b.songs[0].content.tones.length,3);assert.ok(b.toneLibrary.some(t=>t.id.startsWith('composite:')));assert.equal(await m.evaluate(k=>localStorage.getItem(k),oldKey),JSON.stringify(legacy));assert.deepEqual(me,[])});
 await run('mobile settings navigation',async()=>{await m.locator('#nav-settings').click();assert.equal(await m.locator('#settings-view').isVisible(),true);assert.equal(await m.locator('#tone-settings-list .tone-setting-row').count(),5);assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))});
+
+await run('pronunciation expression and local tone persistence',async()=>{
+ await click('#nav-library');await p.locator('#song-list [data-edit]').first().click();
+ await click('#lyrics .char[data-pos="5"]');await p.locator('#pron-input').fill('こえ');await click('#pron-save');
+ await p.locator('#lyrics [data-pron-expression]').first().click();
+ await p.locator('#pe-letters .pe-letter').first().click();await p.locator('#pe-letters .pe-letter').last().click();
+ await p.locator('#pe-palette').getByRole('button',{name:'ウィスパー',exact:true}).click();
+ await p.locator('#pe-mode').getByRole('button',{name:'˅ 小ブレス',exact:true}).click();
+ await p.locator('#pe-letters .pe-gap').nth(1).click();await click('#pe-save');
+ if(await p.locator('#pe-choice-dialog').isVisible())await p.locator('#pe-choice-actions').getByRole('button',{name:'保存する',exact:true}).click();
+ await p.locator('#pron-expr-dialog').waitFor({state:'hidden'});
+ const b=await read(p),pron=b.songs[0].content.prons[0];assert.deepEqual(pron.tones,[{start:0,end:1,toneId:'tone-whisper'}]);assert.ok(pron.expressions.some(x=>x.kind==='small-breath'&&x.pos===1));
+ assert.ok(await p.locator('#lyrics .pron-char').count()===2);assert.deepEqual(errors,[]);
+});
+await run('individual color applied in rendered glyph and retained',async()=>{
+ await click('#nav-settings');await p.locator('#settings-view details').nth(1).locator('summary').click();await p.locator('#mark-color-mode').selectOption('individual');
+ await p.getByLabel('音程注意（上）の色',{exact:true}).fill('#123456');
+ await p.locator('#mark-color-mode').selectOption('uniform');await p.locator('#mark-color-mode').selectOption('individual');
+ assert.equal(await p.getByLabel('音程注意（上）の色',{exact:true}).inputValue(),'#123456');
+ await click('#settings-back');
+ const glyph=p.locator('#lyrics .mark-glyph[data-tone="♪↑"]').first();
+ assert.equal(await glyph.evaluate(el=>getComputedStyle(el).color),'rgb(18, 52, 86)');
+});
+let savedFile;
+await run('JSON backup, restore and reload',async()=>{
+ await click('#nav-library');const down=p.waitForEvent('download');await click('#library-backup');const file=await down;const stream=await file.createReadStream();const parts=[];for await(const chunk of stream)parts.push(chunk);savedFile=Buffer.concat(parts);
+ const data=JSON.parse(savedFile.toString());assert.equal(data.schemaVersion,2);assert.equal(data.songs[0].content.prons[0].tones[0].toneId,'tone-whisper');
+ await p.locator('#library-restore-file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:savedFile});
+ await p.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).songs.length===1,key);
+ await p.reload();const actual=await read(p);assert.deepEqual(actual.songs,data.songs);assert.deepEqual(actual.toneLibrary,data.toneLibrary);assert.deepEqual(actual.markSettings,data.markSettings);
+});
+await run('invalid JSON restore keeps previous data',async()=>{
+ const before=await read(p);await p.locator('#library-restore-file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"format":"utabloom-songbook-v2","schemaVersion":999}')});await p.waitForTimeout(300);assert.deepEqual(await read(p),before);
+});
+await run('malformed storage protected from overwrite',async()=>{
+ const q=await browser.newPage();q.on('dialog',d=>d.accept());
+ await q.addInitScript(k=>{localStorage.setItem(k,'{broken')},key);await q.goto(url);
+ assert.match(await q.locator('#library-storage-note').innerText(),/停止/);
+ await q.locator('#nav-settings').click();await q.locator('#tone-add-setting').click();await q.locator('#tone-name').fill('保存不可');await q.locator('#tone-form button[type=submit]').click();
+ assert.equal(await q.evaluate(k=>localStorage.getItem(k),key),'{broken');await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
