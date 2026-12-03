@@ -294,5 +294,20 @@ await run('independent singing memo below lyrics and pronunciation color control
  await q.locator('#song-list [data-open]').first().tap();await q.locator('#reader-lyrics .singing-memo-chip').tap();assert.equal(await q.locator('#singing-memo-read').innerText(),'息を流す');assert.equal(await q.locator('#singing-memo-controls').isVisible(),false);await q.locator('#singing-memo-close').tap();await q.locator('#nav-library').tap();await q.locator('#song-list [data-edit]').first().tap();await q.locator('#lyrics .singing-memo-chip').tap();await q.locator('#singing-memo-delete').tap();assert.equal((await read(q)).songs[0].content.singingMemos.length,0);assert.equal((await read(q)).songs[0].content.prons.length,1);assert.deepEqual(errors,[]);await q.close();
 });
 
+
+await run('pronunciation-only underline removed while mark underline and saved pronunciation remain',async()=>{
+ const q=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const errors=[];q.on('pageerror',e=>errors.push(e.message));await q.goto(url);
+ await q.locator('#nav-new').tap();await q.locator('#song-title').fill('下線検証');await q.locator('#song-lyrics').fill('花が咲く');await q.locator('#form-save').tap();
+ const c=q.locator('#lyrics .char[data-pos="0"]');await c.tap();await q.locator('#quick-pron-toggle').tap();await q.locator('#quick-pron-input').fill('はな');await q.locator('#quick-pron-save').tap();
+ const bg=el=>el.evaluate(e=>getComputedStyle(e).backgroundImage);
+ assert.equal(await bg(c),'none');assert.equal(await q.locator('#lyrics .pron-reading').innerText(),'はな');
+ await q.locator('#quick-buttons [data-symbol="↘"]').tap();
+ const marked=await bg(c);assert.match(marked,/linear-gradient/);assert.ok(!marked.includes('32, 170, 165'));assert.equal(await c.evaluate(e=>e.style.backgroundSize),'100% 4px');
+ assert.equal((await read(q)).songs[0].content.prons[0].text,'はな');
+ await q.locator('#nav-library').tap();await q.locator('#song-list [data-open]').first().tap();
+ assert.equal(await bg(q.locator('#reader-lyrics .char[data-pos="0"]')),marked);assert.equal(await q.locator('#reader-lyrics .pron-reading').innerText(),'はな');
+ assert.deepEqual(errors,[]);await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
