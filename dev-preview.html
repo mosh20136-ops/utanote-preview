@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.21</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.22</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -41,7 +41,7 @@
 .inline-annotation{flex-direction:column;gap:1px;padding:3px 6px;line-height:1.2}
 .annotation-glyphs{display:flex;align-items:center;justify-content:center;gap:3px}
 .pron-reading{display:block;max-width:min(230px,70vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#197b82;font-size:11px;font-weight:750;line-height:1.25;padding:0 3px}
-.char.pronounced:not(.marked){background-color:transparent} /* Underline is drawn by renderLyrics for both single and overlapping annotations. */
+
 .pron-editor{margin-top:17px;padding-top:15px;border-top:1px dashed #ebe5f4}
 .pron-editor .panel-head{margin-bottom:6px}
 .pron-editor label{display:block;font-size:11px;font-weight:700;color:#6e6785;margin-bottom:7px}
@@ -529,7 +529,7 @@
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
 #tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#individual-mark-colors label{display:flex;justify-content:space-between;max-width:320px;border-bottom:1px solid #eee}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
 
-/* v3.15.0-dev.21: palette category colors are independent of saved annotation colors. */
+/* v3.15.0-dev.22: palette category colors are independent of saved annotation colors. */
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="↗"],[data-tone="↘"],[data-tone="↻"]){--category-ink:#6949bd;--category-bg:#f2edff;--category-line:#dcd1fa}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="━"],[data-tone="〰"],[data-tone="♪↑"],[data-tone="♪↓"]){--category-ink:#2e68b2;--category-bg:#edf4ff;--category-line:#d0e1fb}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="・"],[data-tone="＜"],[data-tone="＞"]){--category-ink:#ad4f92;--category-bg:#fff0f5;--category-line:#f2d2df}
@@ -725,7 +725,7 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.21</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.22</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
@@ -1695,10 +1695,10 @@ function placeSingingMemos(row,visuals,readOnly){
 }
 function renderLyrics(target=els.lyrics,readOnly=false){
  target.classList.toggle('memo-view',mode==='memo');
- const all=chars(),sel=selected(),markAt=new Map(),memoAt=new Set(),pronAt=new Set(),pronPriorityAt=pronPriorityPositions(data),body=visibleBody(data),breathAt=new Map(body.breaths.map(b=>[b.pos,b])),separatorAt=new Set(body.separators.map(b=>b.pos));
+ const all=chars(),sel=selected(),markAt=new Map(),memoAt=new Set(),pronPriorityAt=pronPriorityPositions(data),body=visibleBody(data),breathAt=new Map(body.breaths.map(b=>[b.pos,b])),separatorAt=new Set(body.separators.map(b=>b.pos));
  body.marks.forEach(m=>{for(let i=m.start;i<=m.end;i++){if(!markAt.has(i))markAt.set(i,[]);markAt.get(i).push(m.symbol)}});
  data.memos.forEach(m=>{for(let i=m.start;i<=m.end;i++)memoAt.add(i)});
- data.prons.forEach(m=>{for(let i=m.start;i<=m.end;i++)pronAt.add(i)});
+
  target.replaceChildren();
  const rows=[];
  let line=document.createElement('div'),lineText=document.createElement('div');
@@ -1753,7 +1753,7 @@ function renderLyrics(target=els.lyrics,readOnly=false){
   // Plain pronunciation notes retain their original body indicator until expressions are added.
   if(mode==='marks'){
    const symbols=markAt.get(i)||[];
-   const {underlineSymbols,hasPron}=bodyUnderlineState(symbols,pronAt.has(i),pronPriorityAt.has(i));
+   const {underlineSymbols}=bodyUnderlineState(symbols,pronPriorityAt.has(i));
    const hasMark=underlineSymbols.length>0;
    // Voice tone displays as text color. A priority resolves overlapping ranges without deleting marks.
    const textTone=VOICE_TONE_PRIORITY.find(symbol=>symbols.includes(symbol));
@@ -1762,21 +1762,15 @@ function renderLyrics(target=els.lyrics,readOnly=false){
     span.title=VOICE_TONES.filter(symbol=>symbols.includes(symbol)).map(symbol=>VOICE_TONE_NAMES[symbol]).join('・')+'（声色・文字色）';
    }
    if(hasMark)span.classList.add('marked');
-   if(hasPron)span.classList.add('pronounced');
+
    const colors=[...new Set(underlineSymbols.map(symbol=>underlineColor(symbol,textTone)))];
    const markGradient=colors.length?'linear-gradient(90deg,'+colors.map((color,n)=>color+' '+100*n/colors.length+'% '+100*(n+1)/colors.length+'%').join(',')+')':null;
-   const pronunciationGradient=hasPron?'linear-gradient(#20aaa5,#20aaa5)':null;
-   if(markGradient&&pronunciationGradient){
-    // Upper = singing symbols, lower = pronunciation; 1px gap improves legibility.
-    span.style.backgroundImage=markGradient+','+pronunciationGradient;
-    span.style.backgroundSize='100% 3px, 100% 2px';
-    span.style.backgroundPosition='center calc(100% - 3px), center bottom';
-   }else if(markGradient||pronunciationGradient){
-    span.style.backgroundImage=markGradient||pronunciationGradient;
-    span.style.backgroundSize=markGradient?'100% 4px':'100% 3px';
+   if(markGradient){
+    span.style.backgroundImage=markGradient;
+    span.style.backgroundSize='100% 4px';
     span.style.backgroundPosition='center bottom';
+    span.style.backgroundRepeat='no-repeat';
    }
-   if(markGradient||pronunciationGradient)span.style.backgroundRepeat='no-repeat';
   }
   if(mode==='memo'&&memoAt.has(i))span.classList.add('memoed');
   if(sel&&i>=sel.start&&i<=sel.end)span.classList.add('selected');
@@ -2271,8 +2265,8 @@ function pronPriorityPositions(content){
  for(const p of content.prons.filter(hasPE))for(let i=p.start;i<=p.end;i++)positions.add(i);
  return positions;
 }
-function bodyUnderlineState(symbols,hasPron,priority){
- return {underlineSymbols:priority?[]:[...new Set(symbols.filter(symbol=>!VOICE_TONES.includes(symbol)))],hasPron:hasPron&&!priority};
+function bodyUnderlineState(symbols,priority){
+ return {underlineSymbols:priority?[]:[...new Set(symbols.filter(symbol=>!VOICE_TONES.includes(symbol)))]};
 }
 function visibleBody(content){
  const active=content.prons.filter(hasPE),hidden=i=>active.some(p=>i>=p.start&&i<=p.end),point=i=>active.some(p=>i>=p.start&&i<=p.end+1),marks=[];
