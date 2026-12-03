@@ -14,3 +14,10 @@
 - 大切な内容を記録する前に、曲一覧のJSONバックアップ機能をご確認ください。
 - テストには自作の短い歌詞などを使ってください。
 - 現在のURLに残る `utanote-preview` は、以前の共有リンクを有効に保つため変更していません。
+
+
+## Development preview
+
+- https://mosh20136-ops.github.io/utanote-preview/dev-preview.html — v3.15.0-dev.8 (`bac778b1d3747e31cd61a26cdcc7938f7c27d3d3`)
+- Dedicated development preview; normal `index.html` and existing `section-preview.html` are unchanged.
+- Publish future tested development revisions to `dev-preview.html` only. Development songbook and guide storage keys are separate; previous section-preview song data may be copied on first use and is not overwritten.
