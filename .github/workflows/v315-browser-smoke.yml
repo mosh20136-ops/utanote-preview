@@ -20,3 +20,4 @@ jobs:
       - run: |
           python3 -m http.server 8000 > /tmp/utabloom-http.log 2>&1 &
           node tests/v315-browser-smoke.mjs
+          UTABLOOM_TEST_URL="file://$PWD/section-preview.html" node tests/v315-browser-smoke.mjs

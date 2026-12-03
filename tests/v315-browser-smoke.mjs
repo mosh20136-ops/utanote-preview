@@ -2,7 +2,8 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 const key='utabloom-v315-development-book-v2',oldKey='utabloom-section-preview-v3147-library';
-const url='http://127.0.0.1:8000/section-preview.html';
+const url=process.env.UTABLOOM_TEST_URL||'http://127.0.0.1:8000/section-preview.html';
+console.log('Testing '+url);
 let pass=0,fail=0;
 async function run(name,fn){try{await fn();pass++;console.log('PASS '+name)}catch(e){fail++;console.error('FAIL '+name+' '+e.message)}}
 async function read(page){return page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)}
