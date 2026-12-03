@@ -229,14 +229,19 @@ await run('trace selection with desktop mouse and real Chromium touch gestures',
  await q.locator('#nav-new').tap();await q.locator('#song-title').fill('なぞり選択検証');await q.locator('#song-lyrics').fill(Array.from({length:24},()=> '花が咲く声を届ける').join('\n'));await q.locator('#form-save').tap();
  const ch=i=>q.locator('#lyrics .char[data-pos="'+i+'"]'),positions=()=>q.locator('#lyrics .char.selected').evaluateAll(es=>es.map(e=>Number(e.dataset.pos)));
  const xy=async el=>{const b=await el.boundingBox();return {x:Math.round(b.x+b.width/2),y:Math.round(b.y+b.height/2)}};
- await ch(44).scrollIntoViewIfNeeded();await q.evaluate(()=>window.scrollBy(0,-100));
+ const expose=async pos=>{await q.evaluate(pos=>{const c=document.querySelector('#lyrics .char[data-pos="'+pos+'"]'),p=document.querySelector('#quick-palette');const box=c.getBoundingClientRect(),height=p.getBoundingClientRect().height;window.scrollTo(0,scrollY+box.top+box.height/2-(height+innerHeight)/2)},pos);await q.waitForTimeout(80)};
+ await expose(44);
  const cdp=await q.context().newCDPSession(q);
  const touch=async (type,p)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:p?[{x:p.x,y:p.y,id:1}]:[]});
  const a=await xy(ch(41)),b=await xy(ch(44));
+ const hit=async p=>q.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('.char')?.dataset.pos,p);
+ assert.equal(await hit(a),'41','trace start must be exposed '+JSON.stringify(a));assert.equal(await hit(b),'44','trace end must be exposed '+JSON.stringify(b));
+ await q.evaluate(()=>{window.traceEvents=[];for(const name of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,e=>window.traceEvents.push([name,e.target.className,e.clientX,e.clientY,e.pointerType,e.isPrimary]),true)});
+
  await touch('touchStart',a);
  for(let i=1;i<=5;i++)await touch('touchMove',{x:Math.round(a.x+(b.x-a.x)*i/5),y:Math.round(a.y+(b.y-a.y)*i/5)});
- assert.deepEqual(await positions(),[41,42,43,44]);
- await touch('touchEnd');assert.deepEqual(await positions(),[41,42,43,44]);
+ assert.deepEqual(await positions(),[41,42,43,44],'live preview '+JSON.stringify(await q.evaluate(()=>window.traceEvents)));
+ await touch('touchEnd');assert.deepEqual(await positions(),[41,42,43,44],'confirmed range');
  await q.locator('#quick-buttons [data-symbol="↘"]').tap();assert.ok((await read(q)).songs[0].content.marks.some(m=>m.start===41&&m.end===44&&m.symbol==='↘'));
  await ch(42).tap();assert.deepEqual(await positions(),[]);
  const from=await xy(ch(45)),to=await xy(ch(42));
@@ -245,7 +250,7 @@ await run('trace selection with desktop mouse and real Chromium touch gestures',
  const p=await xy(ch(44)),scroll=await q.evaluate(()=>scrollY);await touch('touchStart',p);
  for(let i=1;i<=5;i++)await touch('touchMove',{x:p.x,y:p.y-i*25});
  await touch('touchEnd');await q.waitForTimeout(150);assert.deepEqual(await positions(),[]);assert.ok(await q.evaluate(()=>scrollY)>scroll,'vertical gesture must scroll');
- await ch(44).scrollIntoViewIfNeeded();await q.evaluate(()=>window.scrollBy(0,-100));await ch(44).tap();await q.locator('#quick-pron-toggle').tap();await q.locator('#quick-pron-input').fill('こえ');await q.locator('#quick-pron-save').tap();await q.locator('#lyrics [data-pron-expression]').first().tap();
+ await expose(44);await ch(44).tap();await q.locator('#quick-pron-toggle').tap();await q.locator('#quick-pron-input').fill('こえ');await q.locator('#quick-pron-save').tap();await q.locator('#lyrics [data-pron-expression]').first().tap();
  const letters=q.locator('#pe-letters .pe-letter'),f=await xy(letters.first()),z=await xy(letters.last());await q.mouse.move(f.x,f.y);await q.mouse.down();await q.mouse.move(z.x,z.y,{steps:5});await q.mouse.up();assert.equal(await letters.count(),2);assert.equal(await q.locator('#pe-letters .pe-letter[aria-pressed=true]').count(),2);
  await q.locator('#pe-cancel').tap();assert.deepEqual(errors,[]);await q.close();
 });
