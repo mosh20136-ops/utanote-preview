@@ -48,7 +48,7 @@ function migrateLegacyRanges(marks,text,library){
   const tones=symbols.map(symbol=>LEGACY_TONES.find(x=>x.symbol===symbol));
   if(tones.length===1)return tones[0].id;
   const id='composite:'+tones.map(t=>t.id).join('+');
-  if(!library.some(t=>t.id===id))library.push({id,name:tones.map(t=>t.name).join('＋'),color:tones[0].color,description:'旧版の複合声色',hidden:false,legacySymbols:symbols});
+  if(!library.some(t=>t.id===id)){const omit=id==='composite:tone-emphasis+tone-whisper';library.push({id,name:tones.map(t=>t.name).join('＋'),color:tones[0].color,description:'旧版の複合声色',hidden:omit,legacySymbols:symbols,...(omit?{initialPaletteReviewed:true}:{})});}
   return id;
  });
  return {marks:kept,tones:compressTones(ids)};

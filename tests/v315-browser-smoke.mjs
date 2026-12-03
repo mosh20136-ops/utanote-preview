@@ -88,5 +88,19 @@ await run('category palette colors and voice text styling',async()=>{
  await q.close();
 });
 
+
+await run('emphasis-whisper composite hidden by default and existing records preserved',async()=>{
+ const legacy=[{id:'legacy-ew',title:'複合声色',artist:'',content:{text:'あい',marks:[{id:'e',symbol:'強',start:0,end:1},{id:'w',symbol:'息',start:0,end:1}],memos:[],prons:[],breaths:[],separators:[],sections:[]}}];
+ const {page:q,errors}=await pageFor({width:1280,height:900},legacy);const cid='composite:tone-emphasis+tone-whisper';
+ let bk=await read(q);assert.equal(bk.toneLibrary.find(t=>t.id===cid).hidden,true);assert.equal(bk.songs[0].content.tones[0].toneId,cid);
+ assert.equal(await q.evaluate(k=>localStorage.getItem(k),oldKey),JSON.stringify(legacy));
+ await q.locator('#nav-settings').click();let row=q.locator('.tone-setting-row').filter({hasText:'強調＋ウィスパー'});assert.match(await row.innerText(),/非表示/);
+ await row.getByRole('button',{name:'再表示',exact:true}).click();await q.reload();assert.equal((await read(q)).toneLibrary.find(t=>t.id===cid).hidden,false);
+ // Simulate a previously migrated unmodified dev.8 book, then verify one-time adjustment.
+ bk=await read(q);let t=bk.toneLibrary.find(t=>t.id===cid);delete t.initialPaletteReviewed;t.hidden=false;
+ await q.evaluate(({key,bk})=>localStorage.setItem(key,JSON.stringify(bk)),{key,bk});await q.reload();
+ bk=await read(q);assert.equal(bk.toneLibrary.find(t=>t.id===cid).hidden,true);assert.equal(bk.songs[0].content.tones[0].toneId,cid);assert.deepEqual(errors,[]);await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
