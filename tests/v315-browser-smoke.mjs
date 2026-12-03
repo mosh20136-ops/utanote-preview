@@ -160,7 +160,7 @@ await run('tap selected lyrics to deselect, pronunciation parity and zoom safegu
  await letters.first().tap();await letters.last().tap();assert.equal(await selected.count(),2);await letters.last().tap();assert.equal(await selected.count(),0);
  const point=q.locator('#pe-mode').getByRole('button',{name:'˅ 小ブレス',exact:true});await point.tap();await point.tap();assert.equal(await point.getAttribute('aria-pressed'),'false');await q.locator('#pe-cancel').tap();
  await q.locator('#quick-palette [data-mode="memo"]').tap();assert.ok(parseFloat(await q.locator('#quick-memo-input').evaluate(e=>getComputedStyle(e).fontSize))>=16);
- assert.equal(await ch(0).evaluate(e=>getComputedStyle(e).touchAction),'manipulation');
+ assert.match(await ch(0).evaluate(e=>getComputedStyle(e).touchAction),/pan-y.*pinch-zoom|pinch-zoom.*pan-y/);
  assert.ok(!/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:\D|$)/.test(await q.locator('meta[name=viewport]').getAttribute('content')));
  assert.ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert.deepEqual(errors,[]);await q.close();
@@ -221,6 +221,33 @@ await run('pronunciation dialog fits keyboard-reduced visual viewport and preser
  await q.evaluate(()=>{const v=visualViewport;for(const k of ['height','offsetTop','width','offsetLeft'])delete v[k];v.dispatchEvent(new Event('resize'))});
  await q.waitForFunction(()=>!document.querySelector('#quick-pron-dialog').hasAttribute('data-compact'));
  await save.tap();assert.ok(!(await dialog.isVisible()));assert.equal((await read(q)).songs[0].content.prons[0].text,'うた');assert.deepEqual(errors,[]);await q.close();
+});
+
+
+await run('trace selection with desktop mouse and real Chromium touch gestures',async()=>{
+ const q=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const errors=[];q.on('pageerror',e=>errors.push(e.message));await q.goto(url);
+ await q.locator('#nav-new').tap();await q.locator('#song-title').fill('なぞり選択検証');await q.locator('#song-lyrics').fill(Array.from({length:24},()=> '花が咲く声を届ける').join('\n'));await q.locator('#form-save').tap();
+ const ch=i=>q.locator('#lyrics .char[data-pos="'+i+'"]'),positions=()=>q.locator('#lyrics .char.selected').evaluateAll(es=>es.map(e=>Number(e.dataset.pos)));
+ const xy=async el=>{const b=await el.boundingBox();return {x:Math.round(b.x+b.width/2),y:Math.round(b.y+b.height/2)}};
+ await ch(44).scrollIntoViewIfNeeded();await q.evaluate(()=>window.scrollBy(0,-100));
+ const cdp=await q.context().newCDPSession(q);
+ const touch=async (type,p)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:p?[{x:p.x,y:p.y,id:1}]:[]});
+ const a=await xy(ch(41)),b=await xy(ch(44));
+ await touch('touchStart',a);
+ for(let i=1;i<=5;i++)await touch('touchMove',{x:Math.round(a.x+(b.x-a.x)*i/5),y:Math.round(a.y+(b.y-a.y)*i/5)});
+ assert.deepEqual(await positions(),[41,42,43,44]);
+ await touch('touchEnd');assert.deepEqual(await positions(),[41,42,43,44]);
+ await q.locator('#quick-buttons [data-symbol="↘"]').tap();assert.ok((await read(q)).songs[0].content.marks.some(m=>m.start===41&&m.end===44&&m.symbol==='↘'));
+ await ch(42).tap();assert.deepEqual(await positions(),[]);
+ const from=await xy(ch(45)),to=await xy(ch(42));
+ await q.mouse.move(from.x,from.y);await q.mouse.down();await q.mouse.move(to.x,to.y,{steps:6});await q.mouse.up();assert.deepEqual(await positions(),[42,43,44,45]);
+ await ch(43).tap();assert.deepEqual(await positions(),[]);
+ const p=await xy(ch(44)),scroll=await q.evaluate(()=>scrollY);await touch('touchStart',p);
+ for(let i=1;i<=5;i++)await touch('touchMove',{x:p.x,y:p.y-i*25});
+ await touch('touchEnd');await q.waitForTimeout(150);assert.deepEqual(await positions(),[]);assert.ok(await q.evaluate(()=>scrollY)>scroll,'vertical gesture must scroll');
+ await ch(44).scrollIntoViewIfNeeded();await q.evaluate(()=>window.scrollBy(0,-100));await ch(44).tap();await q.locator('#quick-pron-toggle').tap();await q.locator('#quick-pron-input').fill('こえ');await q.locator('#quick-pron-save').tap();await q.locator('#lyrics [data-pron-expression]').first().tap();
+ const letters=q.locator('#pe-letters .pe-letter'),f=await xy(letters.first()),z=await xy(letters.last());await q.mouse.move(f.x,f.y);await q.mouse.down();await q.mouse.move(z.x,z.y,{steps:5});await q.mouse.up();assert.equal(await letters.count(),2);assert.equal(await q.locator('#pe-letters .pe-letter[aria-pressed=true]').count(),2);
+ await q.locator('#pe-cancel').tap();assert.deepEqual(errors,[]);await q.close();
 });
 
 await browser.close();
