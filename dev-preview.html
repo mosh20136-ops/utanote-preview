@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.25</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.26</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -530,7 +530,7 @@
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
 #tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#individual-mark-colors label{display:flex;justify-content:space-between;max-width:320px;border-bottom:1px solid #eee}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
 
-/* v3.15.0-dev.25: palette category colors are independent of saved annotation colors. */
+/* v3.15.0-dev.26: palette category colors are independent of saved annotation colors. */
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="↗"],[data-tone="↘"],[data-tone="↻"]){--category-ink:#6949bd;--category-bg:#f2edff;--category-line:#dcd1fa}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="━"],[data-tone="〰"],[data-tone="♪↑"],[data-tone="♪↓"]){--category-ink:#2e68b2;--category-bg:#edf4ff;--category-line:#d0e1fb}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="・"],[data-tone="＜"],[data-tone="＞"]){--category-ink:#ad4f92;--category-bg:#fff0f5;--category-line:#f2d2df}
@@ -728,7 +728,7 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.25</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.26</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
@@ -1764,13 +1764,13 @@ function renderLyrics(target=els.lyrics,readOnly=false){
   const hasBreath=breathAt.has(pos),hiddenBreath=!!(!readOnly&&breathMode&&hasBreath&&!visibleBreathAt.has(pos));breath.classList.toggle('has-breath',hasBreath);breath.classList.toggle('is-target',breathMode);breath.classList.toggle('body-point-hidden',hiddenBreath);
   breath.textContent=hasBreath?pointGlyph(breathKind(breathAt.get(pos))):breathMode?'+':'';if(hasBreath)breath.style.color=markDisplayColor(breathKind(breathAt.get(pos)));
   breath.title=breathLocation(pos)+(breathMode?(hasBreath&&breathKind(breathAt.get(pos))===breathMode?'：タップで解除':'：'+(breathMode==='small-breath'?'小ブレス':'ブレス')+'を挿入・変更'):'：表示のみ（編集するには挿入モードをON）');
-  if(hiddenBreath)breath.title+='（本文側・通常表示では非表示。発音注釈側とは別に編集）';
+  if(hiddenBreath)breath.title=breathLocation(pos)+'：本文側・非表示。タップで'+(breathKind(breathAt.get(pos))===breathMode?'再表示':'種類を変更して再表示');
    breath.setAttribute('aria-label',breath.title);breath.tabIndex=breathMode?0:-1;
   const slash=document.createElement('button');slash.type='button';slash.className='separator-gap gap-'+kind;slash.dataset.separator=String(pos);
   const hasSlash=separatorAt.has(pos),hiddenSlash=!!(!readOnly&&separatorMode&&hasSlash&&!visibleSeparatorAt.has(pos));slash.classList.toggle('has-separator',hasSlash);slash.classList.toggle('is-target',separatorMode);slash.classList.toggle('body-point-hidden',hiddenSlash);
   slash.textContent=hasSlash?'|':separatorMode?'+':'';if(hasSlash)slash.style.color=markDisplayColor('separator');
   slash.title=breathLocation(pos).replace('ブレス','区切り')+(separatorMode?(hasSlash?'：タップで区切りを解除':'：区切りを挿入'):'：表示のみ（編集するには挿入モードをON）');
-  if(hiddenSlash)slash.title+='（本文側・通常表示では非表示。発音注釈側とは別に編集）';
+  if(hiddenSlash)slash.title=breathLocation(pos)+'：本文側・非表示。タップで再表示';
    slash.setAttribute('aria-label',slash.title);slash.tabIndex=separatorMode?0:-1;
   cluster.append(breath,slash);return cluster;
  }
@@ -2029,7 +2029,7 @@ function renderToolbar(){
  if(quickPronOpen&&(!selected()||mode!=='marks'||insertionActive||sectionEditActive)){closeQuickPron(false)}
  $('quick-memo-form').hidden=mode!=='memo';
  $('quick-pron-toggle').setAttribute('aria-pressed',String(quickPronOpen));
- const sel=selected();$('quick-context').textContent=separatorMode?'| の挿入位置をタップ（薄い記号は非表示の本文記号）':breathMode?pointGlyph(breathMode)+' の挿入位置をタップ（薄い記号は非表示の本文記号）':!sel?'① 最初の文字をタップ':!selectionDone?('始端：'+excerpt(sel.start,sel.end).slice(0,8)+' ／ 終端を選択'):('選択：'+excerpt(sel.start,sel.end).slice(0,14));
+ const sel=selected();$('quick-context').textContent=separatorMode?'| の挿入位置をタップ（薄い記号はタップで再表示）':breathMode?pointGlyph(breathMode)+' の挿入位置をタップ（薄い記号はタップで再表示）':!sel?'① 最初の文字をタップ':!selectionDone?('始端：'+excerpt(sel.start,sel.end).slice(0,8)+' ／ 終端を選択'):('選択：'+excerpt(sel.start,sel.end).slice(0,14));
  // In memo mode the sticky editor replaces the duplicate bottom editor.
  $('editor-panel').hidden=mode==='memo'||sectionEditActive;
  document.querySelector('.selection-bar').hidden=sectionEditActive;
@@ -2049,16 +2049,11 @@ function renderSelectionInspector(){
  const nearby=(mode==='memo'?data.memos:[...data.marks,...data.prons,...(data.singingMemos||[])])
    .filter(item=>item.start<=sel.end&&item.end>=sel.start)
    .sort((a,b)=>a.start-b.start||a.end-b.end);
- // Keep the sticky palette height independent of the number of annotations.
- trigger.textContent='注釈 '+nearby.length+'件';trigger.disabled=!nearby.length;
- if(!nearby.length){closeSelectionInspector();return}
- $('selection-inspector-title').textContent='「'+excerpt(sel.start,sel.end).slice(0,18)+'」の注釈：'+nearby.length+'件';
- if(!nearby.length){
-  const empty=document.createElement('span');
-  empty.className='selection-inspector-empty';
-  empty.textContent='この範囲にはまだ注釈がありません';
-  box.appendChild(empty);
- }
+ const nearbyPoints=mode==='marks'?[...data.breaths.map(x=>({...x,kind:breathKind(x),key:'breaths'})),...data.separators.map(x=>({...x,kind:'separator',key:'separators'}))].filter(x=>x.pos>=sel.start&&x.pos<=sel.end+1).sort((a,b)=>a.pos-b.pos):[];
+ const total=nearby.length+nearbyPoints.length;
+ trigger.textContent='注釈 '+total+'件';trigger.disabled=!total;
+ if(!total){closeSelectionInspector();return}
+ $('selection-inspector-title').textContent='「'+excerpt(sel.start,sel.end).slice(0,18)+'」の注釈：'+total+'件';
  const labels={'↗':'しゃくり','↘':'フォール','↻':'ヒーカップ','♪↑':'音程注意（上）','♪↓':'音程注意（下）','息':'ウィスパー','強':'強調','裏':'裏声','エ':'エッジ','━':'ロングトーン','〰':'ビブラート','・':'アクセント','＜':'だんだん強く','＞':'だんだん弱く'};
  for(const item of nearby){
   const scope=document.createElement('div');scope.className='scoped-annotation';
@@ -2110,6 +2105,18 @@ function renderSelectionInspector(){
   const del=document.createElement('button');del.type='button';del.textContent='削除';del.title='この注釈の適用範囲全体から削除';
   del.dataset.scopeDelete=item.id;
   scope.appendChild(del);box.appendChild(scope)
+ }
+ for(const item of nearbyPoints){
+  const scope=document.createElement('div');scope.className='scoped-annotation';
+  const label=document.createElement('span');label.className='scope-label';
+  const hidden=hiddenBodyKeys(data).has(bodyCellKey(item.kind,'',item.pos));
+  const name=item.kind==='separator'?'区切り':item.kind==='small-breath'?'小ブレス':'ブレス';
+  const title=document.createElement('strong');title.className='scope-target';title.textContent=pointGlyph(item.kind)+' '+name;
+  const context=document.createElement('small');context.className='scope-context';context.textContent=breathLocation(item.pos)+' ／ 本文側'+(hidden?'・非表示':'・表示中');label.append(title,context);scope.append(label);
+  if(hidden)scope.append(quickButton('再表示','',()=>{change(()=>revealBodyCells(data,[item],{start:item.pos,end:item.pos}));toast(name+'を再表示しました')}));
+  if(item.key==='breaths')scope.append(quickButton(item.kind==='breath'?'小ブレスに変更':'ブレスに変更','',()=>{const kind=item.kind==='breath'?'small-breath':'breath';change(()=>{data.breaths=setBreathPoint(data.breaths,item.pos,kind,newId);revealBodyCells(data,[{kind,pos:item.pos}],{start:item.pos,end:item.pos})});toast('種類を変更しました')}));
+  scope.append(quickButton('削除','',()=>{change(()=>{data[item.key]=data[item.key].filter(x=>x.id!==item.id)});toast(name+'を削除しました')}));
+  box.append(scope);
  }
 }
 // Update an existing singing mark directly after selecting lyric characters.
@@ -2547,17 +2554,20 @@ function toggleInsertMode(type){
  render();toast(breathMode?'「＋」でブレスを挿入できます':separatorMode?'「＋」で区切りを挿入できます':'挿入モードを終了しました')
 }
 function toggleInsertPoint(type,pos){
- // Displayed insertion marks must never be deleted while their insertion mode is OFF.
  if(!(type==='breath'?breathMode:separatorMode))return;
- if(type==='breath'){
-  const existing=data.breaths.find(b=>b.pos===pos);
-  change(()=>{data.breaths=setBreathPoint(data.breaths,pos,breathMode,newId);revealBodyCells(data,[{kind:breathMode,pos}],{start:pos,end:pos})});
-  toast(existing&&breathKind(existing)===breathMode?'ブレスを解除しました':(breathMode==='small-breath'?'小ブレス':'ブレス')+'を設定しました');
- }else{
-  const existing=(data.separators||[]).find(b=>b.pos===pos);
-  change(()=>{if(existing)data.separators=data.separators.filter(b=>b.pos!==pos);else (data.separators??=[]).push({pos,id:newId()})});
-  toast(existing?'区切りを解除しました':'区切り「|」を挿入しました');
- }
+ if(!Number.isInteger(pos)||pos<0||pos>chars().length)return;
+ const kind=type==='breath'?breathMode:'separator',key=type==='breath'?'breaths':'separators';
+ const existing=data[key].find(x=>x.pos===pos),same=!!existing&&(type==='separator'||breathKind(existing)===kind);
+ const hidden=same&&hiddenBodyKeys(data).has(bodyCellKey(kind,'',pos));
+ const name=kind==='separator'?'区切り':kind==='small-breath'?'小ブレス':'ブレス';
+ const ok=change(()=>{
+  if(hidden){revealBodyCells(data,[{kind,pos}],{start:pos,end:pos});return}
+  if(type==='breath'){data.breaths=setBreathPoint(data.breaths,pos,kind,newId)}
+  else if(existing)data.separators=data.separators.filter(x=>x.pos!==pos);
+  else data.separators.push({id:newId(),pos});
+  revealBodyCells(data,[{kind,pos}],{start:pos,end:pos});
+ });
+ toast(ok?name+(hidden?'を再表示しました':same?'を解除しました':'を設定しました'):'画面に反映しましたがブラウザ保存に失敗しました');
 }
 // Preview range highlights without rebuilding the lyric DOM while a finger is down.
 function installTraceSelection(root,config){
