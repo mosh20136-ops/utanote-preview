@@ -229,7 +229,7 @@ await run('trace selection with desktop mouse and real Chromium touch gestures',
  await q.locator('#nav-new').tap();await q.locator('#song-title').fill('なぞり選択検証');await q.locator('#song-lyrics').fill(Array.from({length:24},()=> '花が咲く声を届ける').join('\n'));await q.locator('#form-save').tap();
  const ch=i=>q.locator('#lyrics .char[data-pos="'+i+'"]'),positions=()=>q.locator('#lyrics .char.selected').evaluateAll(es=>es.map(e=>Number(e.dataset.pos)));
  const xy=async el=>{const b=await el.boundingBox();return {x:Math.round(b.x+b.width/2),y:Math.round(b.y+b.height/2)}};
- const expose=async pos=>{await q.evaluate(pos=>{const c=document.querySelector('#lyrics .char[data-pos="'+pos+'"]'),p=document.querySelector('#quick-palette');const box=c.getBoundingClientRect(),height=p.getBoundingClientRect().height;window.scrollTo(0,scrollY+box.top+box.height/2-(height+innerHeight)/2)},pos);await q.waitForTimeout(80)};
+ const expose=async pos=>{await q.evaluate(pos=>{const c=document.querySelector('#lyrics .char[data-pos="'+pos+'"]'),p=document.querySelector('#quick-palette');const box=c.getBoundingClientRect(),height=p.getBoundingClientRect().height;window.scrollTo({top:scrollY+box.top+box.height/2-(height+innerHeight)/2,behavior:'instant'})},pos);await q.waitForTimeout(80)};
  await expose(44);
  const cdp=await q.context().newCDPSession(q);
  const touch=async (type,p)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:p?[{x:p.x,y:p.y,id:1}]:[]});
