@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.1</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -724,12 +724,40 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 @media(max-width:600px){#quick-palette .quick-selection-controls{gap:3px}#quick-palette #singing-memo-open{padding:4px 5px;height:34px}}
 #pron-expr-dialog #pe-letters{align-items:flex-end}
 #pron-expr-dialog{overscroll-behavior:contain}
+
+/* Read-only help page: no changes to song data. */
+.help-view{max-width:760px;margin:0 auto;padding-bottom:36px}
+.help-view .page-intro{padding-bottom:16px}
+.help-view .help-intro{font-size:14px;line-height:1.7;color:var(--muted)}
+.help-view .help-toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.help-view .help-toc button{font-size:12px;padding:9px 12px;min-height:40px}
+.help-view .help-chapter{padding:22px;margin:0 0 16px;scroll-margin-top:18px}
+.help-view .help-chapter h2{margin:0 0 12px;font-size:19px;line-height:1.4}
+.help-view .help-chapter p{font-size:14px;line-height:1.75;margin:10px 0;color:var(--ink)}
+.help-view .help-chapter ol{font-size:14px;line-height:1.8;padding-left:1.5em;margin:8px 0}
+.help-view .help-num{display:inline-block;color:#7058d7;font-size:13px;margin-right:8px;letter-spacing:.03em}
+.help-view .help-demo{padding:16px;border:1px solid #e6e0f5;background:#faf8ff;border-radius:14px;margin:14px 0;display:grid;gap:12px}
+.help-view .help-demo-label{font-size:11px;font-weight:700;color:#655b80;letter-spacing:.04em}
+.help-view .help-demo-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.help-view .help-demo-lyric{font-size:23px;font-weight:650;line-height:1.7;letter-spacing:0}
+.help-view .help-selected{background:#dce9fd;color:#285b97;border-radius:4px;padding:2px 3px}
+.help-view .help-annotated{display:inline-flex;flex-direction:column;align-items:center;line-height:1.4}
+.help-view .help-annotated small{font-size:15px;font-weight:700;color:#7058d7;letter-spacing:0}
+.help-view .help-key{display:inline-flex;align-items:center;justify-content:center;min-height:34px;min-width:34px;border:1px solid #dcd4f0;padding:5px 9px;border-radius:8px;background:white;font-size:13px;font-weight:700;color:#40355c}
+.help-view .help-key.active{background:#e9e3fb;color:#5437a5;border-color:#b6a6ed}
+.help-view .help-key.gap{color:#98601c;background:#fff5e5;border:1px dashed #d9b97c;min-width:22px;padding:2px 5px}
+.help-view .help-key.dim{opacity:.65;border-style:dashed;background:transparent}
+.help-view .help-arrow{font-size:16px;color:#74698f}
+.help-view .help-note{border-left:3px solid #c8b7ee;padding-left:11px;font-size:12px!important;color:#625973!important}
+.help-view .help-end{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+@media(max-width:620px){.help-view .help-chapter{padding:16px}.help-view .help-demo{padding:12px}.help-view .help-demo-lyric{font-size:21px}}
+
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">レビュー版 v3.15.0</small></div></div>
-    <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">レビュー版 v3.15.1</small></div></div>
+    <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="nav-btn" id="nav-help" type="button">? 使い方</button><button class="top-btn" id="guide-again" type="button" hidden>操作ガイド</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
  <details open><summary>マイ声色</summary><p class="helptext">名称・色はすべての曲に反映されます。非表示にしても記録は残ります。</p><div id="tone-settings-list"></div><button type="button" id="tone-add-setting">＋ 声色を追加</button></details>
@@ -739,9 +767,22 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
  </div></section>
  <dialog id="tone-delete-dialog" aria-label="声色を削除"><form id="tone-delete-form"><h3>声色を削除</h3><p id="tone-delete-info"></p><p class="helptext">記録を残したい場合は非表示を選べます。</p><label>処理 <select id="tone-delete-choice"><option value="hide">パレットで非表示にする</option><option value="replace">別の声色に置き換えて削除する</option><option value="clear">設定を解除して削除する</option></select></label><label id="tone-replacement-row" hidden>置き換え先 <select id="tone-replacement"></select></label><p id="tone-delete-error" role="alert"></p><div class="pe-row"><button type="button" id="tone-delete-cancel">キャンセル</button><button type="submit" class="primary">確定</button></div></form></dialog>
 <dialog id="tone-editor-dialog" aria-label="マイ声色の編集"><form id="tone-form"><h3 id="tone-editor-title">声色</h3><label>名称<input id="tone-name" type="text" placeholder="例：息多めの裏声" required></label><label class="tone-color-field">文字色<input id="tone-color" type="color"><span id="tone-color-preview" aria-hidden="true">声の響き</span></label><label>説明メモ（任意）<textarea id="tone-description" rows="3" placeholder="自分なりの歌い方のヒント"></textarea></label><p id="tone-color-warning" role="status"></p><p id="tone-form-error" role="alert"></p><div class="pe-row"><button type="button" id="tone-cancel">キャンセル</button><button type="submit" class="primary">保存</button></div></form></dialog>
+<section id="help-view" class="page-view help-view" aria-labelledby="help-title" hidden>
+ <button type="button" class="back-link" id="help-back">← 前の画面に戻る</button>
+ <div class="page-intro"><span class="eyebrow">HOW TO USE</span><h1 id="help-title" tabindex="-1">UtaBloomの<em>使い方</em></h1><p class="help-intro">歌詞に、自分らしい歌い方を記録しよう。基本操作を6つのステップで確認できます。</p></div>
+ <nav class="help-toc" aria-label="使い方の目次"><button type="button" class="nav-btn" data-help-target="help-register">1. 曲を登録する</button><button type="button" class="nav-btn" data-help-target="help-range">2. 歌唱記号・声色を付ける</button><button type="button" class="nav-btn" data-help-target="help-insert">3. ブレス・区切りを入れる</button><button type="button" class="nav-btn" data-help-target="help-pron">4. 発音注釈を付ける</button><button type="button" class="nav-btn" data-help-target="help-memo">5. メモ・セクションを使う</button><button type="button" class="nav-btn" data-help-target="help-save">6. 変更・保存・バックアップ</button></nav>
+ <section class="panel help-chapter" id="help-register" aria-labelledby="help-heading-register"><h2 id="help-heading-register" tabindex="-1"><span class="help-num">01</span>曲を登録する</h2><ol><li>画面上部の「＋ 楽曲追加」を押します。</li><li>曲名・アーティスト名・歌詞を入力し、登録します。</li><li>曲一覧の「開く」は練習用、「編集」は記号などを書き込む画面です。</li></ol><div class="help-demo"><span class="help-demo-label">操作の流れ</span><div class="help-demo-row"><span class="help-key active">＋ 楽曲追加</span><span class="help-arrow">→</span><span class="help-key">曲名・歌詞を入力</span><span class="help-arrow">→</span><span class="help-key">登録</span></div></div><p class="help-note">歌詞は自分で入力または貼り付けます。キーだけをメモすることもできます。</p></section>
+<section class="panel help-chapter" id="help-range" aria-labelledby="help-heading-range"><h2 id="help-heading-range" tabindex="-1"><span class="help-num">02</span>歌唱記号・声色を付ける</h2><ol><li>「歌唱記号」モードで、最初の文字と最後の文字を順にタップします。横になぞって選ぶこともできます。</li><li>パレットから記号や声色を選ぶと、選択した範囲に反映されます。</li><li>選択中の文字を再タップすると、選択を解除できます。</li></ol><div class="help-demo"><span class="help-demo-label">① 範囲を選ぶ → ② 記号を選ぶ</span><div class="help-demo-row"><span class="help-demo-lyric"><span class="help-selected">花が</span>咲く</span><span class="help-arrow">→</span><span class="help-key active">〰</span><span>ビブラート</span></div><span class="help-demo-label">③ 歌詞に反映</span><div class="help-demo-row help-demo-lyric"><span class="help-annotated"><small>〰</small><span style="border-bottom:3px solid #b6a6ed">花が</span></span><span>咲く</span></div></div><p class="help-note">1文字だけなら1回タップ。パレットは左右にスライドできます。声色は文字色で表現し、設定から追加・変更できます。</p></section>
+<section class="panel help-chapter" id="help-insert" aria-labelledby="help-heading-insert"><h2 id="help-heading-insert" tabindex="-1"><span class="help-num">03</span>ブレス・区切りを入れる</h2><ol><li>パレットの ∨（ブレス）、˅（小ブレス）、|（区切り）を押します。</li><li>歌詞の文字間に現れた「＋」をタップします。</li><li>同じ挿入ボタンをもう一度押すと、挿入モードを終了します。</li></ol><div class="help-demo"><span class="help-demo-label">① 区切りの挿入モード</span><div class="help-demo-row"><span class="help-demo-lyric">花</span><span class="help-key gap">＋</span><span class="help-demo-lyric">が</span><span class="help-key gap">＋</span><span class="help-demo-lyric">咲</span><span class="help-key gap">＋</span><span class="help-demo-lyric">く</span></div><span class="help-demo-label">② 設定後</span><div class="help-demo-row help-demo-lyric"><span>花が</span><span class="help-key gap">|</span><span>咲く</span></div></div><p class="help-note">挿入モードに入ると文字の選択範囲は解除されます。表示中の記号をタップすると解除、薄い記号はタップで再表示できます。本文での挿入は発音注釈側に影響しません。</p></section>
+<section class="panel help-chapter" id="help-pron" aria-labelledby="help-heading-pron"><h2 id="help-heading-pron" tabindex="-1"><span class="help-num">04</span>発音注釈を付ける</h2><ol><li>歌詞の範囲を選び、「あ 発音」を押します。</li><li>読み方や発音のヒントを入力して保存します。</li><li>歌詞の上に表示された発音注釈をタップすると、発音側にも歌唱表現を設定できます。</li></ol><div class="help-demo"><span class="help-demo-label">本文と発音の歌唱表現は別々に編集</span><div class="help-demo-row"><span class="help-demo-lyric help-selected">明日</span><span class="help-arrow">→</span><span class="help-key active">あ 発音</span><span class="help-key">あす</span></div><div class="help-demo-row help-demo-lyric"><span class="help-annotated"><small>あす</small>明日</span><span>へ</span></div></div><p class="help-note">発音側に初めて歌唱表現を設定すると、既存の本文記号を引き継ぐか確認する場合があります。元の記号は非表示で保持され、後から再表示できます。再編集時は「本文の記号を引き継ぐ」を選んだときに確認します。</p></section>
+<section class="panel help-chapter" id="help-memo" aria-labelledby="help-heading-memo"><h2 id="help-heading-memo" tabindex="-1"><span class="help-num">05</span>メモ・セクションを使う</h2><ol><li>歌い方や発声の注意点は、文字範囲を選択して「歌唱メモ」に記録します。</li><li>歌詞の意味や感情の解釈は「解釈メモ」モードに切り替え、範囲を選択して入力します。</li><li>「＋ セクションを設定」で行の範囲を選び、Aメロ・サビなどの区切りを登録できます。</li></ol><div class="help-demo"><div class="help-demo-row"><span class="help-key">♫ 歌唱記号</span><span class="help-key active">✎ 解釈メモ</span></div><div class="help-demo-row help-demo-lyric"><span class="help-annotated"><small style="font-size:12px">希望を込めて</small>花が咲く</span></div></div><p class="help-note">歌唱メモと解釈メモは別の記録です。セクションは自分の曲の構成に合わせて設定できます。</p></section>
+<section class="panel help-chapter" id="help-save" aria-labelledby="help-heading-save"><h2 id="help-heading-save" tabindex="-1"><span class="help-num">06</span>変更・保存・バックアップ</h2><ol><li>設定済みの注釈をタップするか、文字範囲を選んで「注釈 ○件」を開くと、編集・削除・非表示記号の再表示ができます。</li><li>「元に戻す」で直前の変更を取り消せます。</li><li>「保存して閲覧へ」で、練習用の画面に切り替えられます。</li></ol><div class="help-demo"><div class="help-demo-row"><span class="help-key">注釈 2件</span><span class="help-arrow">→</span><span class="help-key">編集</span><span class="help-key">再表示</span><span class="help-key">削除</span></div><div class="help-demo-row"><span class="help-key active">✓ 保存して閲覧へ</span></div></div><p class="help-note">曲は使用中のブラウザ内に保存されます。別の端末への自動同期はありません。大切な曲は曲一覧からJSONでバックアップしてください。復元は現在の曲一覧を置き換えるため、先にバックアップを取ってください。</p></section>
+ <div class="help-end"><button type="button" class="nav-btn" id="help-back-bottom">← 前の画面に戻る</button><button type="button" class="nav-btn nav-primary" id="help-library">♫ 曲一覧へ</button></div>
+ <p class="help-note">図は操作説明用のイメージです。端末や表示設定によって実際の表示は異なります。</p>
+ </section>
  <section id="library-view" class="page-view" aria-label="曲一覧">
     <div class="page-intro"><span class="eyebrow">YOUR SONGBOOK</span><h1>歌いたい曲を、<br><em>ここから。</em></h1><p>歌詞に想いを重ねて、自分らしい歌を育てよう。</p></div>
-    <div class="library-head"><h2>♫ マイソング</h2><div class="library-head-stats"><span class="library-count" id="library-count">0 曲</span><span class="library-plan-usage" id="library-plan-usage">無料プラン 0 / 10曲</span></div></div>
+    <div style="margin:0 0 16px"><button type="button" class="nav-btn" id="help-library-open">? はじめての方へ・使い方</button></div><div class="library-head"><h2>♫ マイソング</h2><div class="library-head-stats"><span class="library-count" id="library-count">0 曲</span><span class="library-plan-usage" id="library-plan-usage">無料プラン 0 / 10曲</span></div></div>
     <div class="library-search" role="search" aria-label="登録曲を検索">
       <label for="song-search">曲名・アーティスト名で検索</label>
       <div class="library-search-input">
@@ -2941,11 +2982,40 @@ function submitQuickSong(e){
   setQuickClickStatus('保存処理のエラーです。表示されたエラーをお知らせください');
  }finally{btn.disabled=false}
 }
-function showView(view){stopDialogRestore();closeSingingMemo();delete els.lyrics.dataset.renderKey;flushNoteDrafts(false);closeQuickEdit();closeSelectionInspector();closeQuickPron(false);lastView=view;for(const name of ['library','quick','register','editor','reader','settings'])$(name+'-view').hidden=name!==view;$('guide-again').hidden=view!=='editor';$('edit-open').hidden=view!=='editor';$('nav-library').disabled=view==='library';window.scrollTo(0,0)}
+function showView(view){stopDialogRestore();closeSingingMemo();delete els.lyrics.dataset.renderKey;flushNoteDrafts(false);closeQuickEdit();closeSelectionInspector();closeQuickPron(false);lastView=view;for(const name of ['library','quick','register','editor','reader','settings','help'])$(name+'-view').hidden=name!==view;$('guide-again').hidden=view!=='editor';$('edit-open').hidden=view!=='editor';$('nav-library').disabled=view==='library';$('nav-help').disabled=view==='help';window.scrollTo(0,0)}
 function openForm(id=null,origin='library'){editingSongId=id;formOrigin=origin;const song=id?songs.find(s=>s.id===id):null;if(id&&!song)return;$('form-heading').textContent=song?'曲・歌詞を編集':'楽曲追加';$('form-save').textContent=song?'変更を保存 →':'楽曲を追加して編集へ →';$('song-title').value=song?.title||'';$('song-artist').value=song?.artist||'';$('song-lyrics').value=song?.content.text||'';$('register-error').textContent='';$('register-feedback').textContent='曲名だけでも追加できます。';$('register-feedback').classList.remove('is-error');['song-title','song-lyrics'].forEach(i=>$(i).removeAttribute('aria-invalid'));updatePreview();showView('register')}
 function loadSong(id){flushNoteDrafts(false);const song=songs.find(s=>s.id===id);if(!song)return null;currentSongId=id;data=validData(song.content);data.marks=normalizeEditorTones(data.marks);history=[];start=null;end=null;selectionDone=false;editingMark=null;breathMode=false;separatorMode=false;mode='marks';flashRange=null;quickPronOpen=false;sectionEditActive=false;sectionPickStart=null;sectionPickEnd=null;sectionPickPhase=0;sectionEditId=null;sectionViewVerse='all';sectionViewLabel='all';$('editor-view').querySelector('.workspace').classList.remove('section-editing');$('section-config-body').hidden=true;$('section-config-toggle').textContent='＋ セクションを設定';$('section-config-toggle').setAttribute('aria-expanded','false');return song}
 function fillKeyEditor(song){const k=normalizeKeyInfo(song.keyInfo);$('key-original').value=k.original;$('key-shift').value=String(k.shift);$('key-comment').value=k.comment;setSaveState(storageOK?'自動保存済み':'この環境では自動保存できません',!storageOK)}
 function saveKeyInfo(){const song=songs.find(s=>s.id===currentSongId);if(!song)return false;const shiftNumber=Number($('key-shift').value);if(!Number.isFinite(shiftNumber)||shiftNumber<-12||shiftNumber>12||!Number.isInteger(shiftNumber)){toast('キー変更は −12〜+12 の整数で入力してください');return false}song.keyInfo=normalizeKeyInfo({original:$('key-original').value,shift:shiftNumber,comment:$('key-comment').value});song.updatedAt=new Date().toISOString();return persistSongs()}
+
+let helpReturn='library',helpScroll=0;
+function openHelp(){
+ if(lastView==='help')return;
+ helpReturn=lastView;helpScroll=window.scrollY||0;
+ showView('help');$('help-title').focus({preventScroll:true});
+}
+function closeHelp(){
+ if(lastView!=='help')return;
+ const view=helpReturn;
+ showView(view);
+ if(view==='editor')render();
+ else if(view==='reader')renderReader();
+ else if(view==='library')renderLibrary();
+ window.scrollTo(0,helpScroll);
+ $('nav-help').focus({preventScroll:true});
+}
+$('nav-help').addEventListener('click',openHelp);
+$('help-library-open').addEventListener('click',openHelp);
+$('help-back').addEventListener('click',closeHelp);
+$('help-back-bottom').addEventListener('click',closeHelp);
+$('help-library').addEventListener('click',()=>{renderLibrary();showView('library')});
+$('help-view').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-help-target]');if(!btn)return;
+ const section=$(btn.dataset.helpTarget);if(!section)return;
+ section.scrollIntoView({behavior:'smooth',block:'start'});
+ section.querySelector('h2')?.focus({preventScroll:true});
+});
+
 function openSong(id){const song=loadSong(id);if(!song)return;setSaveState(storageOK?'保存済みの曲を読み込みました':'ブラウザ内保存は利用できません。JSONバックアップを利用してください',!storageOK);$('editor-no-lyrics').hidden=!!song.content.text.trim();$('editor-song-title').textContent=song.title;$('editor-song-sub').textContent=song.artist||'アーティスト未設定';fillKeyEditor(song);els.memoInput.value='';$('quick-memo-input').value='';els.pronInput.value='';$('quick-pron-input').value='';showView('editor');render();}
 function renderReader(){const song=songs.find(s=>s.id===currentSongId);if(!song)return;$('reader-no-lyrics').hidden=!!song.content.text.trim();$('reader-song-title').textContent=song.title;$('reader-song-sub').textContent=song.artist||'アーティスト未設定';$('reader-key').textContent=keySummary(song);document.querySelectorAll('[data-read-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.readMode===mode)));renderLyrics($('reader-lyrics'),true);renderSectionNavigation($('reader-section-nav'))}
 function openReader(id){const song=loadSong(id);if(!song)return;showView('reader');renderReader()}
