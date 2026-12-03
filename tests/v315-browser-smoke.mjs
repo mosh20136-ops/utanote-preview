@@ -203,5 +203,25 @@ await run('pronunciation dialog keeps sticky palette height and selected lyric s
  assert.deepEqual(errors,[]);await q.close();
 });
 
+
+await run('pronunciation dialog fits keyboard-reduced visual viewport and preserves IME',async()=>{
+ const q=await browser.newPage({viewport:{width:390,height:720},hasTouch:true,isMobile:true});const errors=[];q.on('pageerror',e=>errors.push(e.message));await q.goto(url);
+ await q.locator('#nav-new').tap();await q.locator('#song-title').fill('キーボード検証');await q.locator('#song-lyrics').fill('歌を届ける');await q.locator('#form-save').tap();
+ await q.locator('#lyrics .char[data-pos="0"]').tap();await q.locator('#quick-pron-toggle').tap();
+ const dialog=q.locator('#quick-pron-dialog'),input=q.locator('#quick-pron-input'),save=q.locator('#quick-pron-save');
+ await input.fill('うた');
+ // Simulate iOS: layout viewport stays 720px, keyboard leaves a smaller visual viewport.
+ await q.evaluate(()=>{const v=visualViewport;Object.defineProperties(v,{height:{configurable:true,get:()=>280},offsetTop:{configurable:true,get:()=>45},width:{configurable:true,get:()=>390},offsetLeft:{configurable:true,get:()=>0}});v.dispatchEvent(new Event('resize'));v.dispatchEvent(new Event('scroll'))});
+ await q.waitForFunction(()=>document.querySelector('#quick-pron-dialog').hasAttribute('data-compact'));
+ const bounds=await q.evaluate(()=>{const rect=id=>{const b=document.getElementById(id).getBoundingClientRect();return {top:b.top,bottom:b.bottom,left:b.left,right:b.right}};return {dialog:rect('quick-pron-dialog'),input:rect('quick-pron-input'),save:rect('quick-pron-save'),layoutHeight:innerHeight}});
+ console.log('Keyboard viewport bounds '+JSON.stringify(bounds));
+ assert.ok(bounds.layoutHeight>325);
+ for(const k of ['dialog','input','save']){assert.ok(bounds[k].top>=45&&bounds[k].bottom<=325&&bounds[k].left>=0&&bounds[k].right<=390,k+' outside keyboard-safe area '+JSON.stringify(bounds))}
+ await input.dispatchEvent('keydown',{key:'Enter',isComposing:true,keyCode:229});assert.ok(await dialog.isVisible());
+ await q.evaluate(()=>{const v=visualViewport;for(const k of ['height','offsetTop','width','offsetLeft'])delete v[k];v.dispatchEvent(new Event('resize'))});
+ await q.waitForFunction(()=>!document.querySelector('#quick-pron-dialog').hasAttribute('data-compact'));
+ await save.tap();assert.ok(!(await dialog.isVisible()));assert.equal((await read(q)).songs[0].content.prons[0].text,'うた');assert.deepEqual(errors,[]);await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
