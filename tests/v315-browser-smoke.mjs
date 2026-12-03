@@ -81,8 +81,9 @@ await run('category palette colors and voice text styling',async()=>{
  await q.locator('#tone-color').fill('#123456');assert.equal(await q.locator('#tone-color-preview').evaluate(e=>getComputedStyle(e).color),'rgb(18, 52, 86)');
  await q.locator('#tone-cancel').click();await q.locator('#nav-settings').click();assert.ok(await q.locator('#settings-view').isVisible());
  assert.ok(parseFloat(await q.locator('#tone-add-setting').evaluate(e=>getComputedStyle(e).borderRadius))>=10);
- await q.setViewportSize({width:390,height:844});assert.ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
- await q.locator('#settings-back').click();assert.ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ const checkWidth=async label=>{const result=await q.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&getComputedStyle(e).position!=='fixed'}).slice(0,12).map(e=>({tag:e.tagName,id:e.id,className:String(e.className),right:Math.round(e.getBoundingClientRect().right)}))}));assert.ok(result.scroll<=result.width+1,label+' '+JSON.stringify(result))};
+ await q.setViewportSize({width:390,height:844});await checkWidth('mobile settings');
+ await q.locator('#settings-back').click();await checkWidth('mobile editor');
  await q.close();
 });
 
