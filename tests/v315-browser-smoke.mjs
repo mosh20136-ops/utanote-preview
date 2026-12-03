@@ -309,5 +309,27 @@ await run('pronunciation-only underline removed while mark underline and saved p
  assert.deepEqual(errors,[]);await q.close();
 });
 
+
+await run('explicit pronunciation tone remains visible and modal return restores edited lyric',async()=>{
+ const q=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const errors=[];q.on('pageerror',e=>errors.push(e.message));await q.goto(url);
+ await q.locator('#nav-new').tap();await q.locator('#song-title').fill('声色と復帰位置');await q.locator('#song-lyrics').fill(Array.from({length:35},()=> '花が咲く声を届ける').join('\n'));await q.locator('#form-save').tap();
+ const c=i=>q.locator('#lyrics .char[data-pos="'+i+'"]');
+ const expose=async i=>q.evaluate(i=>{const c=document.querySelector('#lyrics .char[data-pos="'+i+'"]').getBoundingClientRect(),p=document.querySelector('#quick-palette').getBoundingClientRect();window.scrollTo({top:scrollY+c.top-(p.height+innerHeight)/2,behavior:'instant'})},i);
+ await expose(65);await c(65).tap();await q.locator('#quick-pron-toggle').tap();await q.locator('#quick-pron-input').fill('まいわ');await q.locator('#quick-pron-save').tap();
+ await q.waitForTimeout(750);await expose(65);const a=q.locator('#lyrics [data-pron-expression]').first();
+ const rect=()=>c(65).evaluate(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,palette:document.querySelector('#quick-palette').getBoundingClientRect().bottom}});
+ const before=await rect();await a.tap();const letters=q.locator('#pe-letters .pe-letter');await letters.last().tap();await q.locator('#pe-palette').getByRole('button',{name:'裏声',exact:true}).tap();
+ const expected=await letters.last().evaluate(e=>getComputedStyle(e).color);assert.notEqual(expected,'rgb(0, 0, 0)');assert.notEqual(expected,await letters.first().evaluate(e=>getComputedStyle(e).color));
+ // Simulate a native focus/viewport scroll while the modal is open.
+ await q.evaluate(()=>window.scrollBy({top:550,behavior:'instant'}));
+ await q.locator('#pe-save').tap();await q.locator('#pron-expr-dialog').waitFor({state:'hidden'});await q.waitForTimeout(750);
+ const after=await rect();console.log('Modal return '+JSON.stringify({before,after}));assert.ok(Math.abs(after.top-before.top)<=3&&after.top>=after.palette-1);
+ const rendered=q.locator('#lyrics .pron-char');assert.equal(await rendered.last().evaluate(e=>getComputedStyle(e).color),expected);assert.equal(await rendered.first().evaluate(e=>getComputedStyle(e).color),'rgb(0, 0, 0)');
+ assert.equal((await read(q)).displaySettings.pronColorMode,'independent');assert.equal((await read(q)).songs[0].content.prons[0].tones[0].toneId,'tone-falsetto');
+ // A subsequent user scroll must not be undone.
+ await q.evaluate(()=>window.scrollBy({top:100,behavior:'instant'}));const sc=await q.evaluate(()=>scrollY);await q.waitForTimeout(150);assert.equal(await q.evaluate(()=>scrollY),sc);
+ assert.deepEqual(errors,[]);await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
