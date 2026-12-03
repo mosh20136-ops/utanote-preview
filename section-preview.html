@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.14.37</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.1</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -529,7 +529,7 @@
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">試作版 v3.14.37</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.1</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="library-view" class="page-view" aria-label="曲一覧">
     <div class="page-intro"><span class="eyebrow">YOUR SONGBOOK</span><h1>歌いたい曲を、<br><em>ここから。</em></h1><p>歌詞に想いを重ねて、自分らしい歌を育てよう。</p></div>
@@ -625,15 +625,15 @@
       <div class="quick-symbol-group" role="group" aria-label="抑揚">
         <span class="quick-symbol-group-name" aria-hidden="true">抑揚</span>
         <div class="quick-symbol-group-marks">
-          <button type="button" data-symbol="↗" title="上げる">↗</button>
-          <button type="button" data-symbol="↘" title="下げる">↘</button>
+          <button type="button" data-symbol="↗" title="しゃくり">⤴</button>
+          <button type="button" data-symbol="↘" title="フォール">⤵</button><button type="button" data-symbol="↻" title="ヒーカップ">↻</button>
         </div>
       </div>
       <div class="quick-symbol-group" role="group" aria-label="音の持続・変化">
         <span class="quick-symbol-group-name" aria-hidden="true">音の持続・変化</span>
         <div class="quick-symbol-group-marks">
           <button type="button" data-symbol="━" title="ロングトーン" aria-label="ロングトーン"><span class="long-tone-line" aria-hidden="true"></span></button>
-          <button type="button" data-symbol="〰" title="ビブラート">〰</button>
+          <button type="button" data-symbol="〰" title="ビブラート">〰</button><button type="button" data-symbol="♪↑" title="音程注意（上）">♪↑</button><button type="button" data-symbol="♪↓" title="音程注意（下）">♪↓</button>
         </div>
       </div>
       <div class="quick-symbol-group" role="group" aria-label="強弱">
@@ -703,11 +703,11 @@
       <div class="notation-groups" id="symbol-grid" aria-label="歌唱記号の分類">
         <section class="notation-group" role="group" aria-label="抑揚">
           <h4 class="notation-group-heading">抑揚</h4>
-          <div class="symbol-grid"><button type="button" class="symbol" data-symbol="↗">↗<small>上げる</small></button><button type="button" class="symbol" data-symbol="↘">↘<small>下げる</small></button></div>
+          <div class="symbol-grid"><button type="button" class="symbol" data-symbol="↗">⤴<small>しゃくり</small></button><button type="button" class="symbol" data-symbol="↘">⤵<small>フォール</small></button><button type="button" class="symbol" data-symbol="↻">↻<small>ヒーカップ</small></button></div>
         </section>
         <section class="notation-group" role="group" aria-label="音の持続・変化">
           <h4 class="notation-group-heading">音の持続・変化</h4>
-          <div class="symbol-grid"><button type="button" class="symbol" data-symbol="━" aria-label="ロングトーン"><span class="long-tone-line" aria-hidden="true"></span><small>ロングトーン</small></button><button type="button" class="symbol" data-symbol="〰">〰<small>ビブラート</small></button></div>
+          <div class="symbol-grid"><button type="button" class="symbol" data-symbol="━" aria-label="ロングトーン"><span class="long-tone-line" aria-hidden="true"></span><small>ロングトーン</small></button><button type="button" class="symbol" data-symbol="〰">〰<small>ビブラート</small></button><button type="button" class="symbol" data-symbol="♪↑">♪↑<small>音程注意（上）</small></button><button type="button" class="symbol" data-symbol="♪↓">♪↓<small>音程注意（下）</small></button></div>
         </section>
         <section class="notation-group" role="group" aria-label="強弱">
           <h4 class="notation-group-heading">強弱</h4>
@@ -765,7 +765,11 @@ let sectionEditActive=false,sectionPickStart=null,sectionPickEnd=null,sectionPic
 const els={lyrics:$('lyrics'),list:$('entry-list'),status:$('selection-status'),panelMarks:$('marks-panel'),panelMemo:$('memo-panel'),memoInput:$('memo-input'),pronInput:$('pron-input')};
 
 // A single color mapping is shared by the palette, lyric annotations, and edit list.
+const markGlyph=symbol=>symbol==='↗'?'⤴':symbol==='↘'?'⤵':symbol;
 const MARK_STYLE={
+ '↻':{color:'#4766b4',bg:'#edf4ff',border:'#d0e1fb'},
+ '♪↑':{color:'#53515e',bg:'#f1f0f3',border:'#dedce3'},
+ '♪↓':{color:'#53515e',bg:'#f1f0f3',border:'#dedce3'},
  '↗':{color:'#6949bd',bg:'#f2edff',border:'#dcd1fa'},
  '↘':{color:'#bd446e',bg:'#fff0f5',border:'#f2d2df'},
  '息':{color:'#177b76',bg:'#e9f8f5',border:'#c9eae4'},
@@ -811,7 +815,7 @@ function normalizedSections(items,text){
    });
  return out;
 }
-function validData(raw){const text=String(typeof raw.text==='string'?raw.text:DEFAULT).slice(0,6000);const max=Array.from(text).length;const goodRange=o=>o&&Number.isInteger(o.start)&&Number.isInteger(o.end)&&o.start>=0&&o.end<max&&o.start<=o.end;const goodPoints=xs=>(Array.isArray(xs)?xs:[]).filter(x=>x&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<=max).filter((x,i,arr)=>arr.findIndex(y=>y.pos===x.pos)===i).map(x=>({id:String(x.id||newId()),pos:x.pos}));return {text,marks:(Array.isArray(raw.marks)?raw.marks:[]).filter(x=>goodRange(x)&&['↗','↘','息','強','裏','エ','━','-','〜','～','〰','・','＜','＞'].includes(x.symbol)&& (x.symbol!=='・'||x.start===x.end)).map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,symbol:(x.symbol==='〜'||x.symbol==='～'||x.symbol==='-')?'━':x.symbol})),memos:(Array.isArray(raw.memos)?raw.memos:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:x.text.slice(0,500)})),prons:(Array.isArray(raw.prons)?raw.prons:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:x.text.slice(0,80),expressions:normalizePE(x.expressions,x.text.slice(0,80))})),breaths:goodPoints(raw.breaths),separators:goodPoints(raw.separators),sections:normalizedSections(raw.sections,text)}}
+function validData(raw){const text=String(typeof raw.text==='string'?raw.text:DEFAULT).slice(0,6000);const max=Array.from(text).length;const goodRange=o=>o&&Number.isInteger(o.start)&&Number.isInteger(o.end)&&o.start>=0&&o.end<max&&o.start<=o.end;const goodPoints=xs=>(Array.isArray(xs)?xs:[]).filter(x=>x&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<=max).filter((x,i,arr)=>arr.findIndex(y=>y.pos===x.pos)===i).map(x=>({id:String(x.id||newId()),pos:x.pos}));return {text,marks:(Array.isArray(raw.marks)?raw.marks:[]).filter(x=>goodRange(x)&&['↗','↘','↻','息','強','裏','エ','━','-','〜','～','〰','♪↑','♪↓','・','＜','＞'].includes(x.symbol)&& (x.symbol!=='・'||x.start===x.end)).map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,symbol:(x.symbol==='〜'||x.symbol==='～'||x.symbol==='-')?'━':x.symbol})),memos:(Array.isArray(raw.memos)?raw.memos:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:x.text.slice(0,500)})),prons:(Array.isArray(raw.prons)?raw.prons:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:x.text.slice(0,80),expressions:normalizePE(x.expressions,x.text.slice(0,80))})),breaths:goodPoints(raw.breaths),separators:goodPoints(raw.separators),sections:normalizedSections(raw.sections,text)}}
 function refreshStorageStatus(){
  const library=$('library-storage-note');
  const quick=$('quick-storage-status');
@@ -1094,7 +1098,7 @@ function render(){renderLyrics();renderSectionNavigation($('editor-section-nav')
 // Assign lanes using actual rendered width as well as lyric-range intersections.
 function assignAnnotationLanes(items,rowWidth,minimumGap=4){
  const rank={pron:0,accent:1,mark:2,memo:0};
- const symbolOrder=['↗','↘','息','強','裏','エ','━','〰','＜','＞'];
+ const symbolOrder=['↗','↘','↻','息','強','裏','エ','━','〰','♪↑','♪↓','＜','＞'];
  const placed=[];
  for(const item of items){
    const half=item.width/2;
@@ -1285,7 +1289,7 @@ const annotation=document.createElement(readOnly?'span':'button');if(!readOnly)a
    if(group.kind==='mark')annotation.classList.add('notation-mark');
    if(group.kind==='pron')annotation.classList.add('pron-only');
    annotation.dataset.rangeStart=String(group.start);annotation.dataset.rangeEnd=String(group.end);
-   const label=[...group.marks.map(m=>m.symbol),...group.prons.map(p=>'発音：'+p.text),...group.memos.map(m=>'解釈：'+m.text)].join('、');
+   const label=[...group.marks.map(m=>markGlyph(m.symbol)),...group.prons.map(p=>'発音：'+p.text),...group.memos.map(m=>'解釈：'+m.text)].join('、');
    annotation.title='「'+excerpt(group.start,group.end)+'」：'+label;
    annotation.setAttribute('aria-label','「'+excerpt(group.start,group.end)+'」の注釈：'+label);
    if(group.marks.length){
@@ -1294,7 +1298,7 @@ const annotation=document.createElement(readOnly?'span':'button');if(!readOnly)a
        const glyph=document.createElement('span');glyph.className='mark-glyph';
         if(item.symbol==='━'){
           const line=document.createElement('span');line.className='long-tone-line';line.setAttribute('aria-hidden','true');glyph.appendChild(line);
-        }else glyph.textContent=item.symbol;
+        }else glyph.textContent=markGlyph(item.symbol);
        glyph.setAttribute('aria-hidden','true');applyTone(glyph,item.symbol);symbols.appendChild(glyph)
      });
      annotation.appendChild(symbols)
@@ -1410,7 +1414,7 @@ const annotation=document.createElement(readOnly?'span':'button');if(!readOnly)a
  }
  if(flashRange)flashRange=null
 }
-function renderStatus(){updateSelectionProgress();if(mode==='marks'&&separatorMode){document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent='';els.status.textContent='区切り挿入中：＋をタップして「|」を配置。通常の記号は挿入モードを終了すると選べます。';return}if(mode==='marks'&&breathMode){document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent='';els.status.textContent='ブレス挿入中：＋をタップして「∨」を配置。通常の記号は挿入モードを終了すると選べます。';return}const sel=selected();if(editingMark){const mark=data.marks.find(m=>m.id===editingMark);$('edit-message').textContent=mark?'変更中：現在の「'+mark.symbol+'」を、下のボタンで置き換えます。':'';document.querySelector('.selection-bar').classList.toggle('edit-active',!!mark)}else{document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent=''}if(!sel){els.status.textContent='① 選びたい部分の最初の文字をタップしてください。';return}const text=excerpt(sel.start,sel.end);if(!selectionDone){els.status.textContent='② 最後の文字をタップしてください（「'+text+'」から選択中）。1文字ならこのまま記号やメモを付けられます。';return}els.status.textContent='✓ 「'+text+'」を選択しました。'+(mode==='marks'?'歌唱記号や読み・発音を付けられます。':'解釈メモを入力できます。')}
+function renderStatus(){updateSelectionProgress();if(mode==='marks'&&separatorMode){document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent='';els.status.textContent='区切り挿入中：＋をタップして「|」を配置。通常の記号は挿入モードを終了すると選べます。';return}if(mode==='marks'&&breathMode){document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent='';els.status.textContent='ブレス挿入中：＋をタップして「∨」を配置。通常の記号は挿入モードを終了すると選べます。';return}const sel=selected();if(editingMark){const mark=data.marks.find(m=>m.id===editingMark);$('edit-message').textContent=mark?'変更中：現在の「'+markGlyph(mark.symbol)+'」を、下のボタンで置き換えます。':'';document.querySelector('.selection-bar').classList.toggle('edit-active',!!mark)}else{document.querySelector('.selection-bar').classList.remove('edit-active');$('edit-message').textContent=''}if(!sel){els.status.textContent='① 選びたい部分の最初の文字をタップしてください。';return}const text=excerpt(sel.start,sel.end);if(!selectionDone){els.status.textContent='② 最後の文字をタップしてください（「'+text+'」から選択中）。1文字ならこのまま記号やメモを付けられます。';return}els.status.textContent='✓ 「'+text+'」を選択しました。'+(mode==='marks'?'歌唱記号や読み・発音を付けられます。':'解釈メモを入力できます。')}
 function updateSelectionProgress(){const stage=(breathMode||separatorMode)?'breath':start===null?'start':selectionDone?'done':'end';$('select-start-stage').classList.toggle('active',stage==='start');$('select-end-stage').classList.toggle('active',stage==='end');$('select-done-stage').classList.toggle('active',stage==='done');$('selection-progress').hidden=stage==='breath'||sectionEditActive}
 function renderToolbar(){
  $('breath-toggle').setAttribute('aria-pressed',String(breathMode));
@@ -1466,7 +1470,7 @@ function renderSelectionInspector(){
   empty.textContent='この範囲にはまだ注釈がありません';
   box.appendChild(empty);
  }
- const labels={'↗':'上げる','↘':'下げる','息':'ウィスパー','強':'強調','裏':'裏声','エ':'エッジ','━':'ロングトーン','〰':'ビブラート','・':'アクセント','＜':'だんだん強く','＞':'だんだん弱く'};
+ const labels={'↗':'しゃくり','↘':'フォール','↻':'ヒーカップ','♪↑':'音程注意（上）','♪↓':'音程注意（下）','息':'ウィスパー','強':'強調','裏':'裏声','エ':'エッジ','━':'ロングトーン','〰':'ビブラート','・':'アクセント','＜':'だんだん強く','＞':'だんだん弱く'};
  for(const item of nearby){
   const scope=document.createElement('div');scope.className='scoped-annotation';
   const label=document.createElement('span');label.className='scope-label';
@@ -1502,7 +1506,7 @@ function renderSelectionInspector(){
    changeSymbol.title='この記号の元の適用範囲全体を変更します';
    for(const [symbol,name] of Object.entries(labels)){
     const option=document.createElement('option');
-    option.value=symbol;option.textContent=symbol+' '+name;
+    option.value=symbol;option.textContent=markGlyph(symbol)+' '+name;
     option.selected=symbol===item.symbol;
     changeSymbol.appendChild(option);
    }
@@ -1556,7 +1560,7 @@ $('selection-annotations').addEventListener('click',event=>{
 
 // v3.10 direct edit: actual saved records stay separate even when visually connected.
 let quickEditRange=null,quickEditAnchor=null;
-const QUICK_SYMBOLS=['↗','↘','息','強','裏','エ','━','〰','・','＜','＞'];
+const QUICK_SYMBOLS=['↗','↘','↻','息','強','裏','エ','━','〰','♪↑','♪↓','・','＜','＞'];
 function closeQuickEdit(){quickEditRange=null;quickEditAnchor=null;$('quick-edit').hidden=true}
 function quickItems(){
  if(!quickEditRange)return [];
@@ -1584,7 +1588,7 @@ function showQuickEdit(){
   if(item.symbol){
    const buttons=document.createElement('div');buttons.className='quick-edit-options';
    for(const symbol of QUICK_SYMBOLS){
-    const b=quickButton(symbol==='━'?'':symbol,'',()=>{
+    const b=quickButton(symbol==='━'?'':markGlyph(symbol),'',()=>{
      if(symbol===item.symbol)return;
      const range={start:item.start,end:item.end};
      change(()=>{
@@ -1684,12 +1688,12 @@ function renderList(){
   header.append(label,actions);row.appendChild(header);
   if(mode==='marks'){
    const tags=document.createElement('div');tags.className='entry-tags';
-   const symbolOrder=['↗','↘','息','強','裏','エ','━','〰','・','＜','＞'];
+   const symbolOrder=['↗','↘','↻','息','強','裏','エ','━','〰','♪↑','♪↓','・','＜','＞'];
    g.items.filter(item=>item.symbol).slice().sort((a,b)=>symbolOrder.indexOf(a.symbol)-symbolOrder.indexOf(b.symbol)).forEach(item=>{
      const chip=document.createElement('span');chip.className='tag';applyTone(chip,item.symbol);
-     const edit=document.createElement('button');edit.type='button';edit.textContent=item.symbol+' ✎';edit.title='この記号を変更';edit.dataset.editId=item.id;
+     const edit=document.createElement('button');edit.type='button';edit.textContent=markGlyph(item.symbol)+' ✎';edit.title='この記号を変更';edit.dataset.editId=item.id;
      edit.style.background='transparent';edit.style.fontSize='12px';edit.style.width='auto';edit.style.padding='0 1px';
-     const del=document.createElement('button');del.type='button';del.textContent='×';del.title=item.symbol+' を削除';del.dataset.delMark=item.id;
+     const del=document.createElement('button');del.type='button';del.textContent='×';del.title=markGlyph(item.symbol)+' を削除';del.dataset.delMark=item.id;
      chip.append(edit,del);tags.appendChild(chip)
    });
    if(tags.childNodes.length)row.appendChild(tags);
@@ -1731,14 +1735,14 @@ function visibleBody(content){
  for(const m of content.marks){let run=null;for(let i=m.start;i<=m.end+1;i++){if(i<=m.end&&!hidden(i)){if(run===null)run=i}else if(run!==null){marks.push({...m,start:run,end:i-1});run=null}}}
  return {marks,breaths:content.breaths.filter(x=>!point(x.pos)),separators:content.separators.filter(x=>!point(x.pos))};
 }
-function peName(x){return x.kind==='breath'?'∨ ブレス':x.kind==='separator'?'| 区切り':VOICE_TONE_NAMES[x.symbol]||x.symbol}
+function peName(x){return x.kind==='breath'?'∨ ブレス':x.kind==='separator'?'| 区切り':VOICE_TONE_NAMES[x.symbol]||markGlyph(x.symbol)}
 function peLoc(x,text){const a=Array.from(text);if(x.kind==='mark')return '「'+a.slice(x.start,x.end+1).join('')+'」';if(x.pos===0)return '先頭';if(x.pos===a.length)return '末尾';return '「'+a[x.pos-1]+'」と「'+a[x.pos]+'」の間'}
 function buildPE(p){
  const wrap=document.createElement('span');wrap.className='pron-detail';const a=Array.from(p.text),items=p.expressions||[];
  for(let i=0;i<=a.length;i++){
   const points=items.filter(x=>x.kind!=='mark'&&x.pos===i);if(points.length){const gap=document.createElement('span');gap.className='pron-point';gap.textContent=(points.some(x=>x.kind==='breath')?'∨':'')+(points.some(x=>x.kind==='separator')?'|':'');wrap.append(gap)}
   if(i===a.length)break;const col=document.createElement('span');col.className='pron-unit';const marks=items.filter(x=>x.kind==='mark'&&x.start<=i&&x.end>=i);
-  for(const x of marks.filter(x=>!VOICE_TONES.includes(x.symbol)&&x.start===i)){const mark=document.createElement('span');mark.className='pron-glyph';applyTone(mark,x.symbol);mark.textContent=x.symbol;col.append(mark)}
+  for(const x of marks.filter(x=>!VOICE_TONES.includes(x.symbol)&&x.start===i)){const mark=document.createElement('span');mark.className='pron-glyph';applyTone(mark,x.symbol);mark.textContent=markGlyph(x.symbol);col.append(mark)}
   const letter=document.createElement('span');letter.className='pron-char';letter.textContent=a[i];const tone=VOICE_TONE_PRIORITY.find(t=>marks.some(x=>x.symbol===t));if(tone)letter.style.color=MARK_STYLE[tone].color;
   const nonVoice=marks.find(x=>!VOICE_TONES.includes(x.symbol));if(nonVoice)letter.style.borderBottom='2px solid '+MARK_STYLE[nonVoice.symbol].color;col.append(letter);wrap.append(col)
  }return wrap;
@@ -1815,11 +1819,11 @@ function drawPE(){
  for(const [kind,label] of [['mark','歌唱記号・声色'],['breath','∨ ブレス'],['separator','| 区切り']]){const b=peButton(label,()=>{d.mode=kind;d.start=null;d.end=null;d.done=false;d.editId=null;drawPE()});b.setAttribute('aria-pressed',String(d.mode===kind));m.append(b)}
  for(let i=0;i<=a.length;i++){
   if(d.mode!=='mark'){const exists=d.items.some(x=>x.kind===d.mode&&x.pos===i);const b=peButton(exists?(d.mode==='breath'?'∨':'|'):'＋',()=>{if(exists){d.items=d.items.filter(x=>!(x.kind===d.mode&&x.pos===i));dirtyPE()}else addPE({kind:d.mode,pos:i});drawPE()},'pe-gap');b.setAttribute('aria-label',peLoc({kind:d.mode,pos:i},d.text));b.setAttribute('aria-pressed',String(exists));l.append(b)}
-  if(i===a.length)break;const col=document.createElement('span');col.style.display='inline-flex';col.style.flexDirection='column';const glyph=document.createElement('small');glyph.style.textAlign='center';glyph.textContent=d.items.filter(x=>x.kind==='mark'&&x.start<=i&&x.end>=i).map(x=>x.symbol).join(' ');col.append(glyph);
+  if(i===a.length)break;const col=document.createElement('span');col.style.display='inline-flex';col.style.flexDirection='column';const glyph=document.createElement('small');glyph.style.textAlign='center';glyph.textContent=d.items.filter(x=>x.kind==='mark'&&x.start<=i&&x.end>=i) .map(x=>markGlyph(x.symbol)).join(' ');col.append(glyph);
   const b=peButton(a[i],()=>{if(d.mode!=='mark')return;if(d.start===null||d.done){d.start=i;d.end=i;d.done=false;d.editId=null}else{d.end=i;d.done=true}drawPE()},'pe-letter');b.disabled=d.mode!=='mark';b.setAttribute('aria-pressed',String(d.start!==null&&i>=Math.min(d.start,d.end)&&i<=Math.max(d.start,d.end)));col.append(b);l.append(col)
  }
  $('pe-selection').textContent=d.mode==='mark'?(d.start===null?'開始文字をタップ。1文字ならそのまま記号を選択、範囲なら終了文字もタップ。':'選択：'+a.slice(Math.min(d.start,d.end),Math.max(d.start,d.end)+1).join('')+(d.editId?' ／ 変更する記号を選択':'')):'＋を押して直前・文字間・直後に設定。もう一度押すと解除。';
- if(d.mode==='mark')for(const symbol of QUICK_SYMBOLS){const b=peButton(VOICE_TONE_NAMES[symbol]||symbol,()=>{const st=Math.min(d.start,d.end),en=Math.max(d.start,d.end);if(d.editId){d.items=d.items.filter(y=>y.id!==d.editId);d.editId=null}if(symbol==='・'){for(let i=st;i<=en;i++)addPE({kind:'mark',symbol,start:i,end:i})}else addPE({kind:'mark',symbol,start:st,end:en});d.done=true;drawPE()});applyTone(b,symbol);b.disabled=d.start===null;palette.append(b)}
+ if(d.mode==='mark')for(const symbol of QUICK_SYMBOLS){const b=peButton(VOICE_TONE_NAMES[symbol]||markGlyph(symbol),()=>{const st=Math.min(d.start,d.end),en=Math.max(d.start,d.end);if(d.editId){d.items=d.items.filter(y=>y.id!==d.editId);d.editId=null}if(symbol==='・'){for(let i=st;i<=en;i++)addPE({kind:'mark',symbol,start:i,end:i})}else addPE({kind:'mark',symbol,start:st,end:en});d.done=true;drawPE()});applyTone(b,symbol);b.disabled=d.start===null;palette.append(b)}
  for(const x of d.items){const row=document.createElement('div');row.className='pe-row';const label=document.createElement('span');label.textContent=peName(x)+' ／ '+peLoc(x,d.text);row.append(label);if(x.kind==='mark')row.append(peButton('編集',()=>{d.mode='mark';d.start=x.start;d.end=x.end;d.done=true;d.editId=x.id;drawPE()}));row.append(peButton('削除',()=>{d.items=d.items.filter(y=>y.id!==x.id);d.editId=null;dirtyPE();drawPE()}));list.append(row)}
 }
 function inheritNewBody(before,after){
