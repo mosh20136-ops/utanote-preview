@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.3</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.4</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -526,20 +526,22 @@
 .inline-annotation.pron-only,.inline-annotation.notation-mark{max-width:calc(100% - 2px)}
 .inline-annotation.pron-only .pron-reading{min-width:0}
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
+#tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#individual-mark-colors label{display:flex;justify-content:space-between;max-width:320px;border-bottom:1px solid #eee}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.3</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.4</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
  <details open><summary>マイ声色</summary><p class="helptext">名称・色はすべての曲に反映されます。非表示にしても記録は残ります。</p><div id="tone-settings-list"></div><button type="button" id="tone-add-setting">＋ 声色を追加</button></details>
- <details><summary>歌唱記号</summary><p class="helptext">配色設定は次の開発工程で接続します。</p></details>
- <details><summary>表示設定</summary><p class="helptext">声色名表示は次の開発工程で接続します。</p></details>
- <details><summary>ヘルプ・データ管理</summary><button type="button" id="settings-backup">JSONバックアップ</button></details>
+ <details><summary>歌唱記号</summary><label>配色方式 <select id="mark-color-mode"><option value="uniform">共通色</option><option value="linked">声色と連動</option><option value="individual">記号別カラー</option></select></label><div><label>基本色 <input type="color" id="mark-base-color"></label></div><p id="mark-color-warning" role="status"></p><div id="individual-mark-colors"></div><div id="mark-preview" aria-label="配色プレビュー"></div><button type="button" id="mark-color-reset">配色を初期化</button></details>
+ <details><summary>表示設定</summary><label><input type="checkbox" id="show-tone-names"> 声色名を表示する</label><button type="button" id="display-reset">表示設定を初期化</button></details>
+ <details><summary>ヘルプ・データ管理</summary><button type="button" id="settings-backup">JSONバックアップ</button><button type="button" id="settings-restore">JSONから復元</button></details>
  </div></section>
- <dialog id="tone-editor-dialog" aria-label="マイ声色の編集"><form id="tone-form"><h3 id="tone-editor-title">声色</h3><label>名称<input id="tone-name" type="text" required></label><label>色<input id="tone-color" type="color"></label><label>説明メモ<textarea id="tone-description" rows="3"></textarea></label><p id="tone-color-warning" role="status"></p><p id="tone-form-error" role="alert"></p><div class="pe-row"><button type="button" id="tone-cancel">キャンセル</button><button type="submit">保存</button></div></form></dialog>
+ <dialog id="tone-delete-dialog" aria-label="声色を削除"><form id="tone-delete-form"><h3>声色を削除</h3><p id="tone-delete-info"></p><p class="helptext">記録を残したい場合は非表示を選べます。</p><label>処理 <select id="tone-delete-choice"><option value="hide">パレットで非表示にする</option><option value="replace">別の声色に置き換えて削除する</option><option value="clear">設定を解除して削除する</option></select></label><label id="tone-replacement-row" hidden>置き換え先 <select id="tone-replacement"></select></label><p id="tone-delete-error" role="alert"></p><div class="pe-row"><button type="button" id="tone-delete-cancel">キャンセル</button><button type="submit">確定</button></div></form></dialog>
+<dialog id="tone-editor-dialog" aria-label="マイ声色の編集"><form id="tone-form"><h3 id="tone-editor-title">声色</h3><label>名称<input id="tone-name" type="text" required></label><label>色<input id="tone-color" type="color"></label><label>説明メモ<textarea id="tone-description" rows="3"></textarea></label><p id="tone-color-warning" role="status"></p><p id="tone-form-error" role="alert"></p><div class="pe-row"><button type="button" id="tone-cancel">キャンセル</button><button type="submit">保存</button></div></form></dialog>
  <section id="library-view" class="page-view" aria-label="曲一覧">
     <div class="page-intro"><span class="eyebrow">YOUR SONGBOOK</span><h1>歌いたい曲を、<br><em>ここから。</em></h1><p>歌詞に想いを重ねて、自分らしい歌を育てよう。</p></div>
     <div class="library-head"><h2>♫ マイソング</h2><div class="library-head-stats"><span class="library-count" id="library-count">0 曲</span><span class="library-plan-usage" id="library-plan-usage">無料プラン 0 / 10曲</span></div></div>
@@ -905,7 +907,10 @@ function syncToneDictionary(){for(const id of VOICE_TONES){delete MARK_STYLE[id]
 function isTone(id){return VOICE_TONES.includes(id)}
 function visibleTones(){return settings.toneLibrary.filter(t=>!t.hidden)}
 syncToneDictionary();
-function applyTone(el,symbol){const t=MARK_STYLE[symbol];if(!t)return;el.dataset.tone=symbol;el.style.setProperty('--tone',t.color);el.style.setProperty('--tone-bg',t.bg);el.style.setProperty('--tone-line',t.border)}
+function markDisplayColor(symbol,ids=[]){return V315.markColor(settings.markSettings,symbol,ids,settings.toneLibrary)}
+function underlineColor(symbol,tone){return markDisplayColor(symbol,[tone??null])}
+function rangeToneIds(items,start,end){return Array.from({length:end-start+1},(_,i)=>items.find(x=>isTone(x.symbol)&&x.start<=start+i&&x.end>=start+i)?.symbol??null)}
+function applyTone(el,symbol,ids=[]){const t=MARK_STYLE[symbol];if(!t)return;el.dataset.tone=symbol;el.style.setProperty('--tone',isTone(symbol)?t.color:markDisplayColor(symbol,ids));el.style.setProperty('--tone-bg',t.bg);el.style.setProperty('--tone-line',t.border)}
 document.querySelectorAll('[data-symbol]').forEach(b=>applyTone(b,b.dataset.symbol));
 
 function toast(msg){const e=$('toast');e.textContent=msg;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1850)}
@@ -1379,12 +1384,12 @@ function renderLyrics(target=els.lyrics,readOnly=false){
   const cluster=document.createElement('span');cluster.className='gap-cluster';cluster.dataset.gapPos=String(pos);
   const breath=document.createElement('button');breath.type='button';breath.className='breath-gap gap-'+kind;breath.dataset.gap=String(pos);
   const hasBreath=breathAt.has(pos);breath.classList.toggle('has-breath',hasBreath);breath.classList.toggle('is-target',breathMode);
-  breath.textContent=hasBreath?pointGlyph(breathKind(breathAt.get(pos))):breathMode?'+':'';
+  breath.textContent=hasBreath?pointGlyph(breathKind(breathAt.get(pos))):breathMode?'+':'';if(hasBreath)breath.style.color=markDisplayColor(breathKind(breathAt.get(pos)));
   breath.title=breathLocation(pos)+(breathMode?(hasBreath&&breathKind(breathAt.get(pos))===breathMode?'：タップで解除':'：'+(breathMode==='small-breath'?'小ブレス':'ブレス')+'を挿入・変更'):'：表示のみ（編集するには挿入モードをON）');
   breath.setAttribute('aria-label',breath.title);breath.tabIndex=breathMode?0:-1;
   const slash=document.createElement('button');slash.type='button';slash.className='separator-gap gap-'+kind;slash.dataset.separator=String(pos);
   const hasSlash=separatorAt.has(pos);slash.classList.toggle('has-separator',hasSlash);slash.classList.toggle('is-target',separatorMode);
-  slash.textContent=hasSlash?'|':separatorMode?'+':'';
+  slash.textContent=hasSlash?'|':separatorMode?'+':'';if(hasSlash)slash.style.color=markDisplayColor('separator');
   slash.title=breathLocation(pos).replace('ブレス','区切り')+(separatorMode?(hasSlash?'：タップで区切りを解除':'：区切りを挿入'):'：表示のみ（編集するには挿入モードをON）');
   slash.setAttribute('aria-label',slash.title);slash.tabIndex=separatorMode?0:-1;
   cluster.append(breath,slash);return cluster;
@@ -1434,7 +1439,7 @@ function renderLyrics(target=els.lyrics,readOnly=false){
    }
    if(hasMark)span.classList.add('marked');
    if(hasPron)span.classList.add('pronounced');
-   const colors=underlineSymbols.map(symbol=>MARK_STYLE[symbol]?.color).filter(Boolean);
+   const colors=[...new Set(underlineSymbols.map(symbol=>underlineColor(symbol,textTone)))];
    const markGradient=colors.length?'linear-gradient(90deg,'+colors.map((color,n)=>color+' '+100*n/colors.length+'% '+100*(n+1)/colors.length+'%').join(',')+')':null;
    const pronunciationGradient=hasPron?'linear-gradient(#20aaa5,#20aaa5)':null;
    if(markGradient&&pronunciationGradient){
@@ -1475,6 +1480,7 @@ function renderLyrics(target=els.lyrics,readOnly=false){
     displayMarks(body.marks.filter(m=>!VOICE_TONES.includes(m.symbol))).filter(m=>m.start<=row.end&&m.end>=row.start).forEach(m=>{
       current.push({kind:m.symbol==='・'?'accent':'mark',start:m.start,end:m.end,marks:[m],prons:[],memos:[]});
     });
+    if(settings.displaySettings.showToneNames)displayMarks(body.marks.filter(m=>isTone(m.symbol))).filter(m=>m.start<=row.end&&m.end>=row.start).forEach(m=>current.push({kind:'tone',start:m.start,end:m.end,marks:[],prons:[],memos:[],tone:m.symbol}));
     data.prons.filter(m=>m.start<=row.end&&m.end>=row.start).forEach(m=>{
       current.push({kind:'pron',start:m.start,end:m.end,marks:[],prons:[m],memos:[]});
     });
@@ -1494,9 +1500,9 @@ const annotation=document.createElement(readOnly?'span':'button');if(!readOnly)a
      if(group.marks[0].symbol==='・')annotation.classList.add('accent-only');
    }
    if(group.kind==='mark')annotation.classList.add('notation-mark');
-   if(group.kind==='pron')annotation.classList.add('pron-only');
+   if(group.kind==='pron')annotation.classList.add('pron-only');if(group.kind==='tone'){annotation.classList.add('tone-label');annotation.textContent=VOICE_TONE_NAMES[group.tone];annotation.title=VOICE_TONE_NAMES[group.tone];}
    annotation.dataset.rangeStart=String(group.start);annotation.dataset.rangeEnd=String(group.end);
-   const label=[...group.marks.map(m=>markGlyph(m.symbol)),...group.prons.map(p=>'発音：'+p.text),...group.memos.map(m=>'解釈：'+m.text)].join('、');
+   const label=[...(group.tone?[VOICE_TONE_NAMES[group.tone]]:[]),...group.marks.map(m=>markGlyph(m.symbol)),...group.prons.map(p=>'発音：'+p.text),...group.memos.map(m=>'解釈：'+m.text)].join('、');
    annotation.title='「'+excerpt(group.start,group.end)+'」：'+label;
    annotation.setAttribute('aria-label','「'+excerpt(group.start,group.end)+'」の注釈：'+label);
    if(group.marks.length){
@@ -1506,7 +1512,7 @@ const annotation=document.createElement(readOnly?'span':'button');if(!readOnly)a
         if(item.symbol==='━'){
           const line=document.createElement('span');line.className='long-tone-line';line.setAttribute('aria-hidden','true');glyph.appendChild(line);
         }else glyph.textContent=markGlyph(item.symbol);
-       glyph.setAttribute('aria-hidden','true');applyTone(glyph,item.symbol);symbols.appendChild(glyph)
+       glyph.setAttribute('aria-hidden','true');applyTone(glyph,item.symbol,rangeToneIds(body.marks,item.start,item.end));symbols.appendChild(glyph)
      });
      annotation.appendChild(symbols)
    }
@@ -1951,11 +1957,11 @@ function peLoc(x,text){const a=Array.from(text);if(x.kind==='mark')return '「'+
 function buildPE(p){
  const wrap=document.createElement('span');wrap.className='pron-detail';const a=Array.from(p.text),items=p.expressions||[];
  for(let i=0;i<=a.length;i++){
-  const points=items.filter(x=>x.kind!=='mark'&&x.pos===i);if(points.length){const gap=document.createElement('span');gap.className='pron-point';gap.textContent=(points.some(x=>x.kind==='small-breath')?'˅':points.some(x=>x.kind==='breath')?'∨':'')+(points.some(x=>x.kind==='separator')?'|':'');wrap.append(gap)}
+  const points=items.filter(x=>x.kind!=='mark'&&x.pos===i);if(points.length){const gap=document.createElement('span');gap.className='pron-point';for(const x of points){const g=document.createElement('span');g.textContent=pointGlyph(x.kind);g.style.color=markDisplayColor(x.kind);gap.append(g)}wrap.append(gap)}
   if(i===a.length)break;const col=document.createElement('span');col.className='pron-unit';const marks=items.filter(x=>x.kind==='mark'&&x.start<=i&&x.end>=i);
-  for(const x of marks.filter(x=>!VOICE_TONES.includes(x.symbol)&&x.start===i)){const mark=document.createElement('span');mark.className='pron-glyph';applyTone(mark,x.symbol);mark.textContent=markGlyph(x.symbol);col.append(mark)}
+  for(const x of marks.filter(x=>!VOICE_TONES.includes(x.symbol)&&x.start===i)){const mark=document.createElement('span');mark.className='pron-glyph';applyTone(mark,x.symbol,rangeToneIds(items,x.start,x.end));mark.textContent=markGlyph(x.symbol);col.append(mark)}
   const letter=document.createElement('span');letter.className='pron-char';letter.textContent=a[i];const tone=VOICE_TONE_PRIORITY.find(t=>marks.some(x=>x.symbol===t));if(tone)letter.style.color=MARK_STYLE[tone].color;
-  const nonVoice=marks.find(x=>!VOICE_TONES.includes(x.symbol));if(nonVoice)letter.style.borderBottom='2px solid '+MARK_STYLE[nonVoice.symbol].color;col.append(letter);wrap.append(col)
+  const markColors=[...new Set(marks.filter(x=>!isTone(x.symbol)).map(x=>underlineColor(x.symbol,tone)))];if(markColors.length){letter.style.backgroundImage='linear-gradient(90deg,'+markColors.map((c,i)=>c+' '+100*i/markColors.length+'% '+100*(i+1)/markColors.length+'%').join(',')+')';letter.style.backgroundSize='100% 2px';letter.style.backgroundPosition='bottom';letter.style.backgroundRepeat='no-repeat';letter.style.paddingBottom='2px'}if(settings.displaySettings.showToneNames&&tone&&items.some(x=>x.symbol===tone&&x.start===i)){const label=document.createElement('small');label.className='pron-tone-name';label.textContent=VOICE_TONE_NAMES[tone];col.append(label)}col.append(letter);wrap.append(col)
  }return wrap;
 }
 function peMap(oldText,newText){
@@ -2536,7 +2542,7 @@ $('library-restore-file').addEventListener('change',async e=>{
   if(!confirm(imported.length+'曲と設定を復元します。現在の曲一覧と設定を置き換えます。先に必要なJSONバックアップを保存してください。続けますか？'))return;
   const oldSongs=songs,oldSettings=settings;songs=imported;settings=loaded.settings;
   if(!persistSongs()){songs=oldSongs;settings=oldSettings;throw Error('Save failed')}
-  currentSongId=null;history=[];refreshToneUI();renderLibrary();refreshStorageStatus();toast('曲一覧と設定を復元しました');
+  currentSongId=null;history=[];showView('library');refreshToneUI();renderLibrary();refreshStorageStatus();toast('曲一覧と設定を復元しました');
  }catch(err){console.error(err);alert('読み込みに失敗しました。UtaBloomまたは旧UtaNoteのバックアップJSONを選択してください。')}
  finally{e.target.value=''}
 });
@@ -2565,7 +2571,7 @@ function renderToneSettings(){
   actions.append(up,down,toneButton('編集',()=>openToneEditor(t.id)),toneButton(t.hidden?'再表示':'非表示',()=>updateToneSettings(()=>{t.hidden=!t.hidden})),toneButton('削除',()=>deleteTone(t.id)));row.append(actions);root.append(row);
  });
 }
-function refreshToneUI(){syncToneDictionary();renderTonePalettes();renderToneSettings();if(lastView==='editor')render();else if(lastView==='reader')renderReader();if(pe)drawPE()}
+function refreshToneUI(){syncToneDictionary();renderTonePalettes();renderToneSettings();renderDisplaySettings();document.querySelectorAll('[data-symbol]').forEach(b=>applyTone(b,b.dataset.symbol));if(lastView==='editor')render();else if(lastView==='reader')renderReader();if(pe)drawPE()}
 function updateToneSettings(fn){
  flushNoteDrafts(false);const before=JSON.parse(JSON.stringify(settings));fn();
  if(!persistSongs()){settings=before;refreshToneUI();toast('設定の保存に失敗しました');return false}
@@ -2577,14 +2583,37 @@ function openToneEditor(id){
  const t=settings.toneLibrary.find(x=>x.id===id);toneEditId=t?.id??null;$('tone-editor-title').textContent=t?'声色を編集':'声色を追加';$('tone-name').value=t?.name??'';$('tone-color').value=t?.color??'#53515e';$('tone-description').value=t?.description??'';$('tone-form-error').textContent='';updateToneWarning();$('tone-editor-dialog').showModal()
 }
 function updateToneWarning(){$('tone-color-warning').textContent=colorWarning($('tone-color').value)?'明るい背景では読みにくい可能性があります。':''}
+let pendingToneDelete=null;
 function deleteTone(id){
  const t=settings.toneLibrary.find(x=>x.id===id);if(!t)return;flushNoteDrafts(false);
  const book=encodeBook(songs,settings),count=V315.countToneSongs(book.songs,id);
- if(count){toast('この声色は '+count+' 曲で使用中です。置換・解除の確認画面は次の工程です。非表示を利用できます。');return}
- if(!confirm('「'+t.name+'」を削除しますか？'))return;
- // Undo must never resurrect a deleted dictionary reference.
- if(updateToneSettings(()=>{settings.toneLibrary=settings.toneLibrary.filter(x=>x.id!==id)})){history=[];if(lastView==='editor')render()}
+ if(!count){if(!confirm('「'+t.name+'」を削除しますか？'))return;return commitToneRemoval(id,null)}
+ pendingToneDelete=id;$('tone-delete-info').textContent='「'+t.name+'」は '+count+' 曲で使用されています。';$('tone-delete-choice').value='hide';
+ const list=$('tone-replacement');list.replaceChildren();for(const other of settings.toneLibrary.filter(x=>x.id!==id)){const o=document.createElement('option');o.value=other.id;o.textContent=other.name+(other.hidden?'（非表示）':'');list.append(o)}
+ $('tone-delete-choice').querySelector('[value=replace]').disabled=!list.options.length;$('tone-replacement-row').hidden=true;$('tone-delete-error').textContent='';$('tone-delete-dialog').showModal();
 }
+function commitToneRemoval(id,replacement){
+ const beforeSongs=songs,beforeSettings=settings;
+ try{
+  const book=encodeBook(songs,settings);
+  book.songs=V315.replaceToneReferences(book.songs,id,replacement);
+  book.toneLibrary=book.toneLibrary.filter(t=>t.id!==id);
+  const loaded=decodeBook(book);songs=loaded.songs;settings=loaded.settings;
+  if(!persistSongs())throw Error('Save failed');
+ }catch(e){songs=beforeSongs;settings=beforeSettings;toast('削除できませんでした。変更前の状態を維持しています。');return false}
+ // Undo snapshots may contain deleted IDs. Clear them after a destructive dictionary update.
+ syncToneDictionary();const active=songs.find(x=>x.id===currentSongId);if(active)data=validData(active.content);history=[];editingMark=null;refreshToneUI();renderLibrary();return true;
+}
+$('tone-delete-choice').addEventListener('change',()=>{$('tone-replacement-row').hidden=$('tone-delete-choice').value!=='replace'});
+$('tone-delete-cancel').addEventListener('click',()=>$('tone-delete-dialog').close());
+$('tone-delete-form').addEventListener('submit',e=>{
+ e.preventDefault();const id=pendingToneDelete,t=settings.toneLibrary.find(x=>x.id===id);if(!t)return;
+ const choice=$('tone-delete-choice').value;let ok=false;
+ if(choice==='hide')ok=updateToneSettings(()=>{t.hidden=true});
+ else {const replacement=choice==='replace'?$('tone-replacement').value:null;if(choice==='replace'&&(!replacement||replacement===id||!settings.toneLibrary.some(x=>x.id===replacement)))return;
+  if(!confirm('この操作はすべての曲に反映され、元に戻せません。続けますか？'))return;ok=commitToneRemoval(id,replacement)}
+ if(ok){$('tone-delete-dialog').close();toast(choice==='hide'?'声色を非表示にしました':'声色を削除しました')}else $('tone-delete-error').textContent='保存できませんでした。';
+});
 $('tone-form').addEventListener('submit',e=>{
  e.preventDefault();const name=$('tone-name').value.trim(),color=$('tone-color').value,description=$('tone-description').value;
  if(!name||!V315.isColor(color)){$('tone-form-error').textContent='名称と色を入力してください。';return}
@@ -2594,10 +2623,29 @@ $('tone-form').addEventListener('submit',e=>{
 });
 $('tone-color').addEventListener('input',updateToneWarning);$('tone-cancel').addEventListener('click',()=>$('tone-editor-dialog').close());
 $('tone-add-setting').addEventListener('click',()=>openToneEditor(null));$('settings-backup').addEventListener('click',downloadSongbook);
-$('nav-settings').addEventListener('click',()=>{if(lastView==='settings')return;settingsReturn=lastView;showView('settings');renderToneSettings()});
+$('nav-settings').addEventListener('click',()=>{if(lastView==='settings')return;settingsReturn=lastView;showView('settings');renderToneSettings();renderDisplaySettings()});
 $('settings-back').addEventListener('click',()=>{showView(settingsReturn);if(settingsReturn==='editor')render();else if(settingsReturn==='reader')renderReader();else if(settingsReturn==='library')renderLibrary()});
 
-renderTonePalettes();if(needsMigration&&!persistSongs())storageBlocked=true;
+
+const markNames={'↗':'しゃくり','↘':'フォール','↻':'ヒーカップ','━':'ロングトーン','〰':'ビブラート','♪↑':'音程注意（上）','♪↓':'音程注意（下）','・':'アクセント','＜':'だんだん強く','＞':'だんだん弱く','breath':'ブレス','small-breath':'小ブレス','separator':'区切り'};
+function renderDisplaySettings(){
+ const ms=settings.markSettings;$('mark-color-mode').value=ms.mode;$('mark-base-color').value=ms.baseColor;$('show-tone-names').checked=settings.displaySettings.showToneNames;
+ const root=$('individual-mark-colors');root.replaceChildren();root.hidden=ms.mode!=='individual';
+ if(!root.hidden)for(const [id,name] of Object.entries(markNames)){
+  const label=document.createElement('label'),text=document.createElement('span'),input=document.createElement('input');text.textContent=(FIXED_MARKS.includes(id)?markGlyph(id):pointGlyph(id))+' '+name;input.type='color';input.value=ms.colors[id]??ms.baseColor;input.setAttribute('aria-label',name+'の色');input.addEventListener('change',()=>updateToneSettings(()=>{settings.markSettings.colors[id]=input.value}));label.append(text,input);root.append(label)
+ }
+ $('mark-color-warning').textContent=colorWarning(ms.baseColor)||ms.mode==='individual'&&Object.values(ms.colors).some(colorWarning)?'明るい背景では読みにくい色が含まれています。':'';
+ const preview=$('mark-preview');preview.replaceChildren();const tones=visibleTones().slice(0,2),samples=[['↗','花',tones[0]?.id],['〰','が',tones[0]?.id],['♪↑','咲',tones[1]?.id],['↘','く',null]];
+ for(const [id,ch,tone] of samples){const unit=document.createElement('span');unit.className='tone-preview-unit';const mark=document.createElement('b');mark.textContent=markGlyph(id);mark.style.color=markDisplayColor(id,[tone??null]);const letter=document.createElement('strong');letter.textContent=ch;letter.style.color=MARK_STYLE[tone]?.color??'inherit';letter.style.borderBottom='3px solid '+underlineColor(id,tone);if(settings.displaySettings.showToneNames&&tone){const label=document.createElement('small');label.textContent=VOICE_TONE_NAMES[tone];unit.append(label)}unit.append(mark,letter);preview.append(unit)}
+}
+$('mark-color-mode').addEventListener('change',e=>updateToneSettings(()=>{settings.markSettings.mode=e.target.value}));
+$('mark-base-color').addEventListener('change',e=>updateToneSettings(()=>{settings.markSettings.baseColor=e.target.value}));
+$('show-tone-names').addEventListener('change',e=>updateToneSettings(()=>{settings.displaySettings.showToneNames=e.target.checked}));
+$('mark-color-reset').addEventListener('click',()=>{if(confirm('歌唱記号の配色を初期化しますか？'))updateToneSettings(()=>{settings.markSettings=V315.defaults().markSettings})});
+$('display-reset').addEventListener('click',()=>{if(confirm('表示設定を初期化しますか？'))updateToneSettings(()=>{settings.displaySettings=V315.defaults().displaySettings})});
+$('settings-restore').addEventListener('click',()=>$('library-restore-file').click());
+
+renderTonePalettes();renderDisplaySettings();document.querySelectorAll('[data-symbol]').forEach(b=>applyTone(b,b.dataset.symbol));if(needsMigration&&!persistSongs())storageBlocked=true;
 render();renderLibrary();showView('library');refreshStorageStatus();setQuickClickStatus('準備完了：ボタンを押すと保存処理が始まります');
 // Recompute visual line breaks when the browser width changes (e.g., phone rotation).
 let lyricWidth=0;
