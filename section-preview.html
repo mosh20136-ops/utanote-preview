@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.15</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.16</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -529,7 +529,7 @@
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
 #tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#individual-mark-colors label{display:flex;justify-content:space-between;max-width:320px;border-bottom:1px solid #eee}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
 
-/* v3.15.0-dev.15: palette category colors are independent of saved annotation colors. */
+/* v3.15.0-dev.16: palette category colors are independent of saved annotation colors. */
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="↗"],[data-tone="↘"],[data-tone="↻"]){--category-ink:#6949bd;--category-bg:#f2edff;--category-line:#dcd1fa}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="━"],[data-tone="〰"],[data-tone="♪↑"],[data-tone="♪↓"]){--category-ink:#2e68b2;--category-bg:#edf4ff;--category-line:#d0e1fb}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="・"],[data-tone="＜"],[data-tone="＞"]){--category-ink:#ad4f92;--category-bg:#fff0f5;--category-line:#f2d2df}
@@ -650,11 +650,20 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 #selection-inspector-dialog .selection-annotations{flex-direction:column;gap:7px}
 #selection-inspector-dialog .scoped-annotation{width:100%;max-width:100%;box-sizing:border-box}
 @media(max-width:600px){#selection-inspector-open{min-height:40px}}
+/* Keep pronunciation entry out of the sticky palette flow. */
+#quick-pron-dialog{width:min(480px,calc(100vw - 28px));max-height:70dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #ded4ef;border-radius:20px;padding:16px;color:#302844;background:white;box-shadow:0 16px 48px #30284430}
+#quick-pron-dialog::backdrop{background:#30284466}
+#quick-pron-close{border:1px solid #ded7ef;border-radius:10px;background:#faf8ff;color:#6755ac;padding:8px 12px;font-size:12px;font-weight:750}
+.quick-pron-target{margin:12px 0;padding:10px 12px;border-radius:12px;background:#edf4ff;color:#304e82;font-size:20px;font-weight:650;overflow-wrap:anywhere}
+#quick-pron-dialog .quick-pron-form{padding:8px 0 0;box-sizing:border-box;gap:9px}
+#quick-pron-dialog .quick-pron-form label{width:100%}
+#quick-pron-dialog .quick-pron-form input{min-width:0;font-size:16px}
+#quick-pron-dialog .quick-pron-form button{min-height:42px}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.15</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.16</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
@@ -796,11 +805,7 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
       </div>
     </div>
     <button type="button" class="quick-pron-toggle" id="quick-pron-toggle" aria-pressed="false" title="発音の注釈を入力">あ 発音</button>
-    <div class="quick-pron-form" id="quick-pron-form" hidden>
-      <label for="quick-pron-input">選択した歌詞の発音</label>
-      <input id="quick-pron-input" type="text" maxlength="80" placeholder="例：あす／英語の読み／母音の注意" autocomplete="off">
-      <button type="button" id="quick-pron-save">注釈を保存</button>
-    </div>
+    
     <div class="quick-memo-form" id="quick-memo-form" hidden>
       <label for="quick-memo-input">✎ 選択した歌詞の解釈</label>
       <textarea id="quick-memo-input" rows="2" maxlength="500" placeholder="例：夜明けの希望を感じさせるように歌う"></textarea>
@@ -870,7 +875,16 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
   <input id="import-input" type="file" accept="application/json,.json" hidden>
   </section>
 </main>
-<dialog id="selection-inspector-dialog" aria-labelledby="selection-inspector-title"><div class="inspector-dialog-head"><h3 id="selection-inspector-title">選択中の注釈</h3><button type="button" id="selection-inspector-close">閉じる</button></div><div id="selection-inspector" class="selection-inspector"><div id="selection-annotations" class="selection-annotations"></div></div></dialog>
+<dialog id="quick-pron-dialog" aria-labelledby="quick-pron-title">
+ <div class="inspector-dialog-head"><h3 id="quick-pron-title">発音注釈</h3><button type="button" id="quick-pron-close">閉じる</button></div>
+ <div id="quick-pron-target" class="quick-pron-target" aria-label="選択中の歌詞"></div>
+ <div class="quick-pron-form" id="quick-pron-form">
+   <label for="quick-pron-input">選択した歌詞の発音</label>
+   <input id="quick-pron-input" type="text" maxlength="80" placeholder="例：あす／英語の読み／母音の注意" autocomplete="off">
+   <button type="button" id="quick-pron-save">注釈を保存</button>
+ </div>
+ </dialog>
+ <dialog id="selection-inspector-dialog" aria-labelledby="selection-inspector-title"><div class="inspector-dialog-head"><h3 id="selection-inspector-title">選択中の注釈</h3><button type="button" id="selection-inspector-close">閉じる</button></div><div id="selection-inspector" class="selection-inspector"><div id="selection-annotations" class="selection-annotations"></div></div></dialog>
 <section id="quick-edit" class="quick-edit" role="dialog" aria-modal="false" aria-label="歌詞上の注釈を編集" hidden>
   <div class="quick-edit-head"><div><small>この場所の注釈</small><strong id="quick-edit-title">注釈を編集</strong></div><button type="button" id="quick-edit-close" class="quick-edit-close" aria-label="閉じる">×</button></div>
   <div id="quick-edit-body" class="quick-edit-body"></div>
@@ -1853,7 +1867,7 @@ function renderToolbar(){
  $('quick-palette').hidden=sectionEditActive;
  $('quick-buttons').hidden=mode!=='marks';
  $('quick-pron-toggle').hidden=mode!=='marks';
- $('quick-pron-form').hidden=!quickPronOpen||mode!=='marks'||insertionActive;
+ if(quickPronOpen&&(!selected()||mode!=='marks'||insertionActive||sectionEditActive)){closeQuickPron(false)}
  $('quick-memo-form').hidden=mode!=='memo';
  $('quick-pron-toggle').setAttribute('aria-pressed',String(quickPronOpen));
  const sel=selected();$('quick-context').textContent=separatorMode?'| の挿入位置をタップ':breathMode?pointGlyph(breathMode)+' の挿入位置をタップ':!sel?'① 最初の文字をタップ':!selectionDone?('始端：'+excerpt(sel.start,sel.end).slice(0,8)+' ／ 終端を選択'):('選択：'+excerpt(sel.start,sel.end).slice(0,14));
@@ -1970,7 +1984,7 @@ $('selection-annotations').addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b)return;
  if(b.dataset.scopeDelete){const id=b.dataset.scopeDelete;if(!confirmPEDelete(id))return;change(()=>{data.marks=data.marks.filter(m=>m.id!==id);data.prons=data.prons.filter(m=>m.id!==id);data.memos=data.memos.filter(m=>m.id!==id)});loadPronForRange();loadMemoForRange();toast('注釈を削除しました');return}
  if(b.dataset.scopeEditMark){const m=data.marks.find(x=>x.id===b.dataset.scopeEditMark);if(!m)return;closeSelectionInspector();start=m.start;end=m.end;selectionDone=true;editingMark=m.id;render();toast('記号を選択して変更できます');return}
- if(b.dataset.scopeEditPron){const p=data.prons.find(x=>x.id===b.dataset.scopeEditPron);if(!p)return;closeSelectionInspector();mode='marks';start=p.start;end=p.end;selectionDone=true;editingMark=null;quickPronOpen=true;loadPronForRange();render();$('quick-pron-input').focus({preventScroll:true});toast('発音注釈を変更できます');return}
+ if(b.dataset.scopeEditPron){const p=data.prons.find(x=>x.id===b.dataset.scopeEditPron);if(!p)return;closeSelectionInspector();mode='marks';start=p.start;end=p.end;selectionDone=true;editingMark=null;loadPronForRange();render();openQuickPron();return}
  if(b.dataset.scopeEditMemo){const m=data.memos.find(x=>x.id===b.dataset.scopeEditMemo);if(!m)return;closeSelectionInspector();mode='memo';start=m.start;end=m.end;selectionDone=true;editingMark=null;loadMemoForRange();render();$('quick-memo-input').focus({preventScroll:true});toast('解釈メモを変更できます')}
 });
 
@@ -2279,7 +2293,7 @@ async function savePron(textOverride=null){
  const existing=data.prons.find(p=>p.start===sel.start&&p.end===sel.end);flashRange=sel;
  discardNoteDraft('pron');
  const next=existing?await remapPE(existing,text):[];if(next===null){loadPronForRange();return}const saved=change(()=>{if(existing){existing.text=text;existing.expressions=next}else data.prons.push({...sel,text,id:newId(),expressions:[]})});pendingPron=false;els.pronInput.value=text;$('quick-pron-input').value=text;
- toast(saved?'「'+excerpt(sel.start,sel.end)+'」に発音注釈を保存しました':'画面内には反映済みですが、ブラウザ保存に失敗しました')
+ toast(saved?'「'+excerpt(sel.start,sel.end)+'」に発音注釈を保存しました':'画面内には反映済みですが、ブラウザ保存に失敗しました');return saved
 }
 function addMark(symbol){
  if(isTone(symbol)){applyBodyTone(symbol);return}
@@ -2371,9 +2385,25 @@ $('breath-toggle').addEventListener('click',()=>toggleInsertMode('breath')); $('
 $('separator-toggle').addEventListener('click',()=>toggleInsertMode('separator'));
 $('quick-breath').addEventListener('click',()=>toggleInsertMode('breath'));
 $('quick-separator').addEventListener('click',()=>toggleInsertMode('separator'));
-$('quick-pron-toggle').addEventListener('click',()=>{quickPronOpen=!quickPronOpen;renderToolbar();if(quickPronOpen){loadPronForRange();$('quick-pron-input').focus({preventScroll:true})}});
-$('quick-pron-save').addEventListener('click',()=>savePron($('quick-pron-input').value));
-$('quick-pron-input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();savePron($('quick-pron-input').value)}});
+function openQuickPron(){
+ const sel=selected();if(!sel){toast('先に歌詞をタップしてね');return}
+ loadPronForRange();$('quick-pron-target').textContent=excerpt(sel.start,sel.end);
+ quickPronOpen=true;renderToolbar();const d=$('quick-pron-dialog');if(!d.open)d.showModal();
+ $('quick-pron-input').focus({preventScroll:true});
+}
+function closeQuickPron(flush=true){
+ const d=$('quick-pron-dialog');if(flush&&d.open)flushNoteDrafts(false);
+ quickPronOpen=false;if(d.open)d.close();$('quick-pron-toggle').setAttribute('aria-pressed','false');
+}
+$('quick-pron-toggle').addEventListener('click',()=>{if(quickPronOpen)closeQuickPron();else openQuickPron()});
+$('quick-pron-close').addEventListener('click',()=>{closeQuickPron();render()});
+$('quick-pron-dialog').addEventListener('cancel',e=>{e.preventDefault();closeQuickPron();render()});
+async function saveQuickPron(){
+ const saved=await savePron($('quick-pron-input').value);
+ if(saved){const sel=selected();closeQuickPron(false);if(sel)revealSelectedCharacter(sel.end)}
+}
+$('quick-pron-save').addEventListener('click',saveQuickPron);
+$('quick-pron-input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveQuickPron()}});
 $('quick-pron-input').addEventListener('input',()=>{pendingPron=true;els.pronInput.value=$('quick-pron-input').value;scheduleNoteDraft('pron',$('quick-pron-input').value)});
 $('quick-memo-input').addEventListener('input',()=>{pendingMemo=true;els.memoInput.value=$('quick-memo-input').value;scheduleNoteDraft('memo',$('quick-memo-input').value)});
 $('quick-memo-save').addEventListener('click',()=>saveMemo($('quick-memo-input').value));
@@ -2556,7 +2586,7 @@ function submitQuickSong(e){
   setQuickClickStatus('保存処理のエラーです。表示されたエラーをお知らせください');
  }finally{btn.disabled=false}
 }
-function showView(view){flushNoteDrafts(false);closeQuickEdit();closeSelectionInspector();lastView=view;for(const name of ['library','quick','register','editor','reader','settings'])$(name+'-view').hidden=name!==view;$('guide-again').hidden=view!=='editor';$('edit-open').hidden=view!=='editor';$('nav-library').disabled=view==='library';window.scrollTo(0,0)}
+function showView(view){flushNoteDrafts(false);closeQuickEdit();closeSelectionInspector();closeQuickPron(false);lastView=view;for(const name of ['library','quick','register','editor','reader','settings'])$(name+'-view').hidden=name!==view;$('guide-again').hidden=view!=='editor';$('edit-open').hidden=view!=='editor';$('nav-library').disabled=view==='library';window.scrollTo(0,0)}
 function openForm(id=null,origin='library'){editingSongId=id;formOrigin=origin;const song=id?songs.find(s=>s.id===id):null;if(id&&!song)return;$('form-heading').textContent=song?'曲・歌詞を編集':'楽曲追加';$('form-save').textContent=song?'変更を保存 →':'楽曲を追加して編集へ →';$('song-title').value=song?.title||'';$('song-artist').value=song?.artist||'';$('song-lyrics').value=song?.content.text||'';$('register-error').textContent='';$('register-feedback').textContent='曲名だけでも追加できます。';$('register-feedback').classList.remove('is-error');['song-title','song-lyrics'].forEach(i=>$(i).removeAttribute('aria-invalid'));updatePreview();showView('register')}
 function loadSong(id){flushNoteDrafts(false);const song=songs.find(s=>s.id===id);if(!song)return null;currentSongId=id;data=validData(song.content);data.marks=normalizeEditorTones(data.marks);history=[];start=null;end=null;selectionDone=false;editingMark=null;breathMode=false;mode='marks';flashRange=null;quickPronOpen=false;sectionEditActive=false;sectionPickStart=null;sectionPickEnd=null;sectionPickPhase=0;sectionEditId=null;sectionViewVerse='all';sectionViewLabel='all';$('editor-view').querySelector('.workspace').classList.remove('section-editing');$('section-config-body').hidden=true;$('section-config-toggle').textContent='＋ セクションを設定';$('section-config-toggle').setAttribute('aria-expanded','false');return song}
 function fillKeyEditor(song){const k=normalizeKeyInfo(song.keyInfo);$('key-original').value=k.original;$('key-shift').value=String(k.shift);$('key-comment').value=k.comment;setSaveState(storageOK?'自動保存済み':'この環境では自動保存できません',!storageOK)}

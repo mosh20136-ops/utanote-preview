@@ -188,5 +188,20 @@ await run('sticky palette does not grow on selection; inspector edits on demand'
  assert.deepEqual(errors,[]);await q.close();
 });
 
+
+await run('pronunciation dialog keeps sticky palette height and selected lyric stable',async()=>{
+ const q=await browser.newPage({viewport:{width:390,height:720},hasTouch:true,isMobile:true});const errors=[];q.on('pageerror',e=>errors.push(e.message));q.on('dialog',d=>d.accept());await q.goto(url);
+ await q.locator('#nav-new').tap();await q.locator('#song-title').fill('発音位置検証');await q.locator('#song-lyrics').fill(Array.from({length:25},()=> '花が咲く声を届ける').join('\n'));await q.locator('#form-save').tap();
+ const ch=i=>q.locator('#lyrics .char[data-pos="'+i+'"]'),dlg=q.locator('#quick-pron-dialog');
+ await ch(45).scrollIntoViewIfNeeded();await q.evaluate(()=>window.scrollBy(0,-160));await ch(45).tap();
+ const geometry=()=>q.evaluate(()=>{const p=document.querySelector('#quick-palette').getBoundingClientRect(),c=document.querySelector('#lyrics .char.selected').getBoundingClientRect();return {height:p.height,top:c.top,bottom:c.bottom,paletteBottom:p.bottom,scroll:scrollY}});
+ const before=await geometry();await q.locator('#quick-pron-toggle').tap();assert.ok(await dlg.isVisible());assert.equal(await q.locator('#quick-pron-target').innerText(),await ch(45).innerText());assert.equal(await q.locator('#quick-palette #quick-pron-form').count(),0);
+ const opened=await geometry();assert.ok(Math.abs(opened.height-before.height)<=1);assert.ok(Math.abs(opened.top-before.top)<=1);assert.ok(Math.abs(opened.scroll-before.scroll)<=1);
+ await q.locator('#quick-pron-close').tap();assert.equal(await dlg.isVisible(),false);const closed=await geometry();assert.ok(Math.abs(closed.top-before.top)<=1);assert.ok(Math.abs(closed.height-before.height)<=1);
+ await q.locator('#quick-pron-toggle').tap();await q.locator('#quick-pron-input').fill('よみ');await q.locator('#quick-pron-save').tap();assert.equal(await dlg.isVisible(),false);
+ const after=await geometry();assert.ok(Math.abs(after.height-before.height)<=1);assert.ok(after.top>=after.paletteBottom-1&&after.bottom<=720+1,'selected lyric visible '+JSON.stringify(after));assert.equal((await read(q)).songs[0].content.prons[0].text,'よみ');
+ assert.deepEqual(errors,[]);await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
