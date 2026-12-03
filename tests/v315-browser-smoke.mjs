@@ -166,5 +166,27 @@ await run('tap selected lyrics to deselect, pronunciation parity and zoom safegu
  assert.deepEqual(errors,[]);await q.close();
 });
 
+
+await run('sticky palette does not grow on selection; inspector edits on demand',async()=>{
+ const q=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const errors=[];q.on('pageerror',e=>errors.push(e.message));q.on('dialog',d=>d.accept());await q.goto(url);
+ await q.locator('#nav-new').tap();await q.locator('#song-title').fill('注釈一覧検証');await q.locator('#song-lyrics').fill(Array.from({length:22},()=> '花が咲く声を届ける').join('\n'));await q.locator('#form-save').tap();
+ const ch=i=>q.locator('#lyrics .char[data-pos="'+i+'"]'),palette=q.locator('#quick-palette'),trigger=q.locator('#selection-inspector-open'),dlg=q.locator('#selection-inspector-dialog');
+ const height=()=>palette.evaluate(e=>e.getBoundingClientRect().height);
+ await ch(45).scrollIntoViewIfNeeded();await q.evaluate(()=>window.scrollBy(0,-100));
+ const h0=await height();assert.ok(await trigger.isDisabled());
+ await ch(45).tap();assert.equal(await trigger.innerText(),'注釈 0件');assert.ok(Math.abs(await height()-h0)<=1);
+ for(const symbol of ['↗','↘','↻','〰'])await q.locator('#quick-buttons [data-symbol="'+symbol+'"]').tap();
+ assert.equal(await trigger.innerText(),'注釈 4件');assert.equal(await dlg.isVisible(),false);assert.ok(Math.abs(await height()-h0)<=1);
+ await ch(45).tap();assert.equal(await trigger.innerText(),'注釈 0件');await ch(45).tap();
+ assert.equal(await trigger.innerText(),'注釈 4件');assert.equal(await dlg.isVisible(),false);assert.ok(Math.abs(await height()-h0)<=1);
+ const visible=await ch(45).evaluate(e=>{const a=e.getBoundingClientRect(),p=document.querySelector('#quick-palette').getBoundingClientRect();return a.top>=p.bottom-1&&a.bottom<=innerHeight+1});assert.ok(visible,'selected lyric visible below sticky palette');
+ await trigger.tap();assert.ok(await dlg.isVisible());assert.equal(await dlg.locator('.scoped-annotation').count(),4);
+ await dlg.locator('[data-scope-change-symbol]').first().selectOption('━');assert.ok((await read(q)).songs[0].content.marks.some(m=>m.symbol==='━'&&m.start===45));
+ await dlg.locator('[data-scope-delete]').first().tap();assert.equal(await dlg.locator('.scoped-annotation').count(),3);
+ await q.locator('#selection-inspector-close').tap();assert.equal(await dlg.isVisible(),false);assert.equal(await trigger.innerText(),'注釈 3件');assert.ok(Math.abs(await height()-h0)<=1);
+ await q.locator('#quick-palette [data-mode="memo"]').tap();assert.ok(await trigger.isDisabled());assert.equal(await dlg.isVisible(),false);
+ assert.deepEqual(errors,[]);await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
