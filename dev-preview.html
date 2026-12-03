@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.12</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.13</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -529,7 +529,7 @@
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
 #tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#individual-mark-colors label{display:flex;justify-content:space-between;max-width:320px;border-bottom:1px solid #eee}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
 
-/* v3.15.0-dev.12: palette category colors are independent of saved annotation colors. */
+/* v3.15.0-dev.13: palette category colors are independent of saved annotation colors. */
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="↗"],[data-tone="↘"],[data-tone="↻"]){--category-ink:#6949bd;--category-bg:#f2edff;--category-line:#dcd1fa}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="━"],[data-tone="〰"],[data-tone="♪↑"],[data-tone="♪↓"]){--category-ink:#2e68b2;--category-bg:#edf4ff;--category-line:#d0e1fb}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="・"],[data-tone="＜"],[data-tone="＞"]){--category-ink:#ad4f92;--category-bg:#fff0f5;--category-line:#f2d2df}
@@ -626,11 +626,26 @@
 .quick-mode-switch{max-width:100%;flex-shrink:0}
 .quick-mode-switch button{padding:7px 9px;font-size:11px}
 @media(max-width:380px){.quick-palette-head .quick-context{flex-basis:100%}}
+
+/* Prevent accidental double-tap zoom on touch controls; pinch-to-zoom remains available. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-action:manipulation}
+.quick-selection-controls{display:flex;align-items:center;gap:6px;flex:1 1 160px;min-width:0}
+.quick-selection-controls .quick-context{flex:1 1 0;min-width:0;width:auto;max-width:none}
+#quick-clear-selection,#pe-clear-selection{flex:none;white-space:nowrap;border:1px solid #ded7ef;border-radius:10px;background:#faf8ff;color:#6755ac;padding:7px 9px;min-height:34px;font-size:11px;font-weight:750}
+#quick-clear-selection:disabled,#pe-clear-selection:disabled{opacity:.45}
+.pe-selection-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pe-selection-controls p{flex:1;min-width:0}
+@media(max-width:600px),(pointer:coarse){
+ input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([type=hidden]),textarea,select{font-size:16px!important}
+ #quick-clear-selection,#pe-clear-selection{min-height:44px}
+}
+@media(max-width:600px){.quick-selection-controls{flex-basis:100%}.quick-mode-switch{margin-left:auto}}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.12</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.13</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
@@ -730,7 +745,7 @@
   </section>
   <section class="tutorial" id="tutorial" aria-live="polite" hidden><div class="tutorial-top"><strong id="tutorial-title">1 / 3　歌詞を選択</strong><button type="button" class="link-btn" id="skip-tutorial">スキップ ×</button></div><p id="tutorial-detail">最初と最後の文字を順にタップ。途中の文字は自動で選択されます。1文字だけなら1回タップでOK。</p><div class="tour-bottom"><span class="dots"><i class="dot active"></i><i class="dot"></i><i class="dot"></i></span><span style="font-size:10px;color:#85749a">実際に操作して進めよう</span></div></section>
   <div class="quick-palette" id="quick-palette" aria-label="歌詞を見ながら記号を付ける簡易パレット">
-    <div class="quick-palette-head"><span class="quick-context" id="quick-context">① 最初の文字をタップ</span><div class="mode-switch quick-mode-switch" role="group" aria-label="追従パレットの編集モード"><button type="button" data-mode="marks" aria-pressed="true">♫ 歌唱記号</button><button type="button" data-mode="memo" aria-pressed="false">✎ 解釈メモ</button></div></div>
+    <div class="quick-palette-head"><div class="quick-selection-controls"><span class="quick-context" id="quick-context" aria-live="polite">① 最初の文字をタップ</span><button type="button" id="quick-clear-selection" class="mini-btn" aria-label="選択範囲を解除" disabled>選択解除</button></div><div class="mode-switch quick-mode-switch" role="group" aria-label="追従パレットの編集モード"><button type="button" data-mode="marks" aria-pressed="true">♫ 歌唱記号</button><button type="button" data-mode="memo" aria-pressed="false">✎ 解釈メモ</button></div></div>
     <div class="quick-buttons" id="quick-buttons" aria-label="グループ別の歌唱記号">
       <div class="quick-symbol-group" role="group" aria-label="抑揚">
         <span class="quick-symbol-group-name" aria-hidden="true">抑揚</span>
@@ -851,7 +866,7 @@
   <div id="quick-edit-body" class="quick-edit-body"></div>
   <div class="quick-edit-footer">記号のボタンで変更。発音・解釈は入力後に「保存」を押します。</div>
 </section>
-<dialog id="pron-expr-dialog" aria-label="発音注釈の歌唱表現"><h3>発音注釈の歌唱表現</h3><p id="pe-context"></p><div class="pe-row"><label for="pe-text">発音注釈</label><input id="pe-text" type="text" maxlength="80" autocomplete="off" style="min-width:100px;flex:1"><button type="button" id="pe-text-change">変更を反映</button></div><div class="pe-row" id="pe-mode"></div><div class="pe-row" id="pe-letters"></div><p id="pe-selection"></p><div class="pe-row" id="pe-palette"></div><div id="pe-list"></div><div id="pe-inherit"></div><div class="pe-row"><button type="button" id="pe-cancel">キャンセル</button><button type="button" class="pe-save" id="pe-save">保存する</button></div></dialog>
+<dialog id="pron-expr-dialog" aria-label="発音注釈の歌唱表現"><h3>発音注釈の歌唱表現</h3><p id="pe-context"></p><div class="pe-row"><label for="pe-text">発音注釈</label><input id="pe-text" type="text" maxlength="80" autocomplete="off" style="min-width:100px;flex:1"><button type="button" id="pe-text-change">変更を反映</button></div><div class="pe-row" id="pe-mode"></div><div class="pe-row" id="pe-letters"></div><div class="pe-selection-controls"><p id="pe-selection" aria-live="polite"></p><button type="button" id="pe-clear-selection" aria-label="発音注釈の選択範囲を解除" disabled>選択解除</button></div><div class="pe-row" id="pe-palette"></div><div id="pe-list"></div><div id="pe-inherit"></div><div class="pe-row"><button type="button" id="pe-cancel">キャンセル</button><button type="button" class="pe-save" id="pe-save">保存する</button></div></dialog>
 <dialog id="pe-choice-dialog" aria-labelledby="pe-choice-title"><h3 id="pe-choice-title"></h3><div id="pe-choice-body"></div><div id="pe-choice-actions" class="pe-row"></div></dialog>
 <div id="toast" class="toast" aria-live="polite" role="status"></div>
 <script>
@@ -1277,7 +1292,7 @@ function displayMarks(raw){
 }
 function escapeAttr(v){return String(v).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))}
 function choose(i){if(breathMode||separatorMode)return;flushNoteDrafts(false);closeQuickEdit();if(start===null||selectionDone){start=i;end=i;selectionDone=false;editingMark=null}else{end=i;selectionDone=true;if(guideVisible&&guideStep===0){guideStep=1;updateGuide()}}loadMemoForRange();loadPronForRange();render()}
-function clearSelection(){flushNoteDrafts(false);closeQuickEdit();start=null;end=null;selectionDone=false;editingMark=null;els.memoInput.value='';$('quick-memo-input').value='';els.pronInput.value='';$('quick-pron-input').value='';pendingMemo=false;pendingPron=false;render()}
+function clearSelection(){flushNoteDrafts(false);closeQuickEdit();start=null;end=null;selectionDone=false;editingMark=null;flashRange=null;breathMode=false;separatorMode=false;quickPronOpen=false;els.memoInput.value='';$('quick-memo-input').value='';els.pronInput.value='';$('quick-pron-input').value='';pendingMemo=false;pendingPron=false;render()}
 
 function sectionPickRange(){
  if(sectionPickStart===null)return null;
@@ -1830,7 +1845,7 @@ function renderToolbar(){
  $('quick-pron-form').hidden=!quickPronOpen||mode!=='marks'||insertionActive;
  $('quick-memo-form').hidden=mode!=='memo';
  $('quick-pron-toggle').setAttribute('aria-pressed',String(quickPronOpen));
- const sel=selected();$('quick-context').textContent=separatorMode?'| の挿入位置をタップ':breathMode?pointGlyph(breathMode)+' の挿入位置をタップ':!sel?'① 最初の文字をタップ':!selectionDone?'② 最後の文字をタップ':('選択：'+excerpt(sel.start,sel.end).slice(0,14));
+ const sel=selected();$('quick-clear-selection').disabled=!sel&&!insertionActive;$('quick-clear-selection').textContent=insertionActive?'挿入終了':'選択解除';$('quick-context').textContent=separatorMode?'| の挿入位置をタップ':breathMode?pointGlyph(breathMode)+' の挿入位置をタップ':!sel?'① 最初の文字をタップ':!selectionDone?('始端：'+excerpt(sel.start,sel.end).slice(0,8)+' ／ 終端を選択'):('選択：'+excerpt(sel.start,sel.end).slice(0,14));
  // In memo mode the sticky editor replaces the duplicate bottom editor.
  $('editor-panel').hidden=mode==='memo'||sectionEditActive;
  document.querySelector('.selection-bar').hidden=sectionEditActive;
@@ -1941,8 +1956,8 @@ $('selection-annotations').addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b)return;
  if(b.dataset.scopeDelete){const id=b.dataset.scopeDelete;if(!confirmPEDelete(id))return;change(()=>{data.marks=data.marks.filter(m=>m.id!==id);data.prons=data.prons.filter(m=>m.id!==id);data.memos=data.memos.filter(m=>m.id!==id)});loadPronForRange();loadMemoForRange();toast('注釈を削除しました');return}
  if(b.dataset.scopeEditMark){const m=data.marks.find(x=>x.id===b.dataset.scopeEditMark);if(!m)return;start=m.start;end=m.end;selectionDone=true;editingMark=m.id;render();toast('記号を選択して変更できます');return}
- if(b.dataset.scopeEditPron){const p=data.prons.find(x=>x.id===b.dataset.scopeEditPron);if(!p)return;mode='marks';start=p.start;end=p.end;selectionDone=true;editingMark=null;quickPronOpen=true;loadPronForRange();render();$('quick-pron-input').focus();toast('発音注釈を変更できます');return}
- if(b.dataset.scopeEditMemo){const m=data.memos.find(x=>x.id===b.dataset.scopeEditMemo);if(!m)return;mode='memo';start=m.start;end=m.end;selectionDone=true;editingMark=null;loadMemoForRange();render();$('memo-input').focus();toast('解釈メモを変更できます')}
+ if(b.dataset.scopeEditPron){const p=data.prons.find(x=>x.id===b.dataset.scopeEditPron);if(!p)return;mode='marks';start=p.start;end=p.end;selectionDone=true;editingMark=null;quickPronOpen=true;loadPronForRange();render();$('quick-pron-input').focus({preventScroll:true});toast('発音注釈を変更できます');return}
+ if(b.dataset.scopeEditMemo){const m=data.memos.find(x=>x.id===b.dataset.scopeEditMemo);if(!m)return;mode='memo';start=m.start;end=m.end;selectionDone=true;editingMark=null;loadMemoForRange();render();$('quick-memo-input').focus({preventScroll:true});toast('解釈メモを変更できます')}
 });
 
 
@@ -2204,6 +2219,7 @@ function openPE(id){flushNoteDrafts(false);closeQuickEdit();const p=data.prons.f
 function samePE(x,y){return x.kind===y.kind&&(x.kind==='mark'?x.symbol===y.symbol&&x.start===y.start&&x.end===y.end:x.pos===y.pos)}
 function dirtyPE(){pe.inherit=null;$('pe-inherit').replaceChildren()}
 function addPE(x){mergePEItem(pe.items,{...x,id:newId()});dirtyPE()}
+$('pe-clear-selection').addEventListener('click',()=>{if(!pe)return;pe.mode='mark';pe.start=null;pe.end=null;pe.done=false;pe.editId=null;drawPE()});
 function drawPE(){
  const d=pe,p=data.prons.find(x=>x.id===d.id);if(!p)return;const a=Array.from(d.text),m=$('pe-mode'),l=$('pe-letters'),palette=$('pe-palette'),list=$('pe-list');m.replaceChildren();l.replaceChildren();palette.replaceChildren();list.replaceChildren();
  for(const [kind,label] of [['mark','歌唱記号・声色'],['breath','∨ ブレス'],['small-breath','˅ 小ブレス'],['separator','| 区切り']]){const b=peButton(label,()=>{d.mode=kind;d.start=null;d.end=null;d.done=false;d.editId=null;drawPE()});if(kind!=='mark')b.dataset.category='phrasing';b.setAttribute('aria-pressed',String(d.mode===kind));m.append(b)}
@@ -2212,6 +2228,7 @@ function drawPE(){
   if(i===a.length)break;const col=document.createElement('span');col.style.display='inline-flex';col.style.flexDirection='column';const glyph=document.createElement('small');glyph.style.textAlign='center';glyph.textContent=d.items.filter(x=>x.kind==='mark'&&x.start<=i&&x.end>=i) .map(x=>markGlyph(x.symbol)).join(' ');col.append(glyph);
   const b=peButton(a[i],()=>{if(d.mode!=='mark')return;if(d.start===null||d.done){d.start=i;d.end=i;d.done=false;d.editId=null}else{d.end=i;d.done=true}drawPE()},'pe-letter');b.disabled=d.mode!=='mark';b.setAttribute('aria-pressed',String(d.start!==null&&i>=Math.min(d.start,d.end)&&i<=Math.max(d.start,d.end)));col.append(b);l.append(col)
  }
+ $('pe-clear-selection').disabled=d.mode==='mark'&&d.start===null;$('pe-clear-selection').textContent=d.mode==='mark'?'選択解除':'挿入終了';
  $('pe-selection').textContent=d.mode==='mark'?(d.start===null?'開始文字をタップ。1文字ならそのまま記号を選択、範囲なら終了文字もタップ。':'選択：'+a.slice(Math.min(d.start,d.end),Math.max(d.start,d.end)+1).join('')+(d.editId?' ／ 変更する記号を選択':'')):'＋を押して直前・文字間・直後に設定。もう一度押すと解除。';
  if(d.mode==='mark')for(const symbol of [...QUICK_SYMBOLS,...visibleTones().map(t=>t.id),...(d.editId?d.items.filter(x=>x.id===d.editId&&isTone(x.symbol)&&!visibleTones().some(t=>t.id===x.symbol)).map(x=>x.symbol):[])]){const b=peButton(VOICE_TONE_NAMES[symbol]||markGlyph(symbol),()=>{const st=Math.min(d.start,d.end),en=Math.max(d.start,d.end);if(d.editId){const old=d.items.find(y=>y.id===d.editId);if(old&&isTone(old.symbol)!==isTone(symbol)){toast('歌唱記号と声色は別々に設定してください');return}d.items=d.items.filter(y=>y.id!==d.editId);d.editId=null}if(symbol==='・'){for(let i=st;i<=en;i++)addPE({kind:'mark',symbol,start:i,end:i})}else addPE({kind:'mark',symbol,start:st,end:en});d.done=true;drawPE()});applyTone(b,symbol);b.disabled=d.start===null;palette.append(b)}
  if(d.mode==='mark'){const clear=peButton('声色を解除',()=>{const st=Math.min(d.start,d.end),en=Math.max(d.start,d.end);d.items=replaceEditorTone(d.items,{start:st,end:en},null,true);d.editId=null;dirtyPE();drawPE()});clear.disabled=d.start===null;palette.append(clear,peButton('＋ 声色を追加',()=>openToneEditor(null)))}
@@ -2342,7 +2359,7 @@ $('breath-toggle').addEventListener('click',()=>toggleInsertMode('breath')); $('
 $('separator-toggle').addEventListener('click',()=>toggleInsertMode('separator'));
 $('quick-breath').addEventListener('click',()=>toggleInsertMode('breath'));
 $('quick-separator').addEventListener('click',()=>toggleInsertMode('separator'));
-$('quick-pron-toggle').addEventListener('click',()=>{quickPronOpen=!quickPronOpen;renderToolbar();if(quickPronOpen){loadPronForRange();$('quick-pron-input').focus()}});
+$('quick-pron-toggle').addEventListener('click',()=>{quickPronOpen=!quickPronOpen;renderToolbar();if(quickPronOpen){loadPronForRange();$('quick-pron-input').focus({preventScroll:true})}});
 $('quick-pron-save').addEventListener('click',()=>savePron($('quick-pron-input').value));
 $('quick-pron-input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();savePron($('quick-pron-input').value)}});
 $('quick-pron-input').addEventListener('input',()=>{pendingPron=true;els.pronInput.value=$('quick-pron-input').value;scheduleNoteDraft('pron',$('quick-pron-input').value)});
@@ -2351,7 +2368,7 @@ $('quick-memo-save').addEventListener('click',()=>saveMemo($('quick-memo-input')
 $('quick-memo-input').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();saveMemo($('quick-memo-input').value)}});
 $('pron-save').addEventListener('click',()=>savePron());
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
-$('clear').addEventListener('click',clearSelection);$('memo-save').addEventListener('click',saveMemo);$('memo-clear').addEventListener('click',()=>els.memoInput.value='');
+$('clear').addEventListener('click',clearSelection);$('quick-clear-selection').addEventListener('click',clearSelection);$('memo-save').addEventListener('click',saveMemo);$('memo-clear').addEventListener('click',()=>els.memoInput.value='');
 els.list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pronExpr){openPE(b.dataset.pronExpr);return}if(b.dataset.start!==undefined){selectRange(Number(b.dataset.start),Number(b.dataset.end));return}if(b.dataset.editId){const item=data.marks.find(m=>m.id===b.dataset.editId);if(item){start=item.start;end=item.end;selectionDone=true;editingMark=item.id;render();document.getElementById('editor-panel').scrollIntoView({behavior:'smooth',block:'center'});toast('下の記号を選ぶと変更できます')}return}if(b.dataset.delBreath){change(()=>{data.breaths=data.breaths.filter(x=>x.id!==b.dataset.delBreath)});toast('ブレスを削除しました');return}if(b.dataset.delSeparator){change(()=>{data.separators=data.separators.filter(x=>x.id!==b.dataset.delSeparator)});toast('区切りを削除しました');return}if(b.dataset.delMark){change(()=>{data.marks=data.marks.filter(m=>m.id!==b.dataset.delMark)});editingMark=null;toast('記号を削除しました');return}if(b.dataset.editPron){const item=data.prons.find(p=>p.id===b.dataset.editPron);if(item){start=item.start;end=item.end;selectionDone=true;editingMark=null;render();els.pronInput.value=item.text;$('pron-input').scrollIntoView({behavior:'smooth',block:'center'});toast('発音注釈を編集できます')}return}if(b.dataset.delPron){if(!confirmPEDelete(b.dataset.delPron))return;change(()=>{data.prons=data.prons.filter(p=>p.id!==b.dataset.delPron)});loadPronForRange();toast('発音注釈を削除しました');return}if(b.dataset.editNote){const item=data.memos.find(m=>m.id===b.dataset.editNote);if(item){start=item.start;end=item.end;selectionDone=true;els.memoInput.value=item.text;render();$('memo-input').scrollIntoView({behavior:'smooth',block:'center'})}return}if(b.dataset.delNote){change(()=>{data.memos=data.memos.filter(m=>m.id!==b.dataset.delNote)});toast('メモを削除しました')}});
 $('undo').addEventListener('click',()=>{if(!history.length)return;data=JSON.parse(history.pop());save();clearSelection();toast('ひとつ前の状態に戻しました')});
 $('reset').addEventListener('click',()=>{if(!confirm('この曲の歌唱記号・ブレス・区切り・発音注釈・解釈メモをすべて削除しますか？ 歌詞は残ります。'))return;change(()=>{data={...data,marks:[],memos:[],prons:[],breaths:[],separators:[]}});clearSelection();toast('注釈を削除しました')});
