@@ -14,7 +14,7 @@ await run('initial page and settings',async()=>{await click('#nav-settings');ass
 await run('custom tone registration and persistence',async()=>{await click('#tone-add-setting');await p.locator('#tone-name').fill('透明感');await p.locator('#tone-color').fill('#365fa0');await p.locator('#tone-description').fill('柔らかく歌う');await click('#tone-form button[type=submit]');const b=await read(p);assert.equal(b.toneLibrary.find(t=>t.name==='透明感').description,'柔らかく歌う');assert.equal(await p.locator('#tone-settings-list .tone-setting-row').count(),5)});
 await run('song registration',async()=>{await click('#nav-new');await p.locator('#song-title').fill('動作確認用');await p.locator('#song-lyrics').fill('花が咲く\n声を届ける');await click('#form-save');assert.equal((await read(p)).songs.length,1);assert.equal(await p.locator('#editor-view').isVisible(),true)});
 let toneId;
-await run('body tone selection, overwrite, undo',async()=>{toneId=(await read(p)).toneLibrary.find(t=>t.name==='透明感').id;await click('#lyrics .char[data-pos="0"]');await click('#lyrics .char[data-pos="2"]');await click('#voice-grid [data-symbol="'+toneId+'"]');let b=await read(p);assert.deepEqual(b.songs[0].content.tones,[{start:0,end:2,toneId}]);await click('#lyrics .char[data-pos="1"]');await click('#voice-grid [data-symbol="tone-edge"]');b=await read(p);assert.equal(b.songs[0].content.tones.length,3);await click('#undo');assert.deepEqual((await read(p)).songs[0].content.tones,[{start:0,end:2,toneId}])});
+await run('body tone selection, overwrite, undo',async()=>{toneId=(await read(p)).toneLibrary.find(t=>t.name==='透明感').id;await click('#lyrics .char[data-pos="0"]');await click('#lyrics .char[data-pos="2"]');await click('#voice-grid [data-symbol="'+toneId+'"]');let b=await read(p);assert.deepEqual(b.songs[0].content.tones,[{start:0,end:2,toneId}]);await click('#lyrics .char[data-pos="1"]');await click('#lyrics .char[data-pos="1"]');await click('#voice-grid [data-symbol="tone-edge"]');b=await read(p);assert.equal(b.songs[0].content.tones.length,3);await click('#undo');assert.deepEqual((await read(p)).songs[0].content.tones,[{start:0,end:2,toneId}])});
 await run('new notation and small breath',async()=>{await click('#lyrics .char[data-pos="0"]');await click('#symbol-grid [data-symbol="♪↑"]');assert.ok((await read(p)).songs[0].content.marks.some(m=>m.symbol==='♪↑'));await click('#quick-small-breath');await click('#lyrics [data-gap="1"]');assert.ok((await read(p)).songs[0].content.breaths.some(b=>b.pos===1&&b.small===true));await click('#quick-breath');await click('#lyrics [data-gap="1"]');assert.equal((await read(p)).songs[0].content.breaths.filter(b=>b.pos===1).length,1);assert.ok(!(await read(p)).songs[0].content.breaths.find(b=>b.pos===1).small);await click('#quick-breath')});
 await run('color modes and label setting',async()=>{await click('#nav-settings');await p.locator('#settings-view details').nth(1).locator('summary').click();await p.locator('#mark-color-mode').selectOption('linked');await p.locator('#settings-view details').nth(2).locator('summary').click();await p.locator('#show-tone-names').check();const b=await read(p);assert.equal(b.markSettings.mode,'linked');assert.equal(b.displaySettings.showToneNames,true);await click('#settings-back');assert.ok(await p.locator('#lyrics .tone-label').count()>0)});
 await run('reload persistence',async()=>{await p.reload();const b=await read(p);assert.equal(b.markSettings.mode,'linked');assert.equal(b.songs[0].content.tones[0].toneId,toneId);assert.equal(b.toneLibrary.find(t=>t.id===toneId).name,'透明感');assert.deepEqual(errors,[])});
@@ -139,24 +139,27 @@ await run('adjacent long pronunciation and fall use local horizontal spacing',as
 });
 
 
-await run('sticky selection reset, pronunciation selection reset and mobile zoom safeguards',async()=>{
+await run('tap selected lyrics to deselect, pronunciation parity and zoom safeguards',async()=>{
  const q=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const errors=[];q.on('pageerror',e=>errors.push(e.message));q.on('dialog',d=>d.accept());await q.goto(url);
  await q.locator('#nav-new').tap();await q.locator('#song-title').fill('選択検証');await q.locator('#song-lyrics').fill('花が咲く声を届ける');await q.locator('#form-save').tap();
- const clear=q.locator('#quick-clear-selection'),ch=i=>q.locator('#lyrics .char[data-pos="'+i+'"]');
- assert.equal(await clear.isDisabled(),true);
- await ch(0).tap();assert.equal(await clear.isDisabled(),false);assert.match(await q.locator('#quick-context').innerText(),/始端/);
- await clear.tap();assert.equal(await q.locator('#lyrics .char.selected').count(),0);assert.equal(await clear.isDisabled(),true);
- await ch(2).tap();await ch(3).tap();assert.equal(await q.locator('#lyrics .char.selected').count(),2);
- await clear.tap();assert.equal(await q.locator('#lyrics .char.selected').count(),0);
- await ch(4).tap();await q.locator('#quick-buttons [data-symbol="↘"]').tap();
+ const ch=i=>q.locator('#lyrics .char[data-pos="'+i+'"]'),count=()=>q.locator('#lyrics .char.selected').count();
+ assert.equal(await q.locator('#quick-clear-selection,#clear,#pe-clear-selection').count(),0);
+ await ch(0).tap();assert.equal(await count(),1);assert.match(await q.locator('#quick-context').innerText(),/始端/);
+ await ch(0).tap();assert.equal(await count(),0);assert.match(await q.locator('#quick-context').innerText(),/最初の文字/);
+ await ch(2).tap();await ch(4).tap();assert.equal(await count(),3);await ch(3).tap();assert.equal(await count(),0);
+ await ch(4).tap();await ch(2).tap();assert.equal(await count(),3);await ch(2).tap();assert.equal(await count(),0);
+ await ch(0).tap();await ch(1).tap();await ch(4).tap();assert.equal(await count(),1);assert.ok(await ch(4).evaluate(e=>e.classList.contains('selected')));
+ await q.locator('#quick-buttons [data-symbol="↘"]').tap();
  const before=await read(q);assert.equal(before.songs[0].content.marks[0].start,4);assert.equal(before.songs[0].content.marks[0].end,4);
- await clear.tap();assert.deepEqual(await read(q),before);
- await q.locator('#quick-small-breath').tap();assert.equal(await clear.innerText(),'挿入終了');await clear.tap();assert.equal(await q.locator('#quick-small-breath').getAttribute('aria-pressed'),'false');
+ await ch(4).tap();assert.equal(await count(),0);assert.deepEqual(await read(q),before);
+ await q.locator('#quick-small-breath').tap();await q.locator('#quick-small-breath').tap();assert.equal(await q.locator('#quick-small-breath').getAttribute('aria-pressed'),'false');
  await ch(1).tap();await q.locator('#quick-pron-toggle').tap();assert.ok(parseFloat(await q.locator('#quick-pron-input').evaluate(e=>getComputedStyle(e).fontSize))>=16);
  await q.locator('#quick-pron-input').fill('があ');await q.locator('#quick-pron-save').tap();await q.locator('#lyrics [data-pron-expression]').first().tap();
- const pc=q.locator('#pe-clear-selection');await q.locator('#pe-letters .pe-letter').first().tap();assert.equal(await pc.isDisabled(),false);await pc.tap();assert.equal(await q.locator('#pe-letters .pe-letter[aria-pressed=true]').count(),0);assert.equal(await pc.isDisabled(),true);await q.locator('#pe-cancel').tap();
+ const letters=q.locator('#pe-letters .pe-letter'),selected=q.locator('#pe-letters .pe-letter[aria-pressed=true]');
+ await letters.first().tap();assert.equal(await selected.count(),1);await letters.first().tap();assert.equal(await selected.count(),0);
+ await letters.first().tap();await letters.last().tap();assert.equal(await selected.count(),2);await letters.last().tap();assert.equal(await selected.count(),0);
+ const point=q.locator('#pe-mode').getByRole('button',{name:'˅ 小ブレス',exact:true});await point.tap();await point.tap();assert.equal(await point.getAttribute('aria-pressed'),'false');await q.locator('#pe-cancel').tap();
  await q.locator('#quick-palette [data-mode="memo"]').tap();assert.ok(parseFloat(await q.locator('#quick-memo-input').evaluate(e=>getComputedStyle(e).fontSize))>=16);
- assert.equal(await q.locator('#quick-clear-selection').evaluate(e=>getComputedStyle(e).touchAction),'manipulation');
  assert.equal(await ch(0).evaluate(e=>getComputedStyle(e).touchAction),'manipulation');
  assert.ok(!/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:\D|$)/.test(await q.locator('meta[name=viewport]').getAttribute('content')));
  assert.ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
