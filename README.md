@@ -18,6 +18,6 @@
 
 ## Development preview
 
-- https://mosh20136-ops.github.io/utanote-preview/dev-preview.html — v3.15.0-dev.13 (`b5bd44b2e7ea0ef5087af850c338db13088e3b90`)
+- https://mosh20136-ops.github.io/utanote-preview/dev-preview.html — v3.15.0-dev.14 (`b81d8b2a05c50fe1def9e3c412ca34ee45c63427`)
 - Dedicated development preview; normal `index.html` and existing `section-preview.html` are unchanged.
 - Publish future tested development revisions to `dev-preview.html` only. Development songbook and guide storage keys are separate; previous section-preview song data may be copied on first use and is not overwritten.
