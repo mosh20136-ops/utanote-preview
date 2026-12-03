@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.5</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.6</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -527,21 +527,95 @@
 .inline-annotation.pron-only .pron-reading{min-width:0}
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
 #tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#individual-mark-colors label{display:flex;justify-content:space-between;max-width:320px;border-bottom:1px solid #eee}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
+
+/* v3.15.0-dev.6: palette category colors are independent of saved annotation colors. */
+:is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="↗"],[data-tone="↘"],[data-tone="↻"]){--category-ink:#6949bd;--category-bg:#f2edff;--category-line:#dcd1fa}
+:is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="━"],[data-tone="〰"],[data-tone="♪↑"],[data-tone="♪↓"]){--category-ink:#2e68b2;--category-bg:#edf4ff;--category-line:#d0e1fb}
+:is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="・"],[data-tone="＜"],[data-tone="＞"]){--category-ink:#ad4f92;--category-bg:#fff0f5;--category-line:#f2d2df}
+:is(#quick-breath,#quick-small-breath,#quick-separator,#breath-toggle,#small-breath-toggle,#separator-toggle,#pe-mode [data-category="phrasing"]){--category-ink:#177b76;--category-bg:#e9f8f5;--category-line:#c9eae4}
+:is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button[data-tone]:not([data-voice]),:is(#quick-breath,#quick-small-breath,#quick-separator,#breath-toggle,#small-breath-toggle,#separator-toggle,#pe-mode [data-category="phrasing"]){color:var(--category-ink,var(--tone))!important;background:var(--category-bg,var(--tone-bg))!important;border-color:var(--category-line,var(--tone-line))!important}
+:is(#quick-breath,#quick-small-breath,#quick-separator,#breath-toggle,#small-breath-toggle,#separator-toggle,#pe-mode [data-category="phrasing"])[aria-pressed="true"]{background:#177b76!important;color:#fff!important;border-color:#177b76!important}
+#voice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:9px;align-items:stretch;max-width:100%}
+:is(#voice-grid,#quick-buttons,#pe-palette,.quick-edit-options) button[data-voice]{font-size:13px!important;font-weight:750!important;-webkit-text-stroke:0!important;paint-order:normal;line-height:1.35;color:var(--tone)!important;background:color-mix(in srgb,var(--tone) 7%,white)!important;border:1px solid color-mix(in srgb,var(--tone) 21%,white)!important;white-space:normal;overflow-wrap:anywhere}
+#voice-grid button[data-voice]{min-height:56px;padding:12px 9px;border-radius:15px}
+#quick-buttons [aria-label="声色"] button[data-voice]{min-height:36px;max-width:160px;padding:7px 10px;border-radius:10px;font-size:12px!important}
+:is(#voice-grid,#quick-buttons) [data-tone-action]{border:1px solid #ded7ef;background:#faf8ff;color:#6c57bd;font-weight:750;font-size:12px;border-radius:12px;min-height:36px;padding:9px 11px;-webkit-text-stroke:0}
+#voice-grid [data-tone-action]{min-height:56px;border-radius:15px}
+:is(#voice-grid,#quick-buttons) [data-tone-action="add"]{border-style:dashed}
+:is(#voice-grid,#quick-buttons) [data-tone-action]:hover{background:#f0ebff;border-color:#b4a6ed}
+#settings-view .panel{padding:clamp(16px,3vw,26px)}
+#settings-view .panel-head{align-items:center;margin-bottom:4px}
+#settings-view h2{font-size:22px;line-height:1.3;margin:0;color:var(--ink);letter-spacing:-.035em}
+#settings-view details{padding:0;border-bottom:1px solid #e9e4f2}
+#settings-view details:last-child{border-bottom:0}
+#settings-view summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0;color:#6253a5;font-size:14px;font-weight:800;cursor:pointer}
+#settings-view summary::-webkit-details-marker{display:none}
+#settings-view summary::after{content:"";width:7px;height:7px;border-right:2px solid #8c79c8;border-bottom:2px solid #8c79c8;transform:rotate(45deg);margin-right:3px;flex:none}
+#settings-view details[open] summary::after{transform:rotate(225deg)}
+#settings-view details[open]{padding-bottom:14px}
+#settings-view .helptext{margin:0 0 10px;color:var(--muted);font-size:12px}
+:is(#settings-view,#tone-editor-dialog,#tone-delete-dialog) button{border:1px solid #ded7ef;border-radius:10px;background:#fff;color:#675b86;padding:8px 12px;font-size:12px;line-height:1.45;font-weight:750;min-height:36px;white-space:normal;transition:background .15s,border-color .15s}
+:is(#settings-view,#tone-editor-dialog,#tone-delete-dialog) button:hover:not(:disabled){background:#f6f2ff;border-color:#b4a6ed}
+:is(#settings-view,#tone-editor-dialog,#tone-delete-dialog) button.primary{border-color:transparent;color:white;background:linear-gradient(125deg,#6b5de6,#9572e9);box-shadow:0 5px 12px #7861cc25}
+:is(#settings-view,#tone-editor-dialog,#tone-delete-dialog) button.primary:hover{background:#6952c9}
+#settings-view .tone-setting-row{gap:10px;padding:11px 0;border-bottom:1px solid #f0edf7}
+#settings-view .tone-setting-name{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:750;min-width:0}
+.tone-setting-swatch{width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:currentColor;border:1px solid #00000012}
+.tone-setting-text{overflow-wrap:anywhere;min-width:0}
+#settings-view .tone-setting-actions{gap:5px}
+#settings-view .tone-setting-actions button{font-size:11px;padding:7px 10px;min-height:34px}
+#settings-view .tone-setting-actions button[data-move]{width:34px;padding:7px}
+#settings-view .tone-setting-actions button.danger{color:#ae4265;border-color:#efd4e0;background:#fff7fa}
+#settings-view #tone-add-setting{margin-top:12px;border-style:dashed;color:#6c57bd;background:#faf8ff}
+#settings-view .setting-field{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:13px;color:#625875;font-weight:700}
+:is(#settings-view,#tone-editor-dialog,#tone-delete-dialog) select,:is(#tone-editor-dialog,#tone-delete-dialog) input:not([type=color]),#tone-editor-dialog textarea{border:1px solid #e0d9ef;border-radius:11px;background:#fcfbff;color:var(--ink);padding:10px 12px;font:inherit;font-size:13px;min-height:40px}
+:is(#settings-view,#tone-editor-dialog,#tone-delete-dialog) select:focus-visible{outline:3px solid #a7a1f8;outline-offset:2px}
+:is(#settings-view,#tone-editor-dialog) input[type=color]{appearance:none;-webkit-appearance:none;width:50px;height:36px;border:1px solid #dcd3ec;border-radius:10px;padding:4px;background:white;cursor:pointer;vertical-align:middle}
+:is(#settings-view,#tone-editor-dialog) input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+:is(#settings-view,#tone-editor-dialog) input[type=color]::-webkit-color-swatch{border:0;border-radius:6px}
+:is(#settings-view,#tone-editor-dialog) input[type=color]::-moz-color-swatch{border:0;border-radius:6px}
+#show-tone-names{width:17px;height:17px;accent-color:var(--purple);margin:0}
+#settings-view .settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#mark-preview{min-height:85px;align-items:center;justify-content:center;background:#faf8ff;border:1px solid #e4dcef;border-radius:15px;gap:12px;padding:14px}
+#mark-preview .tone-preview-unit{min-width:34px}
+#mark-preview .tone-preview-unit b{font-size:18px;font-weight:800;line-height:1.15}
+#mark-preview .tone-preview-unit strong{font-size:22px;font-weight:650;line-height:1.5}
+#mark-preview .tone-preview-unit small{font-size:10px;color:var(--muted)}
+:is(#tone-editor-dialog,#tone-delete-dialog){width:min(460px,calc(100vw - 28px));max-height:85dvh;overflow:auto;border:1px solid #ded4ef;border-radius:20px;padding:clamp(18px,4vw,25px);color:var(--ink);background:white;box-shadow:0 16px 48px #30284430}
+:is(#tone-editor-dialog,#tone-delete-dialog)::backdrop{background:#30284466}
+:is(#tone-editor-dialog,#tone-delete-dialog) h3{margin:0 0 14px;color:var(--ink);font-size:18px;letter-spacing:-.02em}
+:is(#tone-editor-dialog,#tone-delete-dialog) label{font-size:12px;font-weight:750;color:#625875;display:flex;flex-direction:column;gap:6px;margin:12px 0}
+#tone-editor-dialog textarea{min-height:90px;resize:vertical}
+#tone-editor-dialog .tone-color-field{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}
+#tone-color-preview{font-size:21px;font-weight:650;overflow-wrap:anywhere;padding:6px 10px;background:#faf8ff;border-radius:10px;flex:1;min-width:0;text-align:center}
+:is(#tone-editor-dialog,#tone-delete-dialog) .pe-row{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
+:is(#tone-editor-dialog,#tone-delete-dialog) .pe-row button{min-height:42px;padding:10px 16px;border-radius:12px}
+:is(#tone-editor-dialog,#tone-delete-dialog) p:empty{display:none}
+#tone-delete-info{font-size:13px;line-height:1.6}
+@media(max-width:580px){
+ #voice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #settings-view .tone-setting-name{flex:1 1 100%}
+ #settings-view .tone-setting-actions{width:100%;justify-content:flex-end}
+ #settings-view .tone-setting-actions button{min-height:40px}
+ #settings-view .tone-setting-actions button[data-move]{width:40px}
+ #settings-view .setting-field{align-items:flex-start}
+}
+
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.5</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.6</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
  <details open><summary>マイ声色</summary><p class="helptext">名称・色はすべての曲に反映されます。非表示にしても記録は残ります。</p><div id="tone-settings-list"></div><button type="button" id="tone-add-setting">＋ 声色を追加</button></details>
- <details><summary>歌唱記号</summary><label>配色方式 <select id="mark-color-mode"><option value="uniform">共通色</option><option value="linked">声色と連動</option><option value="individual">記号別カラー</option></select></label><div><label>基本色 <input type="color" id="mark-base-color"></label></div><p id="mark-color-warning" role="status"></p><div id="individual-mark-colors"></div><div id="mark-preview" aria-label="配色プレビュー"></div><button type="button" id="mark-color-reset">配色を初期化</button></details>
- <details><summary>表示設定</summary><label><input type="checkbox" id="show-tone-names"> 声色名を表示する</label><button type="button" id="display-reset">表示設定を初期化</button></details>
- <details><summary>ヘルプ・データ管理</summary><button type="button" id="settings-backup">JSONバックアップ</button><button type="button" id="settings-restore">JSONから復元</button></details>
+ <details><summary>歌唱記号</summary><label class="setting-field">配色方式 <select id="mark-color-mode"><option value="uniform">共通色</option><option value="linked">声色と連動</option><option value="individual">記号別カラー</option></select></label><label class="setting-field">基本色 <input type="color" id="mark-base-color"></label><p id="mark-color-warning" role="status"></p><div id="individual-mark-colors"></div><div id="mark-preview" aria-label="配色プレビュー"></div><div class="settings-actions"><button type="button" id="mark-color-reset">配色を初期化</button></div></details>
+ <details><summary>表示設定</summary><label><input type="checkbox" id="show-tone-names"> 声色名を表示する</label><div class="settings-actions"><button type="button" id="display-reset">表示設定を初期化</button></div></details>
+ <details><summary>ヘルプ・データ管理</summary><div class="settings-actions"><button type="button" id="settings-backup">JSONバックアップ</button><button type="button" id="settings-restore">JSONから復元</button></div></details>
  </div></section>
- <dialog id="tone-delete-dialog" aria-label="声色を削除"><form id="tone-delete-form"><h3>声色を削除</h3><p id="tone-delete-info"></p><p class="helptext">記録を残したい場合は非表示を選べます。</p><label>処理 <select id="tone-delete-choice"><option value="hide">パレットで非表示にする</option><option value="replace">別の声色に置き換えて削除する</option><option value="clear">設定を解除して削除する</option></select></label><label id="tone-replacement-row" hidden>置き換え先 <select id="tone-replacement"></select></label><p id="tone-delete-error" role="alert"></p><div class="pe-row"><button type="button" id="tone-delete-cancel">キャンセル</button><button type="submit">確定</button></div></form></dialog>
-<dialog id="tone-editor-dialog" aria-label="マイ声色の編集"><form id="tone-form"><h3 id="tone-editor-title">声色</h3><label>名称<input id="tone-name" type="text" required></label><label>色<input id="tone-color" type="color"></label><label>説明メモ<textarea id="tone-description" rows="3"></textarea></label><p id="tone-color-warning" role="status"></p><p id="tone-form-error" role="alert"></p><div class="pe-row"><button type="button" id="tone-cancel">キャンセル</button><button type="submit">保存</button></div></form></dialog>
+ <dialog id="tone-delete-dialog" aria-label="声色を削除"><form id="tone-delete-form"><h3>声色を削除</h3><p id="tone-delete-info"></p><p class="helptext">記録を残したい場合は非表示を選べます。</p><label>処理 <select id="tone-delete-choice"><option value="hide">パレットで非表示にする</option><option value="replace">別の声色に置き換えて削除する</option><option value="clear">設定を解除して削除する</option></select></label><label id="tone-replacement-row" hidden>置き換え先 <select id="tone-replacement"></select></label><p id="tone-delete-error" role="alert"></p><div class="pe-row"><button type="button" id="tone-delete-cancel">キャンセル</button><button type="submit" class="primary">確定</button></div></form></dialog>
+<dialog id="tone-editor-dialog" aria-label="マイ声色の編集"><form id="tone-form"><h3 id="tone-editor-title">声色</h3><label>名称<input id="tone-name" type="text" placeholder="例：息多めの裏声" required></label><label class="tone-color-field">文字色<input id="tone-color" type="color"><span id="tone-color-preview" aria-hidden="true">声の響き</span></label><label>説明メモ（任意）<textarea id="tone-description" rows="3" placeholder="自分なりの歌い方のヒント"></textarea></label><p id="tone-color-warning" role="status"></p><p id="tone-form-error" role="alert"></p><div class="pe-row"><button type="button" id="tone-cancel">キャンセル</button><button type="submit" class="primary">保存</button></div></form></dialog>
  <section id="library-view" class="page-view" aria-label="曲一覧">
     <div class="page-intro"><span class="eyebrow">YOUR SONGBOOK</span><h1>歌いたい曲を、<br><em>ここから。</em></h1><p>歌詞に想いを重ねて、自分らしい歌を育てよう。</p></div>
     <div class="library-head"><h2>♫ マイソング</h2><div class="library-head-stats"><span class="library-count" id="library-count">0 曲</span><span class="library-plan-usage" id="library-plan-usage">無料プラン 0 / 10曲</span></div></div>
@@ -910,7 +984,7 @@ syncToneDictionary();
 function markDisplayColor(symbol,ids=[]){return V315.markColor(settings.markSettings,symbol,ids,settings.toneLibrary)}
 function underlineColor(symbol,tone){return markDisplayColor(symbol,[tone??null])}
 function rangeToneIds(items,start,end){return Array.from({length:end-start+1},(_,i)=>items.find(x=>isTone(x.symbol)&&x.start<=start+i&&x.end>=start+i)?.symbol??null)}
-function applyTone(el,symbol,ids=[]){const t=MARK_STYLE[symbol];if(!t)return;el.dataset.tone=symbol;el.style.setProperty('--tone',isTone(symbol)?t.color:markDisplayColor(symbol,ids));el.style.setProperty('--tone-bg',t.bg);el.style.setProperty('--tone-line',t.border)}
+function applyTone(el,symbol,ids=[]){const t=MARK_STYLE[symbol];if(!t)return;el.dataset.tone=symbol;if(isTone(symbol))el.dataset.voice='true';else delete el.dataset.voice;el.style.setProperty('--tone',isTone(symbol)?t.color:markDisplayColor(symbol,ids));el.style.setProperty('--tone-bg',t.bg);el.style.setProperty('--tone-line',t.border)}
 document.querySelectorAll('[data-symbol]').forEach(b=>applyTone(b,b.dataset.symbol));
 
 function toast(msg){const e=$('toast');e.textContent=msg;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1850)}
@@ -2046,7 +2120,7 @@ function dirtyPE(){pe.inherit=null;$('pe-inherit').replaceChildren()}
 function addPE(x){mergePEItem(pe.items,{...x,id:newId()});dirtyPE()}
 function drawPE(){
  const d=pe,p=data.prons.find(x=>x.id===d.id);if(!p)return;const a=Array.from(d.text),m=$('pe-mode'),l=$('pe-letters'),palette=$('pe-palette'),list=$('pe-list');m.replaceChildren();l.replaceChildren();palette.replaceChildren();list.replaceChildren();
- for(const [kind,label] of [['mark','歌唱記号・声色'],['breath','∨ ブレス'],['small-breath','˅ 小ブレス'],['separator','| 区切り']]){const b=peButton(label,()=>{d.mode=kind;d.start=null;d.end=null;d.done=false;d.editId=null;drawPE()});b.setAttribute('aria-pressed',String(d.mode===kind));m.append(b)}
+ for(const [kind,label] of [['mark','歌唱記号・声色'],['breath','∨ ブレス'],['small-breath','˅ 小ブレス'],['separator','| 区切り']]){const b=peButton(label,()=>{d.mode=kind;d.start=null;d.end=null;d.done=false;d.editId=null;drawPE()});if(kind!=='mark')b.dataset.category='phrasing';b.setAttribute('aria-pressed',String(d.mode===kind));m.append(b)}
  for(let i=0;i<=a.length;i++){
   if(d.mode!=='mark'){const exists=d.items.some(x=>x.kind===d.mode&&x.pos===i);const other=isBreathKind(d.mode)?d.items.find(x=>isBreathKind(x.kind)&&x.pos===i):null;const b=peButton(exists?pointGlyph(d.mode):other?pointGlyph(other.kind):'＋',()=>{if(exists){d.items=d.items.filter(x=>!(x.kind===d.mode&&x.pos===i));dirtyPE()}else addPE({kind:d.mode,pos:i});drawPE()},'pe-gap');b.setAttribute('aria-label',peLoc({kind:d.mode,pos:i},d.text));b.setAttribute('aria-pressed',String(exists));l.append(b)}
   if(i===a.length)break;const col=document.createElement('span');col.style.display='inline-flex';col.style.flexDirection='column';const glyph=document.createElement('small');glyph.style.textAlign='center';glyph.textContent=d.items.filter(x=>x.kind==='mark'&&x.start<=i&&x.end>=i) .map(x=>markGlyph(x.symbol)).join(' ');col.append(glyph);
@@ -2577,11 +2651,11 @@ function renderToneSettings(){
  const root=$('tone-settings-list');root.replaceChildren();
  settings.toneLibrary.forEach((t,i)=>{
   const row=document.createElement('div');row.className='tone-setting-row';
-  const name=document.createElement('span');name.className='tone-setting-name';name.style.color=t.color;name.textContent=t.name+(t.hidden?'（非表示）':'');row.append(name);
+  const name=document.createElement('span');name.className='tone-setting-name';name.style.color=t.color;const swatch=document.createElement('span');swatch.className='tone-setting-swatch';swatch.setAttribute('aria-hidden','true');const text=document.createElement('span');text.className='tone-setting-text';text.textContent=t.name+(t.hidden?'（非表示）':'');name.append(swatch,text);row.append(name);
   const actions=document.createElement('div');actions.className='tone-setting-actions';
-  const up=toneButton('↑',()=>moveTone(i,-1));up.disabled=i===0;up.setAttribute('aria-label',t.name+'を上へ');
-  const down=toneButton('↓',()=>moveTone(i,1));down.disabled=i===settings.toneLibrary.length-1;down.setAttribute('aria-label',t.name+'を下へ');
-  actions.append(up,down,toneButton('編集',()=>openToneEditor(t.id)),toneButton(t.hidden?'再表示':'非表示',()=>updateToneSettings(()=>{t.hidden=!t.hidden})),toneButton('削除',()=>deleteTone(t.id)));row.append(actions);root.append(row);
+  const up=toneButton('↑',()=>moveTone(i,-1));up.dataset.move='up';up.disabled=i===0;up.setAttribute('aria-label',t.name+'を上へ');
+  const down=toneButton('↓',()=>moveTone(i,1));down.dataset.move='down';down.disabled=i===settings.toneLibrary.length-1;down.setAttribute('aria-label',t.name+'を下へ');
+  const del=toneButton('削除',()=>deleteTone(t.id));del.className='danger';actions.append(up,down,toneButton('編集',()=>openToneEditor(t.id)),toneButton(t.hidden?'再表示':'非表示',()=>updateToneSettings(()=>{t.hidden=!t.hidden})),del);row.append(actions);root.append(row);
  });
 }
 function refreshToneUI(){syncToneDictionary();renderTonePalettes();renderToneSettings();renderDisplaySettings();document.querySelectorAll('[data-symbol]').forEach(b=>applyTone(b,b.dataset.symbol));if(lastView==='editor')render();else if(lastView==='reader')renderReader();if(pe)drawPE()}
@@ -2595,7 +2669,7 @@ function colorWarning(c){const a=c.match(/\w\w/g).map(x=>parseInt(x,16)/255).map
 function openToneEditor(id){
  const t=settings.toneLibrary.find(x=>x.id===id);toneEditId=t?.id??null;$('tone-editor-title').textContent=t?'声色を編集':'声色を追加';$('tone-name').value=t?.name??'';$('tone-color').value=t?.color??'#53515e';$('tone-description').value=t?.description??'';$('tone-form-error').textContent='';updateToneWarning();$('tone-editor-dialog').showModal()
 }
-function updateToneWarning(){$('tone-color-warning').textContent=colorWarning($('tone-color').value)?'明るい背景では読みにくい可能性があります。':''}
+function updateToneWarning(){$('tone-color-preview').style.color=$('tone-color').value;$('tone-color-warning').textContent=colorWarning($('tone-color').value)?'明るい背景では読みにくい可能性があります。':''}
 let pendingToneDelete=null;
 function deleteTone(id){
  const t=settings.toneLibrary.find(x=>x.id===id);if(!t)return;flushNoteDrafts(false);

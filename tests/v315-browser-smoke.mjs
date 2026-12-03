@@ -64,5 +64,27 @@ await run('malformed storage protected from overwrite',async()=>{
  assert.equal(await q.evaluate(k=>localStorage.getItem(k),key),'{broken');await q.close();
 });
 
+
+await run('category palette colors and voice text styling',async()=>{
+ const q=await browser.newPage({viewport:{width:1280,height:900}});await q.goto(url);
+ await q.locator('#nav-new').click();await q.locator('#song-title').fill('UI確認');await q.locator('#song-lyrics').fill('花が咲く');await q.locator('#form-save').click();
+ const look=async id=>q.locator('#symbol-grid [data-symbol="'+id+'"]').evaluate(el=>{const c=getComputedStyle(el);return [c.color,c.backgroundColor,c.borderColor]});
+ const groups=[['↗','↘','↻'],['━','〰','♪↑','♪↓'],['・','＜','＞']];
+ const samples=[];
+ for(const g of groups){const first=await look(g[0]);samples.push(first[0]);for(const id of g.slice(1))assert.deepEqual(await look(id),first)}
+ assert.equal(new Set(samples).size,3);
+ const points=await q.locator('#quick-breath,#quick-small-breath,#quick-separator').evaluateAll(es=>es.map(e=>getComputedStyle(e).color));assert.equal(new Set(points).size,1);assert.ok(!samples.includes(points[0]));
+ const v=await q.locator('#voice-grid [data-voice]').first().evaluate(el=>{const c=getComputedStyle(el);return {stroke:c.webkitTextStrokeWidth,radius:c.borderRadius,height:el.getBoundingClientRect().height}});assert.equal(v.stroke,'0px');assert.ok(parseFloat(v.radius)>=12);assert.ok(v.height>=56);
+ await q.locator('#voice-grid [data-tone-action="add"]').click();const dialog=q.locator('#tone-editor-dialog');assert.ok(await dialog.isVisible());
+ assert.ok(parseFloat(await dialog.evaluate(e=>getComputedStyle(e).borderRadius))>=16);
+ assert.ok(parseFloat(await q.locator('#tone-name').evaluate(e=>getComputedStyle(e).borderRadius))>=10);
+ await q.locator('#tone-color').fill('#123456');assert.equal(await q.locator('#tone-color-preview').evaluate(e=>getComputedStyle(e).color),'rgb(18, 52, 86)');
+ await q.locator('#tone-cancel').click();await q.locator('#nav-settings').click();assert.ok(await q.locator('#settings-view').isVisible());
+ assert.ok(parseFloat(await q.locator('#tone-add-setting').evaluate(e=>getComputedStyle(e).borderRadius))>=10);
+ await q.setViewportSize({width:390,height:844});assert.ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await q.locator('#settings-back').click();assert.ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
