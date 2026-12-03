@@ -126,5 +126,17 @@ await run('font independent glyphs, compact annotation spacing and sticky mode s
  assert.ok(bounds.tall>bounds.short,'fixture requires tall pron '+JSON.stringify(bounds));assert.ok(bounds.gap>=-1&&bounds.gap<=5,'compact actual bounds '+JSON.stringify(bounds));assert.deepEqual(errors,[]);await q.close();
 });
 
+
+await run('adjacent long pronunciation and fall use local horizontal spacing',async()=>{
+ const legacy=[{id:'spacing',title:'字間調整',artist:'',content:{text:'あいうえおかき',marks:[{id:'fall',symbol:'↘',start:3,end:3}],memos:[],prons:[{id:'long',start:0,end:2,text:'あいうえおかきくけ',expressions:[]}],breaths:[],separators:[],sections:[]}}];
+ const {page:q,errors}=await pageFor({width:390,height:844},legacy);await q.locator('#song-list [data-edit]').first().click();
+ const bounds=await q.evaluate(()=>{const f=document.querySelector('#lyrics .mark-glyph[data-tone="↘"]').closest('.inline-annotation');const p=document.querySelector('#lyrics .pron-only');const a=f.getBoundingClientRect(),b=p.getBoundingClientRect();const char=document.querySelector('#lyrics .char[data-pos="3"]');return {gap:a.left-b.right,vertical:Math.abs(a.bottom-b.bottom),padding:parseFloat(char.style.paddingLeft||0),sameRow:f.parentElement===p.parentElement,overflow:document.documentElement.scrollWidth>innerWidth+1}});
+ console.log('Adjacent annotation bounds '+JSON.stringify(bounds));
+ assert.ok(bounds.padding>0,'adjacent character expanded '+JSON.stringify(bounds));
+ assert.equal(bounds.overflow,false);
+ assert.ok(!bounds.sameRow||bounds.gap>=3&&bounds.vertical<=3,'adjacent notes must not need vertical stack '+JSON.stringify(bounds));
+ assert.deepEqual(errors,[]);await q.close();
+});
+
 await browser.close();
 console.log('RESULT '+pass+' passed, '+fail+' failed');if(fail)process.exitCode=1;
