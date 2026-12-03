@@ -668,7 +668,8 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 #quick-pron-dialog[data-compact] .inspector-dialog-head h3{font-size:14px}
 /* Horizontal range gestures leave ordinary vertical scrolling and pinch zoom to the browser. */
 #lyrics .char,#pe-letters .pe-letter{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#lyrics,#pe-letters{-webkit-user-select:none;user-select:none}
+#lyrics,#pe-letters{-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom}
+#lyrics .char.selected{background-color:#d5e8ff}
 </style>
 </head>
 <body>
@@ -2379,12 +2380,12 @@ function installTraceSelection(root,config){
  root.addEventListener('pointerdown',e=>{
   suppressClickUntil=0;
   if(gesture){if(e.pointerId!==gesture.id)cancel();return}
-  if(!e.isPrimary||e.button!==0||!config.enabled())return;
+  if(e.pointerType==='touch'||!e.isPrimary||e.button!==0||!config.enabled())return;
   const el=e.target.closest(config.selector);if(!el||!root.contains(el))return;
   gesture={id:e.pointerId,type:e.pointerType,x:e.clientX,y:e.clientY,first:config.position(el),last:config.position(el),active:false};
  });
  root.addEventListener('pointermove',e=>{
-  const g=gesture;if(!g||g.id!==e.pointerId)return;
+  const g=gesture;if(!g||g.type==='touch'||g.id!==e.pointerId)return;
   if(!config.enabled()){cancel();return}
   const dx=Math.abs(e.clientX-g.x),dy=Math.abs(e.clientY-g.y);
   if(!g.active){
@@ -2398,15 +2399,48 @@ function installTraceSelection(root,config){
   paint(g.first,g.last);
  });
  root.addEventListener('pointerup',e=>{
-  const g=gesture;if(!g||g.id!==e.pointerId)return;
+  const g=gesture;if(!g||g.type==='touch'||g.id!==e.pointerId)return;
   gesture=null;if(!g.active){release(g);return}
   const el=hit(e);if(el)g.last=config.position(el);
   suppressClickUntil=performance.now()+500;
   release(g);config.commit(g.first,g.last);
  });
- root.addEventListener('pointercancel',e=>{if(gesture?.id===e.pointerId)cancel()});
- root.addEventListener('lostpointercapture',e=>{if(gesture?.id===e.pointerId&&e.target===root)cancel()});
+ root.addEventListener('pointercancel',e=>{if(gesture&&gesture.type!=='touch'&&gesture.id===e.pointerId)cancel()});
+ root.addEventListener('lostpointercapture',e=>{if(gesture&&gesture.type!=='touch'&&gesture.id===e.pointerId&&e.target===root)cancel()});
  root.addEventListener('pointerleave',e=>{if(gesture?.id===e.pointerId&&!gesture.active&&gesture.type!=='touch')gesture=null});
+ // Touch events let us claim a horizontal gesture before the mobile browser
+ // converts it to a scroll/navigation gesture. Vertical and multi-touch stay native.
+ root.addEventListener('touchstart',e=>{
+  suppressClickUntil=0;
+  if(e.touches.length!==1){cancel();return}
+  if(!config.enabled())return;
+  const el=e.target.closest(config.selector);if(!el||!root.contains(el))return;
+  const t=e.changedTouches[0];gesture={id:t.identifier,type:'touch',x:t.clientX,y:t.clientY,first:config.position(el),last:config.position(el),active:false};
+ },{passive:true});
+ root.addEventListener('touchmove',e=>{
+  const g=gesture;if(!g||g.type!=='touch')return;
+  if(e.touches.length!==1||!config.enabled()){cancel();return}
+  const t=Array.from(e.touches).find(t=>t.identifier===g.id);if(!t)return;
+  const dx=Math.abs(t.clientX-g.x),dy=Math.abs(t.clientY-g.y);
+  if(!g.active){
+   if(dy>=6&&dy>dx){gesture=null;return}
+   if(dx<4||dx<dy*1.25)return;
+   if(!e.cancelable){cancel();return}
+   g.active=true;
+  }
+  if(!e.cancelable){cancel();return}
+  e.preventDefault();
+  const el=hit(t);if(el)g.last=config.position(el);
+  paint(g.first,g.last);
+ },{passive:false});
+ root.addEventListener('touchend',e=>{
+  const g=gesture;if(!g||g.type!=='touch')return;
+  const t=Array.from(e.changedTouches).find(t=>t.identifier===g.id);if(!t)return;
+  gesture=null;if(!g.active)return;
+  if(e.cancelable)e.preventDefault();const el=hit(t);if(el)g.last=config.position(el);
+  suppressClickUntil=performance.now()+500;config.commit(g.first,g.last);
+ },{passive:false});
+ root.addEventListener('touchcancel',()=>{if(gesture?.type==='touch')cancel()},{passive:true});
  root.addEventListener('click',e=>{if(suppressClickUntil>performance.now()&&e.detail!==0){suppressClickUntil=0;e.preventDefault();e.stopImmediatePropagation()}},true);
 }
 installTraceSelection(els.lyrics,{

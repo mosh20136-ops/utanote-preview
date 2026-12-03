@@ -236,7 +236,7 @@ await run('trace selection with desktop mouse and real Chromium touch gestures',
  const a=await xy(ch(41)),b=await xy(ch(44));
  const hit=async p=>q.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('.char')?.dataset.pos,p);
  assert.equal(await hit(a),'41','trace start must be exposed '+JSON.stringify(a));assert.equal(await hit(b),'44','trace end must be exposed '+JSON.stringify(b));
- await q.evaluate(()=>{window.traceEvents=[];for(const name of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,e=>window.traceEvents.push([name,e.target.className,e.clientX,e.clientY,e.pointerType,e.isPrimary]),true)});
+ await q.evaluate(()=>{window.traceEvents=[];for(const name of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture','touchstart','touchmove','touchend','touchcancel'])document.addEventListener(name,e=>window.traceEvents.push([name,e.target.className,e.clientX,e.clientY,e.pointerType,e.isPrimary]),true)});
 
  await touch('touchStart',a);
  for(let i=1;i<=5;i++)await touch('touchMove',{x:Math.round(a.x+(b.x-a.x)*i/5),y:Math.round(a.y+(b.y-a.y)*i/5)});
