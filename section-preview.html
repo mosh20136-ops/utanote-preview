@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.4</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.5</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -531,7 +531,7 @@
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.4</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.5</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="top-btn" id="guide-again" type="button" hidden>? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
@@ -949,7 +949,7 @@ function normalizedSections(items,text){
    });
  return out;
 }
-function validData(raw){const text=String(typeof raw.text==='string'?raw.text:DEFAULT).slice(0,6000);const max=Array.from(text).length;const goodRange=o=>o&&Number.isInteger(o.start)&&Number.isInteger(o.end)&&o.start>=0&&o.end<max&&o.start<=o.end;const goodPoints=(xs,isBreath=false)=>(Array.isArray(xs)?xs:[]).filter(x=>x&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<=max).filter((x,i,arr)=>arr.findIndex(y=>y.pos===x.pos)===i).map(x=>({id:String(x.id||newId()),pos:x.pos,...(isBreath&&x.small===true?{small:true}:{})}));return {text,marks:(Array.isArray(raw.marks)?raw.marks:[]).filter(x=>goodRange(x)&&([...FIXED_MARKS,...VOICE_TONES,'-','〜','～']).includes(x.symbol)&& (x.symbol!=='・'||x.start===x.end)).map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,symbol:(x.symbol==='〜'||x.symbol==='～'||x.symbol==='-')?'━':x.symbol})),memos:(Array.isArray(raw.memos)?raw.memos:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:x.text.slice(0,500)})),prons:(Array.isArray(raw.prons)?raw.prons:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:x.text.slice(0,80),expressions:normalizePE(x.expressions,x.text.slice(0,80))})),breaths:goodPoints(raw.breaths,true),separators:goodPoints(raw.separators),sections:normalizedSections(raw.sections,text)}}
+function validData(raw){const text=Array.from(String(typeof raw.text==='string'?raw.text:DEFAULT)).slice(0,6000).join('');const max=Array.from(text).length;const goodRange=o=>o&&Number.isInteger(o.start)&&Number.isInteger(o.end)&&o.start>=0&&o.end<max&&o.start<=o.end;const goodPoints=(xs,isBreath=false)=>(Array.isArray(xs)?xs:[]).filter(x=>x&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<=max).filter((x,i,arr)=>arr.findIndex(y=>y.pos===x.pos)===i).map(x=>({id:String(x.id||newId()),pos:x.pos,...(isBreath&&x.small===true?{small:true}:{})}));return {text,marks:(Array.isArray(raw.marks)?raw.marks:[]).filter(x=>goodRange(x)&&([...FIXED_MARKS,...VOICE_TONES,'-','〜','～']).includes(x.symbol)&& (x.symbol!=='・'||x.start===x.end)).map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,symbol:(x.symbol==='〜'||x.symbol==='～'||x.symbol==='-')?'━':x.symbol})),memos:(Array.isArray(raw.memos)?raw.memos:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:Array.from(x.text).slice(0,500).join('')})),prons:(Array.isArray(raw.prons)?raw.prons:[]).filter(x=>goodRange(x)&&typeof x.text==='string').map(x=>({id:String(x.id||newId()),start:x.start,end:x.end,text:Array.from(x.text).slice(0,80).join(''),expressions:normalizePE(x.expressions,Array.from(x.text).slice(0,80).join(''))})),breaths:goodPoints(raw.breaths,true),separators:goodPoints(raw.separators),sections:normalizedSections(raw.sections,text)}}
 
 /* Stable tone references are persisted separately; editor adapters preserve the existing range, undo and pronunciation workflows. */
 function bookSettings(book){return {toneLibrary:book.toneLibrary,markSettings:book.markSettings,displaySettings:book.displaySettings,tutorial:book.tutorial}}
@@ -961,7 +961,7 @@ function validateBook(book){
   ids.add(t.id);
  }
  const ms=book.markSettings;
- if(!ms||!['uniform','linked','individual'].includes(ms.mode)||!V315.isColor(ms.baseColor)||!ms.colors||Object.values(ms.colors).some(c=>!V315.isColor(c))||typeof book.displaySettings?.showToneNames!=='boolean'||!Array.isArray(book.tutorial?.completed)||!Array.isArray(book.tutorial?.skipped))throw Error('Invalid settings');
+ if(!ms||!['uniform','linked','individual'].includes(ms.mode)||!V315.isColor(ms.baseColor)||!ms.colors||typeof ms.colors!=='object'||Array.isArray(ms.colors)||Object.values(ms.colors).some(c=>!V315.isColor(c))||typeof book.displaySettings?.showToneNames!=='boolean'||!Array.isArray(book.tutorial?.completed)||!Array.isArray(book.tutorial?.skipped))throw Error('Invalid settings');
  function checkRanges(target,marks){
   if(!target||typeof target.text!=='string'||!Array.isArray(marks))throw Error('Invalid content');
   const n=Array.from(target.text).length;
@@ -969,20 +969,29 @@ function validateBook(book){
   V315.toneCells(target.tones??[],n);
   for(const t of target.tones??[])if(!ids.has(t.toneId))throw Error('Unknown tone reference');
   for(const m of marks){
-   if(!m||!Number.isInteger(m.start)||!Number.isInteger(m.end)||m.start<0||m.start>m.end||m.end>=n||![...FIXED_MARKS,'-','〜','～'].includes(m.symbol))throw Error('Invalid mark range');
+   if(!m||!Number.isInteger(m.start)||!Number.isInteger(m.end)||m.start<0||m.start>m.end||m.end>=n||(m.symbol==='・'&&m.start!==m.end)||![...FIXED_MARKS,'-','〜','～'].includes(m.symbol))throw Error('Invalid mark range');
   }
  }
  for(const song of book.songs){
   if(!song||typeof song.id!=='string'||songIds.has(song.id)||typeof song.title!=='string'||!song.title.trim()||!song.content)throw Error('Invalid song');
   songIds.add(song.id);const c=song.content;checkRanges(c,c.marks??[]);
-  const n=Array.from(c.text).length;
+  const n=Array.from(c.text).length;if(n>6000)throw Error('Lyrics exceed supported length');
   for(const key of ['memos','prons','breaths','separators','sections'])if(c[key]!==undefined&&!Array.isArray(c[key]))throw Error('Invalid annotations');
   for(const p of [...(c.memos??[]),...(c.prons??[])])if(!p||typeof p.text!=='string'||!Number.isInteger(p.start)||!Number.isInteger(p.end)||p.start<0||p.start>p.end||p.end>=n)throw Error('Invalid annotation range');
-  for(const p of [...(c.breaths??[]),...(c.separators??[])])if(!p||!Number.isInteger(p.pos)||p.pos<0||p.pos>n)throw Error('Invalid point');
+  for(const key of ['breaths','separators']){
+   const points=new Set();for(const p of c[key]??[]){if(!p||!Number.isInteger(p.pos)||p.pos<0||p.pos>n||points.has(p.pos))throw Error('Invalid or duplicate point');points.add(p.pos)}
+  }
+  const lines=c.text.length?c.text.split('\n').length:0,usedLines=new Set();
+  for(const sec of c.sections??[]){
+   if(!sec||!Number.isInteger(sec.startLine)||!Number.isInteger(sec.endLine)||sec.startLine<0||sec.endLine<sec.startLine||sec.endLine>=lines||typeof sec.verse!=='string'||!sec.verse.trim()||sec.verse.trim().length>30||typeof sec.label!=='string'||!sec.label.trim()||sec.label.trim().length>30)throw Error('Invalid section');
+   for(let i=sec.startLine;i<=sec.endLine;i++){if(usedLines.has(i))throw Error('Overlapping section');usedLines.add(i)}
+  }
+  for(const m of c.memos??[])if(Array.from(m.text).length>500)throw Error('Memo exceeds supported length');
   for(const p of c.prons??[]){
-   if(!Array.isArray(p.expressions??[]))throw Error('Invalid pronunciation expressions');
+   if(!Array.isArray(p.expressions??[])||Array.from(p.text).length>80)throw Error('Invalid pronunciation expressions');
    const e=p.expressions??[];checkRanges(p,e.filter(x=>x?.kind==='mark'));
-   for(const x of e)if(!x||x.kind!=='mark'&&(!['breath','small-breath','separator'].includes(x.kind)||!Number.isInteger(x.pos)||x.pos<0||x.pos>Array.from(p.text).length))throw Error('Invalid pronunciation point');
+   const points=new Set();
+   for(const x of e){if(!x||x.kind!=='mark'&&(!['breath','small-breath','separator'].includes(x.kind)||!Number.isInteger(x.pos)||x.pos<0||x.pos>Array.from(p.text).length))throw Error('Invalid pronunciation point');if(x.kind!=='mark'){const key=(x.kind==='separator'?'separator':'breath')+':'+x.pos;if(points.has(key))throw Error('Duplicate pronunciation point');points.add(key)}}
   }
  }
  return book;
@@ -993,7 +1002,7 @@ function decodeBook(book){
  const unpack=(target,key,pron=false)=>{
   target[key]=[...(target[key]??[]),...(target.tones??[]).map(t=>({id:newId(),symbol:t.toneId,start:t.start,end:t.end,...(pron?{kind:'mark'}:{})}))];delete target.tones;
  };
- for(const song of copy.songs){const c=song.content;unpack(c,'marks');for(const p of c.prons??[])unpack(p,'expressions',true)}
+ for(const song of copy.songs){const c=song.content;for(const key of ['marks','memos','prons','breaths','separators','sections'])c[key]??=[];unpack(c,'marks');for(const p of c.prons)unpack(p,'expressions',true)}
  return {songs:copy.songs,settings:bookSettings(copy)};
 }
 function encodeBook(source,config){
@@ -1032,7 +1041,7 @@ function refreshStorageStatus(){
  const quick=$('quick-storage-status');
  if(storageBlocked){library.textContent='⚠ 保存データの読込に失敗しました。上書き防止のため保存を停止しています。旧版の保存データは変更していません。';quick.textContent=library.textContent;quick.classList.add('is-warning');return}
  if(storageOK){
-  library.textContent='曲はこのブラウザに保存されます。通常版とは共有されないため、必要に応じて曲一覧をJSONでバックアップしてください。';
+  library.textContent='開発版の保存先は旧版と別です。曲と設定をまとめてJSONでバックアップできます。';
   quick.textContent='曲はこのブラウザに保存されます。別の端末に移すときはJSONでバックアップしてください。';
   quick.classList.remove('is-warning');
  }else{
@@ -1042,10 +1051,14 @@ function refreshStorageStatus(){
  }
 }
 function downloadSongbook(){
- const payload={...encodeBook(songs,settings),exportedAt:new Date().toISOString()};
- const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ let payload,filename='utabloom-songbook-';
+ if(storageBlocked){
+  const raw=localStorage.getItem(LIBRARY_KEY)??localStorage.getItem(OLD_LIBRARY_KEY);if(raw===null)throw Error('No recovery data');
+  payload=raw;filename='utabloom-recovery-original-';
+ }else payload=JSON.stringify({...encodeBook(songs,settings),exportedAt:new Date().toISOString()},null,2);
+ const blob=new Blob([payload],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='utabloom-songbook-'+new Date().toISOString().slice(0,10)+'.json';
+ a.href=url;a.download=filename+new Date().toISOString().slice(0,10)+'.json';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
 function persistSongs(){
@@ -1309,7 +1322,7 @@ function selectSectionTab(e){
 function render(){renderLyrics();renderSectionNavigation($('editor-section-nav'));renderSectionSetup();renderStatus();renderList();renderToolbar();renderSelectionInspector();$('undo').disabled=history.length===0}
 // Assign lanes using actual rendered width as well as lyric-range intersections.
 function assignAnnotationLanes(items,rowWidth,minimumGap=4){
- const rank={pron:0,accent:1,mark:2,memo:0};
+ const rank={pron:0,accent:1,mark:2,tone:3,memo:0};
  const symbolOrder=['↗','↘','↻','息','強','裏','エ','━','〰','♪↑','♪↓','＜','＞'];
  const placed=[];
  for(const item of items){
