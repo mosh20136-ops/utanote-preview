@@ -1,0 +1,22 @@
+name: v315 browser smoke
+on:
+  push:
+    branches: ['dev/v3.15.0']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/v315-model-smoke.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 > /tmp/utabloom-http.log 2>&1 &
+          node tests/v315-browser-smoke.mjs
