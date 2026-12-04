@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.47</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.48</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -530,7 +530,7 @@
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
 #tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
 
-/* v3.15.0-dev.47: palette category colors are independent of saved annotation colors. */
+/* v3.15.0-dev.48: palette category colors are independent of saved annotation colors. */
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="↗"],[data-tone="↘"],[data-tone="↻"]){--category-ink:#6949bd;--category-bg:#f2edff;--category-line:#dcd1fa}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="━"],[data-tone="〰"],[data-tone="♪↑"],[data-tone="♪↓"]){--category-ink:#2e68b2;--category-bg:#edf4ff;--category-line:#d0e1fb}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="・"],[data-tone="＜"],[data-tone="＞"]){--category-ink:#ad4f92;--category-bg:#fff0f5;--category-line:#f2d2df}
@@ -872,7 +872,10 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 .lyrics .breath-gap.has-breath:not(.is-target),
 .lyrics .separator-gap.has-separator:not(.is-target){background:transparent}
 /* Emphasize breath and small-breath glyphs in normal lyric display only. */
-.lyrics .breath-gap.has-breath:not(.is-target){font-size:.84em;width:20px}
+.lyrics .breath-gap.has-breath:not(.is-target){font-size:.84em;width:24px;height:22px;vertical-align:middle;top:0}
+.lyrics .breath-gap.has-breath:not(.is-target)[data-breath-kind="small-breath"]{width:19px;height:16px}
+.lyrics .breath-gap .body-breath-glyph{display:block;width:22px;height:22px;margin:0 auto;pointer-events:none}
+.lyrics .breath-gap[data-breath-kind="small-breath"] .body-breath-glyph{width:16px;height:16px}
 /* Palette breath symbols: explicit visual dimensions, independent of font glyph metrics. */
 #quick-buttons .quick-breath-glyph{display:block;width:22px;height:22px;flex:none;pointer-events:none}
 #quick-small-breath .quick-breath-glyph{width:15px;height:15px}
@@ -880,7 +883,7 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.47</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.48</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 楽曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="nav-btn" id="nav-help" type="button">? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
@@ -1919,6 +1922,12 @@ function singingMemoMarkerPositions(memos,enabled){
 function singingMemoMarkerEdges(marked,gapBefore){
  return marked.map((on,i)=>({start:!!on&&(!marked[i-1]||!!gapBefore[i]),end:!!on&&(!marked[i+1]||!!gapBefore[i+1])}));
 }
+function renderBodyBreathGlyph(el,kind){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+ svg.setAttribute('viewBox','0 0 20 20');svg.setAttribute('fill','none');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('class','body-breath-glyph');
+ p.setAttribute('d','M3 5 L10 15 L17 5');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','3.5');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');
+ svg.append(p);el.dataset.breathKind=kind;el.replaceChildren(svg);
+}
 function renderLyrics(target=els.lyrics,readOnly=false){
  target.classList.toggle('memo-view',mode==='memo');
  const all=chars(),sel=selected(),markAt=new Map(),memoAt=new Set(),body=visibleBody(data);
@@ -1939,7 +1948,11 @@ function renderLyrics(target=els.lyrics,readOnly=false){
   const cluster=document.createElement('span');cluster.className='gap-cluster';cluster.dataset.gapPos=String(pos);
   const breath=document.createElement('button');breath.type='button';breath.className='breath-gap gap-'+kind;breath.dataset.gap=String(pos);
   const hasBreath=breathAt.has(pos),hiddenBreath=!!(!readOnly&&breathMode&&hasBreath&&!visibleBreathAt.has(pos));breath.classList.toggle('has-breath',hasBreath);breath.classList.toggle('is-target',breathMode);breath.classList.toggle('body-point-hidden',hiddenBreath);
-  breath.textContent=hasBreath?pointGlyph(breathKind(breathAt.get(pos))):breathMode?'+':'';if(hasBreath)breath.style.color=markDisplayColor(breathKind(breathAt.get(pos)));
+  breath.textContent=hasBreath?pointGlyph(breathKind(breathAt.get(pos))):breathMode?'+':'';
+  if(hasBreath){
+   const kind=breathKind(breathAt.get(pos));breath.style.color=markDisplayColor(kind);
+   if(!breathMode)renderBodyBreathGlyph(breath,kind);
+  }
   breath.title=breathLocation(pos)+(breathMode?(hasBreath&&breathKind(breathAt.get(pos))===breathMode?'：タップで解除':'：'+(breathMode==='small-breath'?'小ブレス':'ブレス')+'を挿入・変更'):'：表示のみ（編集するには挿入モードをON）');
   if(hiddenBreath)breath.title=breathLocation(pos)+'：本文側・非表示。タップで'+(breathKind(breathAt.get(pos))===breathMode?'再表示':'種類を変更して再表示');
    breath.setAttribute('aria-label',breath.title);breath.tabIndex=breathMode?0:-1;
