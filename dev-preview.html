@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.50</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.51</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -530,7 +530,7 @@
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
 #tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
 
-/* v3.15.0-dev.50: palette category colors are independent of saved annotation colors. */
+/* v3.15.0-dev.51: palette category colors are independent of saved annotation colors. */
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="↗"],[data-tone="↘"],[data-tone="↻"]){--category-ink:#6949bd;--category-bg:#f2edff;--category-line:#dcd1fa}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="━"],[data-tone="〰"],[data-tone="♪↑"],[data-tone="♪↓"]){--category-ink:#2e68b2;--category-bg:#edf4ff;--category-line:#d0e1fb}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="・"],[data-tone="＜"],[data-tone="＞"]){--category-ink:#ad4f92;--category-bg:#fff0f5;--category-line:#f2d2df}
@@ -706,7 +706,7 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 }
 
 .pron-reading{color:#000}
-.inline-annotation.singing-memo-chip{min-height:18px;max-width:min(210px,65vw);padding:2px 5px;border:1px solid #e3dced;background:#f8f5fc;color:#65538d;font-size:11px;font-weight:650;line-height:1.25;box-shadow:none}
+.inline-annotation.singing-memo-chip{min-height:18px;max-width:min(210px,65vw);padding:2px 5px;border:1px solid var(--singing-memo-border,#cdbfdf);background:var(--singing-memo-bg,#e9ddfa);color:var(--singing-memo-ink,#65538d);font-size:11px;font-weight:650;line-height:1.25;box-shadow:none}
 .singing-memo-chip span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .reader-lyrics .singing-memo-chip{pointer-events:auto}
 #singing-memo-open{font-size:11px!important;min-width:0!important;padding:4px 6px}
@@ -864,7 +864,7 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 }
 /* Rounded lavender marker, separate from the existing notation underline. */
 .lyrics .char.singing-memo-marked{isolation:isolate}
-.lyrics .char.singing-memo-marked:not(.selected)::before{content:"";position:absolute;inset:3px 0 5px;background:#e9ddfa;z-index:-1;pointer-events:none}
+.lyrics .char.singing-memo-marked:not(.selected)::before{content:"";position:absolute;inset:3px 0 5px;background:var(--singing-memo-bg,#e9ddfa);z-index:-1;pointer-events:none}
 .lyrics .char.singing-memo-start::before{border-top-left-radius:9px;border-bottom-left-radius:9px}
 .lyrics .char.singing-memo-end::before{border-top-right-radius:9px;border-bottom-right-radius:9px}
 /* Normal lyric display: keep point glyph colors, remove filled backgrounds.
@@ -879,16 +879,22 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 /* Palette breath symbols: explicit visual dimensions, independent of font glyph metrics. */
 #quick-buttons .quick-breath-glyph{display:block;width:22px;height:22px;flex:none;pointer-events:none}
 #quick-small-breath .quick-breath-glyph{width:15px;height:15px}
+/* Shared singing memo background; independent from tone and notation colors. */
+#singing-memo-color-preview{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;margin:12px 0;background:white;border:1px solid #ebe5f4;border-radius:12px}
+#singing-memo-color-preview .singing-memo-preview-lyric{font-size:clamp(17px,4.5vw,22px);font-weight:650;line-height:1.65;color:var(--ink);white-space:nowrap}
+#singing-memo-color-preview .singing-memo-preview-marker{background:var(--singing-memo-bg,#e9ddfa);border-radius:9px;padding:2px 3px}
+#singing-memo-color-preview .singing-memo-preview-chip{padding:2px 6px;border:1px solid var(--singing-memo-border,#cdbfdf);border-radius:8px;background:var(--singing-memo-bg,#e9ddfa);color:var(--singing-memo-ink,#65538d);font-size:11px;font-weight:650;line-height:1.25}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.50</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.51</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 楽曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="nav-btn" id="nav-help" type="button">? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
  <details open><summary>マイ声色</summary><p class="helptext">名称・色はすべての曲に反映されます。非表示にしても記録は残ります。</p><div id="tone-settings-list"></div><button type="button" id="tone-add-setting">＋ 声色を追加</button></details>
  <details><summary>歌唱記号</summary><label class="setting-field">配色方式 <select id="mark-color-mode"><option value="uniform">共通色</option><option value="linked">声色と連動</option><option value="individual">記号別カラー</option></select></label><label class="setting-field">基本色 <input type="color" id="mark-base-color"></label><p id="mark-color-warning" role="status"></p><div id="individual-mark-colors"></div><div id="mark-preview" aria-label="配色プレビュー"></div><div class="settings-actions"><button type="button" id="mark-color-reset">配色を初期化</button></div></details>
+ <details><summary>歌唱メモ</summary><label class="setting-field">歌唱メモの配色 <input type="color" id="singing-memo-color" value="#e9ddfa" aria-label="歌唱メモの配色"></label><p class="helptext">マーカーと歌唱メモの背景を同じ色にします。濃い色は読みやすい淡い色に調整します。すべての楽曲に反映されます。</p><div id="singing-memo-color-preview" aria-label="歌唱メモの配色プレビュー"><div class="singing-memo-preview-lyric">いつか<span class="singing-memo-preview-marker">花が咲く</span>ように</div><span class="singing-memo-preview-chip">優しく歌う</span></div><div class="settings-actions"><button type="button" id="singing-memo-color-reset">初期色に戻す</button></div></details>
  <details><summary>表示設定</summary><label><input type="checkbox" id="show-tone-names"> 声色名を表示する</label><label><input type="checkbox" id="show-singing-memos"> 歌唱メモを表示する</label><label>発音の文字色<select id="pron-color-mode"><option value="independent">非同期（黒・個別声色は保持）</option><option value="linked">同期（声色・歌唱記号）</option></select></label><div class="settings-actions"><button type="button" id="display-reset">表示設定を初期化</button></div></details>
  <details><summary>ヘルプ・データ管理</summary><div class="settings-actions"><button type="button" id="settings-backup">JSONバックアップ</button><button type="button" id="settings-restore">JSONから復元</button></div></details>
  </div></section>
@@ -1158,7 +1164,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 const isColor=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
 const isRange=(x,n)=>x&&Number.isInteger(x.start)&&Number.isInteger(x.end)&&x.start>=0&&x.start<=x.end&&x.end<n;
 const initialTones=()=>LEGACY_TONES.map(({symbol,...t})=>({...t,description:'',hidden:false}));
-function defaults(existing=false){return {toneLibrary:initialTones(),markSettings:{mode:existing?'individual':'uniform',baseColor:BASIC_COLOR,colors:{...MARK_COLORS}},displaySettings:{showToneNames:false,showSingingMemos:true,pronColorMode:'independent'},tutorial:{completed:[],skipped:[]}}}
+function defaults(existing=false){return {toneLibrary:initialTones(),markSettings:{mode:existing?'individual':'uniform',baseColor:BASIC_COLOR,colors:{...MARK_COLORS}},displaySettings:{showToneNames:false,showSingingMemos:true,singingMemoColor:'#e9ddfa',pronColorMode:'independent'},tutorial:{completed:[],skipped:[]}}}
 function compressTones(cells){
  const out=[];
  for(let i=0;i<cells.length;i++){
@@ -1344,7 +1350,7 @@ function validateBook(book){
   ids.add(t.id);
  }
  const ms=book.markSettings;
- if(!ms||!['uniform','linked','individual'].includes(ms.mode)||!V315.isColor(ms.baseColor)||!ms.colors||typeof ms.colors!=='object'||Array.isArray(ms.colors)||Object.values(ms.colors).some(c=>!V315.isColor(c))||typeof book.displaySettings?.showToneNames!=='boolean'||(book.displaySettings.showSingingMemos!==undefined&&typeof book.displaySettings.showSingingMemos!=='boolean')||(book.displaySettings.pronColorMode!==undefined&&!['independent','linked'].includes(book.displaySettings.pronColorMode))||!Array.isArray(book.tutorial?.completed)||!Array.isArray(book.tutorial?.skipped))throw Error('Invalid settings');
+ if(!ms||!['uniform','linked','individual'].includes(ms.mode)||!V315.isColor(ms.baseColor)||!ms.colors||typeof ms.colors!=='object'||Array.isArray(ms.colors)||Object.values(ms.colors).some(c=>!V315.isColor(c))||typeof book.displaySettings?.showToneNames!=='boolean'||(book.displaySettings.showSingingMemos!==undefined&&typeof book.displaySettings.showSingingMemos!=='boolean')||(book.displaySettings.singingMemoColor!==undefined&&!V315.isColor(book.displaySettings.singingMemoColor))||(book.displaySettings.pronColorMode!==undefined&&!['independent','linked'].includes(book.displaySettings.pronColorMode))||!Array.isArray(book.tutorial?.completed)||!Array.isArray(book.tutorial?.skipped))throw Error('Invalid settings');
  function checkRanges(target,marks){
   if(!target||typeof target.text!=='string'||!Array.isArray(marks))throw Error('Invalid content');
   const n=Array.from(target.text).length;
@@ -3520,7 +3526,23 @@ $('settings-back').addEventListener('click',()=>{showView(settingsReturn);if(set
 
 
 const markNames={'↗':'しゃくり','↘':'フォール','↻':'ヒーカップ','━':'ロングトーン','〰':'ビブラート','♪↑':'音程注意（上）','♪↓':'音程注意（下）','・':'アクセント','＜':'だんだん強く','＞':'だんだん弱く','breath':'ブレス','small-breath':'小ブレス','separator':'区切り'};
+function singingMemoPalette(value){
+ const base=V315.isColor(value)?value.toLowerCase():'#e9ddfa';
+ const rgb=hex=>hex.slice(1).match(/../g).map(x=>parseInt(x,16));
+ const hex=xs=>'#'+xs.map(x=>Math.round(x).toString(16).padStart(2,'0')).join('');
+ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+ const lum=xs=>xs.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((v,x,i)=>v+x*[.2126,.7152,.0722][i],0);
+ const input=rgb(base);let bg=input;
+ for(let t=.05;lum(rgb(hex(bg)))<.72&&t<=1.0001;t+=.05)bg=mix(input,[255,255,255],Math.min(t,1));
+ const ink=base==='#e9ddfa'?[101,83,141]:mix(input,[24,24,30],.72);
+ return {background:hex(bg),ink:hex(ink),border:hex(mix(bg,ink,.18))};
+}
+function applySingingMemoPalette(target,value){
+ const p=singingMemoPalette(value);target.style.setProperty('--singing-memo-bg',p.background);target.style.setProperty('--singing-memo-ink',p.ink);target.style.setProperty('--singing-memo-border',p.border);
+}
 function renderDisplaySettings(){
+ const memoColor=settings.displaySettings.singingMemoColor||'#e9ddfa';$('singing-memo-color').value=memoColor;
+ applySingingMemoPalette(document.documentElement,memoColor);applySingingMemoPalette($('singing-memo-color-preview'),memoColor);
  $('show-singing-memos').checked=settings.displaySettings.showSingingMemos!==false;$('pron-color-mode').value=settings.displaySettings.pronColorMode||'independent';$('singing-memo-visible').checked=settings.displaySettings.showSingingMemos!==false;
  const ms=settings.markSettings;$('mark-color-mode').value=ms.mode;$('mark-base-color').value=ms.baseColor;$('show-tone-names').checked=settings.displaySettings.showToneNames;
  const root=$('individual-mark-colors');root.replaceChildren();root.hidden=ms.mode!=='individual';
@@ -3551,6 +3573,9 @@ function renderDisplaySettings(){
 }
 $('mark-color-mode').addEventListener('change',e=>updateToneSettings(()=>{settings.markSettings.mode=e.target.value}));
 $('mark-base-color').addEventListener('change',e=>updateToneSettings(()=>{settings.markSettings.baseColor=e.target.value}));
+$('singing-memo-color').addEventListener('input',e=>applySingingMemoPalette($('singing-memo-color-preview'),e.target.value));
+$('singing-memo-color').addEventListener('change',e=>updateToneSettings(()=>{settings.displaySettings.singingMemoColor=e.target.value}));
+$('singing-memo-color-reset').addEventListener('click',()=>updateToneSettings(()=>{settings.displaySettings.singingMemoColor=V315.defaults().displaySettings.singingMemoColor}));
 $('show-singing-memos').addEventListener('change',e=>updateToneSettings(()=>{settings.displaySettings.showSingingMemos=e.target.checked}));
 $('pron-color-mode').addEventListener('change',e=>updateToneSettings(()=>{settings.displaySettings.pronColorMode=e.target.value}));
 $('show-tone-names').addEventListener('change',e=>updateToneSettings(()=>{settings.displaySettings.showToneNames=e.target.checked}));
