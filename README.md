@@ -20,6 +20,6 @@
 
 ## Development preview
 
-- https://mosh20136-ops.github.io/utanote-preview/dev-preview.html — v3.15.0-dev.32 (`f5657fd66af418b01acc4c1576ea7d43c5fc752a`)
+- https://mosh20136-ops.github.io/utanote-preview/dev-preview.html — v3.15.0-dev.33 (`629744c0c71f82c7ed2c1c6c711b1e6fd19b434a`)
 - `index.html` now serves public review v3.15.2 with the illustrated help page (`5ddbd9c40b796c5382d32956725af8370458ef2e`). `section-preview.html` remains unchanged.
 - Keep future development changes in `dev-preview.html` until reviewed. Public and development storage keys remain separate. The previous public version is retained in branch `backup-public-v3.14.31`.
