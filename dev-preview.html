@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ff">
-<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.36</title>
+<title>UtaBloom（仮称）｜歌唱ノート v3.15.0-dev.37</title>
 <meta name="description" content="UtaBloom（仮称）- Sing Your Song. 歌詞に歌い方・発音・解釈を記録し、自分らしい歌唱表現を育てる歌唱ノート。">
 <meta name="application-name" content="UtaBloom">
 <meta name="apple-mobile-web-app-title" content="UtaBloom">
@@ -530,7 +530,7 @@
 #settings-view details{padding:12px 0;border-bottom:1px solid #ddd4ea}#settings-view summary{font-weight:700;cursor:pointer}.tone-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #eee}.tone-setting-name{flex:1 1 120px;overflow-wrap:anywhere}.tone-setting-actions{display:flex;flex-wrap:wrap;gap:5px}#tone-editor-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-editor-dialog label{display:block;margin:12px 0}#tone-editor-dialog input:not([type=color]),#tone-editor-dialog textarea{display:block;width:100%;box-sizing:border-box}#quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:wrap}#quick-buttons [aria-label="声色"] button,#voice-grid button{height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere;font-size:12px!important}#voice-grid{display:flex;flex-wrap:wrap}#tone-form-error,#tone-color-warning{color:#a13b32;font-size:12px}
 #tone-delete-dialog{width:min(440px,90vw);border:1px solid #d9d3e2;border-radius:12px;padding:18px}#tone-delete-dialog label{display:block;margin:10px 0}#tone-delete-dialog [hidden]{display:none!important}#settings-view select{max-width:100%}#settings-view details label{display:inline-flex;gap:6px;align-items:center;margin:8px 0}#mark-preview{padding:10px;display:flex;flex-wrap:wrap;gap:14px;border:1px solid #ddd4ea;border-radius:9px;margin:8px 0}.tone-preview-unit{display:flex;flex-direction:column;align-items:center;gap:3px}.tone-name-label{font-size:11px;line-height:1.2;white-space:nowrap}.pron-tone-name{font-size:10px;white-space:nowrap;color:#53515e}.inline-annotation.tone-label{padding:1px 3px;font-size:11px;color:#53515e;background:transparent;border:0}
 
-/* v3.15.0-dev.36: palette category colors are independent of saved annotation colors. */
+/* v3.15.0-dev.37: palette category colors are independent of saved annotation colors. */
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="↗"],[data-tone="↘"],[data-tone="↻"]){--category-ink:#6949bd;--category-bg:#f2edff;--category-line:#dcd1fa}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="━"],[data-tone="〰"],[data-tone="♪↑"],[data-tone="♪↓"]){--category-ink:#2e68b2;--category-bg:#edf4ff;--category-line:#d0e1fb}
 :is(#symbol-grid,#quick-buttons,#pe-palette,.quick-edit-options) button:is([data-tone="・"],[data-tone="＜"],[data-tone="＞"]){--category-ink:#ad4f92;--category-bg:#fff0f5;--category-line:#f2d2df}
@@ -857,7 +857,8 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 
 
 
-/* Responsive editor palette: compact controls on desktop, two rows on phones. */
+/* Desktop compact layout; mobile restores the dev.35 layout. */
+@media(min-width:601px){
 #quick-palette .quick-palette-action-row{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap}
 #quick-palette .quick-mode-switch{margin:0;flex:0 0 auto}
 #quick-palette .quick-mode-switch button{min-height:36px}
@@ -869,20 +870,6 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 #quick-palette #quick-buttons .quick-symbol-group{display:flex;flex:0 1 auto;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;max-width:100%;padding:0 0 3px}
 #quick-palette #quick-buttons .quick-symbol-group-name{flex:none;white-space:nowrap;font-size:10px;line-height:1.4}
 #quick-palette #quick-buttons .quick-symbol-group-marks{display:flex;flex:0 1 auto;min-width:0;max-width:100%;flex-wrap:wrap;gap:4px;align-items:center}
-@media(max-width:600px){
- #quick-palette .quick-palette-action-row{flex-direction:column;align-items:stretch;gap:5px}
- #quick-palette .quick-mode-switch{display:flex;flex:0 0 auto;width:100%;padding:3px;gap:3px}
- #quick-palette .quick-mode-switch button{flex:1 1 0;min-width:0;min-height:38px;padding:5px 4px;font-size:12px}
- #quick-palette .quick-selection-controls{display:flex;flex:0 0 auto;width:100%;min-height:44px;padding:0;border:0;gap:5px;justify-content:flex-start}
- #quick-palette #selection-inspector-open,#quick-palette #quick-pron-toggle,#quick-palette #singing-memo-open{flex:1 1 0;min-width:0!important;height:44px;min-height:44px;padding:4px 3px;font-size:12px!important}
- #quick-palette .quick-selection-controls button[hidden]{display:none!important}
- #quick-palette #quick-buttons{gap:3px;padding-top:2px}
- #quick-palette #quick-buttons .quick-ribbon{flex-wrap:nowrap;align-items:flex-end;gap:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;scrollbar-width:thin;scrollbar-color:#cfc1ed transparent;padding:3px 3px 5px}
- #quick-palette #quick-buttons .quick-symbol-group{flex:0 0 auto;min-width:max-content;max-width:none;padding:0}
- #quick-palette #quick-buttons .quick-symbol-group-marks,#quick-palette #quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:nowrap;min-width:max-content;max-width:none}
- #quick-palette #quick-buttons .quick-symbol-group-marks button{flex:0 0 auto;min-width:44px;height:44px;min-height:44px;touch-action:pan-x pan-y pinch-zoom}
- #quick-palette #quick-buttons [aria-label="声色"] button{white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
-}
 .help-view .help-mini-action-row{justify-content:flex-start;gap:6px;flex-wrap:wrap}
 .help-view .help-mini-actions{flex:0 0 auto;justify-content:flex-start;border-left:1px solid #ded5ef;padding-left:5px}
 .help-view .help-mini-ribbon{display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px 10px;padding:4px 0;border-top:1px solid #eee8f7;min-width:0}
@@ -890,22 +877,34 @@ button,.char,.inline-annotation,.gap-cluster,.pe-letter,.pe-gap,summary{touch-ac
 .help-view .help-mini-category .help-mini-label{font-size:9px;white-space:nowrap}
 .help-view .help-mini-category .help-mini-row{gap:3px;min-width:0}
 .help-view .help-mini-category .help-mini-key{min-height:24px;padding:3px 5px;min-width:24px}
-@media(max-width:600px){
- .help-view .help-mini-action-row{flex-direction:column;align-items:stretch;gap:4px}
- .help-view .help-mini-mode-switch{display:flex;width:100%}
- .help-view .help-mini-mode-switch .help-mini-key,.help-view .help-mini-actions .help-mini-key{flex:1 1 0;min-height:28px}
- .help-view .help-mini-actions{border:0;padding:0;width:100%}
- .help-view .help-mini-ribbon{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:4px 3px 6px;scrollbar-width:thin;scrollbar-color:#cfc1ed transparent}
- .help-view .help-mini-category{flex:0 0 auto}
- .help-view .help-mini-category .help-mini-row{flex-wrap:nowrap}
+.help-view .help-mini-scroll-hint{display:none}
 }
-@media(min-width:601px){.help-view .help-mini-scroll-hint{display:none}}
+@media(max-width:600px){
+#quick-palette #quick-buttons{display:flex;flex:1 1 100%;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;width:100%;max-width:100%;min-width:0;overflow:visible;padding:0;touch-action:auto}
+#quick-palette #quick-buttons .quick-ribbon{display:contents}
+#quick-palette #quick-buttons .quick-symbol-group{display:flex;flex:0 0 auto;flex-direction:row;align-items:center;gap:10px;width:100%;max-width:100%;min-width:0;padding:6px 8px;border:1px solid #ebe5f5;border-radius:9px;background:#fcfbff}
+#quick-palette #quick-buttons .quick-symbol-group-name{flex:0 0 116px;white-space:normal;line-height:1.35;font-size:11px}
+#quick-palette #quick-buttons .quick-symbol-group-marks{display:flex;flex:1 1 0;min-width:0;max-width:100%;flex-wrap:wrap;gap:5px;align-items:center}
 
+ #quick-palette #quick-buttons{max-height:40vh;max-height:40dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#cfc1ed transparent;padding:1px 2px 4px}
+ #quick-palette #quick-buttons .quick-symbol-group{flex-direction:column;align-items:stretch;gap:4px;padding:5px 7px}
+ #quick-palette #quick-buttons .quick-symbol-group-name{flex:none;font-size:10px}
+ #quick-palette #quick-buttons .quick-symbol-group-marks{flex:0 0 auto;width:100%;min-width:0;max-width:100%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;padding:2px 2px 4px;scrollbar-width:thin;scrollbar-color:#cfc1ed transparent}
+ #quick-palette #quick-buttons .quick-symbol-group-marks button{touch-action:pan-x pan-y pinch-zoom;flex:0 0 auto}
+ #quick-palette #quick-buttons [aria-label="声色"] .quick-symbol-group-marks{flex-wrap:nowrap;min-width:0;max-width:100%}
+
+.help-view .help-mini-category{display:flex;align-items:center;gap:5px;border:1px solid #ebe5f5;border-radius:6px;background:#fcfbff;padding:3px 5px}
+.help-view .help-mini-category .help-mini-label{flex:0 0 80px;font-size:9px;white-space:normal}
+.help-view .help-mini-category .help-mini-row{flex:1;min-width:0;gap:3px}
+.help-view .help-mini-category .help-mini-key{min-height:24px;padding:3px 5px;min-width:24px}
+.help-view .help-mini-category{flex-direction:column;align-items:stretch;gap:3px}.help-view .help-mini-category .help-mini-label{flex:none}.help-view .help-mini-category .help-mini-key{min-height:22px}
+.help-view .help-mini-ribbon{display:contents}
+}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.36</small></div></div>
+  <header class="head"><div class="logo"><div class="logo-icon" aria-hidden="true">♫</div><div><small>SING YOUR SONG.</small><div class="logotype">UtaBloom </div><small class="build-version">開発版 v3.15.0-dev.37</small></div></div>
     <div class="head-right top-quick-actions"><button class="nav-btn" id="nav-library" type="button">♫ 曲一覧</button><button class="nav-btn" id="nav-settings" type="button" aria-label="設定">⚙ 設定</button><button class="nav-btn" id="nav-quick" type="button">♫ キーをメモ</button><button class="nav-btn nav-primary" id="nav-new" type="button">＋ 楽曲追加</button><button class="nav-btn" id="nav-help" type="button">? 使い方</button><button class="top-btn" id="edit-open" type="button" hidden>✎ 曲・歌詞編集</button></div></header>
   <section id="settings-view" class="page-view" aria-label="設定" hidden>
  <div class="panel"><div class="panel-head"><h2>設定</h2><button type="button" id="settings-back">戻る</button></div>
@@ -2195,7 +2194,7 @@ function renderStatus(){updateSelectionProgress();if(mode==='marks'&&separatorMo
 function updateSelectionProgress(){const stage=(breathMode||separatorMode)?'breath':start===null?'start':selectionDone?'done':'end';$('select-start-stage').classList.toggle('active',stage==='start');$('select-end-stage').classList.toggle('active',stage==='end');$('select-done-stage').classList.toggle('active',stage==='done');$('selection-progress').hidden=stage==='breath'||sectionEditActive}
 function updateQuickScrollHint(){
  const ribbon=$('quick-buttons'),hint=$('quick-scroll-hint');
- hint.hidden=mode!=='marks'||sectionEditActive||lastView!=='editor'||!Array.from(ribbon.querySelectorAll('.quick-ribbon')).some(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1);
+ hint.hidden=mode!=='marks'||sectionEditActive||lastView!=='editor'||(!window.matchMedia('(max-width:600px)').matches&&!Array.from(ribbon.querySelectorAll('.quick-ribbon')).some(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1));
 }
 window.addEventListener('resize',updateQuickScrollHint);
 function renderToolbar(){
